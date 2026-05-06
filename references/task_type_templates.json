@@ -1,0 +1,702 @@
+{
+  "task_types": {
+    "opinion": {
+      "label_zh": "观点类任务",
+      "label_en": "Opinion Essay",
+      "task_form_zh": "常见真实题型：To what extent do you agree or disagree? / Do you agree or disagree?",
+      "question_forms_en": [
+        "To what extent do you agree or disagree?",
+        "Do you agree or disagree?"
+      ],
+      "structure_focus_zh": "核心是明确表态，并让全文始终围绕“同意到什么程度”推进。若是部分同意，主体段要分别处理主支持点和限制条件，而不是两边平均铺开。",
+      "overview_zh": "这类题目要求作者明确立场，并用层次清楚的理由证明自己的判断。高分关键不是罗列很多观点，而是把立场、让步、限制条件和论证推进写得有分寸。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "改写题目、引出争议、明确表态，并提示后文方向。",
+          "planning_points_zh": [
+            "开头不要照抄题目，要先把争议换成更自然的学术表达。",
+            "如果是部分同意，thesis 里就要体现“支持但有限度”的判断。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "改写题目",
+              "stems_en": [
+                "There is ongoing debate about whether ...",
+                "It is often argued that ..."
+              ]
+            },
+            {
+              "label_zh": "引入争议",
+              "stems_en": [
+                "While this view is appealing in some respects, it is not entirely convincing.",
+                "Although the argument has some merit, it should not be accepted without qualification."
+              ]
+            },
+            {
+              "label_zh": "表明立场",
+              "stems_en": [
+                "I largely agree with this position, though an important limitation needs to be recognised.",
+                "I agree only to a limited extent, because ..."
+              ]
+            },
+            {
+              "label_zh": "提示结构",
+              "stems_en": [
+                "The following discussion explains why this stance is justified.",
+                "This essay will show why the benefits are real, but not sufficient to support an extreme conclusion."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "先写主支持点，再写限制面或让步面，让全文围绕 extent 展开。",
+          "planning_points_zh": [
+            "每个主体段只推进一个核心理由，并补足解释和例子。",
+            "如果要写让步，必须写清为什么它不能推翻你的总立场。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "主题句",
+              "stems_en": [
+                "The strongest reason for supporting this view is that ...",
+                "A more convincing argument lies in the fact that ..."
+              ]
+            },
+            {
+              "label_zh": "解释句",
+              "stems_en": [
+                "This is significant because ...",
+                "In practice, this means that ..."
+              ]
+            },
+            {
+              "label_zh": "举例句",
+              "stems_en": [
+                "A clear example can be seen in ...",
+                "This is evident when ..."
+              ]
+            },
+            {
+              "label_zh": "让步句",
+              "stems_en": [
+                "Admittedly, opponents may point out that ...",
+                "It is true that ..."
+              ]
+            },
+            {
+              "label_zh": "回扣立场",
+              "stems_en": [
+                "Even so, this does not weaken the broader point that ...",
+                "Nevertheless, this concern is not strong enough to overturn the argument above."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结立场，并回扣 extent，而不是只机械重复观点。",
+          "planning_points_zh": [
+            "结尾要重申判断的程度，而不是只说 agree / disagree。",
+            "可用“权衡后仍更支持哪一边”的语气收束。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结立场",
+              "stems_en": [
+                "Overall, I remain convinced that ...",
+                "In conclusion, I support this view, but only within clear limits."
+              ]
+            },
+            {
+              "label_zh": "自然收束",
+              "stems_en": [
+                "A balanced position is therefore more persuasive than an absolute one.",
+                "For this reason, the argument is strongest when expressed in qualified rather than extreme terms."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "advantages": {
+      "label_zh": "利弊类任务",
+      "label_en": "Advantages-Disadvantages Essay",
+      "task_form_zh": "常见真实题型：Do the advantages outweigh the disadvantages? / What are the advantages and disadvantages?",
+      "question_forms_en": [
+        "Do the advantages outweigh the disadvantages?",
+        "What are the advantages and disadvantages?"
+      ],
+      "structure_focus_zh": "关键是先把优点和缺点分开写清，再在结尾或 thesis 中说明哪一边更重。若题目问 outweigh，结论必须带权重判断。",
+      "overview_zh": "这类题不是简单列正反两面，而是要比较两边的影响力、范围和长期性。学生容易只写“有利有弊”，却没有真正完成 weighing。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "界定现象，并提示后文将从优点、缺点和权重判断三步展开。",
+          "planning_points_zh": [
+            "如果题目是 outweigh，开头最好提前给出总体倾向。",
+            "不要在引言里只说“有优点也有缺点”，要体现 weighing。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "入题句",
+              "stems_en": [
+                "This development has generated both considerable benefits and notable drawbacks.",
+                "Although this trend offers certain advantages, it also raises legitimate concerns."
+              ]
+            },
+            {
+              "label_zh": "权重判断",
+              "stems_en": [
+                "On balance, I believe the advantages are more substantial than the disadvantages.",
+                "Despite the drawbacks involved, the overall effect appears to be positive."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "先分点写优势和劣势，再在最后做 weighing，而不是把两边混在同一段。",
+          "planning_points_zh": [
+            "可以先写优势段，再写劣势段，最后在结尾回到 weigh 的问题。",
+            "如果题目只问 advantages and disadvantages，不一定必须强行判哪边更重。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "优势主题句",
+              "stems_en": [
+                "The principal advantage of this trend is that ...",
+                "Its most immediate benefit is ..."
+              ]
+            },
+            {
+              "label_zh": "劣势主题句",
+              "stems_en": [
+                "The main drawback, however, is that ...",
+                "Against this, one significant disadvantage is ..."
+              ]
+            },
+            {
+              "label_zh": "结果句",
+              "stems_en": [
+                "As a result, ...",
+                "This can have far-reaching consequences for ..."
+              ]
+            },
+            {
+              "label_zh": "权衡句",
+              "stems_en": [
+                "Even so, the positive effects remain more wide-ranging.",
+                "When long-term impact is considered, the benefits appear to carry greater weight."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结利弊，并明确权重判断是否偏向一方。",
+          "planning_points_zh": [
+            "如果题目问 outweigh，结尾必须明确回答。",
+            "如果是中立型利弊题，结尾可以强调权衡而不是绝对结论。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结句",
+              "stems_en": [
+                "In conclusion, while the disadvantages should not be ignored, the advantages are ultimately more significant.",
+                "Overall, both sides deserve attention, but the long-term gains appear more compelling."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "discussion": {
+      "label_zh": "双边讨论类任务",
+      "label_en": "Discussion Essay",
+      "task_form_zh": "常见真实题型：Discuss both views and give your own opinion.",
+      "question_forms_en": [
+        "Discuss both views and give your own opinion."
+      ],
+      "structure_focus_zh": "关键是公平呈现两边观点，再给出个人判断。主体段要让两边都像“真观点”，而不是把另一边写成 straw man。",
+      "overview_zh": "这类题要求先讲清双方逻辑，再在比较后给出自己的立场。高分关键在于：两边都讲得成立，但你的个人判断更有标准、更有层次。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "交代争议，并明确文章会先讨论两边，再给出立场。",
+          "planning_points_zh": [
+            "如果题目要求 own opinion，开头最好就交代你最终会站哪一边或为什么会保留意见。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "引入争议",
+              "stems_en": [
+                "People remain divided over whether ...",
+                "There are competing views on the question of ..."
+              ]
+            },
+            {
+              "label_zh": "提示结构",
+              "stems_en": [
+                "This essay will examine both perspectives before explaining why ...",
+                "The following discussion considers each position in turn before presenting my own view."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "通常一段写一边观点，最后再给自己的判断或把判断融入第二段后部。",
+          "planning_points_zh": [
+            "两边都要有清楚的 reasoning chain，不要只写一句 paraphrase。",
+            "个人观点不能只是“我认为”，要说明判断标准。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "观点 A 主题句",
+              "stems_en": [
+                "Supporters of this position argue that ...",
+                "Those who hold this view tend to believe that ..."
+              ]
+            },
+            {
+              "label_zh": "观点 B 主题句",
+              "stems_en": [
+                "By contrast, others maintain that ...",
+                "An opposing argument is that ..."
+              ]
+            },
+            {
+              "label_zh": "个人判断句",
+              "stems_en": [
+                "Although both positions contain some truth, I am more persuaded by ...",
+                "On balance, the second view is more convincing because ..."
+              ]
+            },
+            {
+              "label_zh": "反驳或限制句",
+              "stems_en": [
+                "This argument is persuasive up to a point, but it overlooks ...",
+                "The weakness in this line of reasoning is that ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "简洁回顾双方，但最终要落到个人判断。",
+          "planning_points_zh": [
+            "结尾不要回到中立，题目要求 own opinion 就要给明确判断。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "收束句",
+              "stems_en": [
+                "In conclusion, while both perspectives raise valid concerns, I find the latter view more convincing.",
+                "Overall, the debate is balanced, but one position remains stronger when practical consequences are considered."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "phenomenon": {
+      "label_zh": "现象分析类任务",
+      "label_en": "Phenomenon Essay",
+      "task_form_zh": "常见真实题型：Why is this happening? / What problems does this cause?",
+      "question_forms_en": [
+        "Why is this happening?",
+        "What problems does this cause?"
+      ],
+      "structure_focus_zh": "先把现象界定清楚，再决定重点写原因还是后果。不能一上来只表态，要先搭起“现象—原因—问题/影响”的逻辑链。",
+      "overview_zh": "这类题通常要求解释某个社会现象的成因、问题或影响。高分关键在于真正写出 causal chain，而不是只是换一种说法重复题目。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "界定趋势或现象，并交代文章将分析原因或问题。",
+          "planning_points_zh": [
+            "如果题目同时问原因和问题，开头就应提示双重结构。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "现象引入",
+              "stems_en": [
+                "In many societies, it has become increasingly common for ...",
+                "A noticeable trend in recent years has been ..."
+              ]
+            },
+            {
+              "label_zh": "结构提示",
+              "stems_en": [
+                "This essay will examine the factors behind this trend and the problems that may follow from it.",
+                "Several connected causes help explain this development, and it also creates a number of concerns."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "按原因、影响或问题分段，不要把所有内容混成一个大段。",
+          "planning_points_zh": [
+            "原因段要写 why，不只是改写现象。",
+            "问题段要写 who is affected / how serious it is。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "原因句",
+              "stems_en": [
+                "One major reason for this development is that ...",
+                "This trend is largely driven by ..."
+              ]
+            },
+            {
+              "label_zh": "问题句",
+              "stems_en": [
+                "A serious consequence of this trend is that ...",
+                "This can create problems for ..."
+              ]
+            },
+            {
+              "label_zh": "影响句",
+              "stems_en": [
+                "If this pattern continues, ...",
+                "The longer-term effect may be ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结主因和最值得警惕的影响。",
+          "planning_points_zh": [
+            "结尾应回收前文的逻辑链，而不是只说“这是个值得关注的问题”。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结句",
+              "stems_en": [
+                "Overall, this trend appears to stem from ..., and its consequences are likely to become more serious unless ...",
+                "In short, the development is understandable, but it also creates pressures that should not be underestimated."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "solution": {
+      "label_zh": "原因解决类任务",
+      "label_en": "Cause-Solution Essay",
+      "task_form_zh": "常见真实题型：What are the causes and solutions? / Suggest solutions to the problems caused by X.",
+      "question_forms_en": [
+        "What are the causes and solutions?",
+        "Suggest solutions to the problems caused by X."
+      ],
+      "structure_focus_zh": "核心是让“问题—原因—解决方案”一一对应，避免问题写得空、方案写得泛。高分文章通常会交代执行主体和实际效果。",
+      "overview_zh": "这类题不是简单写几个建议，而是要先找出真正的原因，再提出有执行主体、操作方式和预期结果的方案。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "界定问题，并说明文章将先分析成因，再提出对策。",
+          "planning_points_zh": [
+            "如果题目只问 solutions，也应先轻描淡写地界定问题成因背景。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "问题引入",
+              "stems_en": [
+                "The growing problem of ... has become difficult to ignore.",
+                "One issue that has attracted increasing attention is ..."
+              ]
+            },
+            {
+              "label_zh": "结构提示",
+              "stems_en": [
+                "This essay will first consider the main causes of this problem before suggesting practical solutions.",
+                "Understanding why this issue has emerged is essential if effective responses are to be proposed."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "通常一段讲主因，一段讲解决方案；如果信息量够，也可两段原因 + 一段方案。",
+          "planning_points_zh": [
+            "方案段必须回答“谁来做、怎么做、为什么有效”。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "原因句",
+              "stems_en": [
+                "A central cause of this problem is ...",
+                "This issue has emerged largely because ..."
+              ]
+            },
+            {
+              "label_zh": "方案句",
+              "stems_en": [
+                "A practical way to address this issue would be to ...",
+                "This problem could be reduced if ..."
+              ]
+            },
+            {
+              "label_zh": "效果句",
+              "stems_en": [
+                "Such a measure would be effective because ...",
+                "In turn, this could help to ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结根源与最重要的解决方向。",
+          "planning_points_zh": [
+            "结尾最好体现优先级，而不是把所有方案写得同样重要。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "收束句",
+              "stems_en": [
+                "In summary, the problem is rooted in ..., but it can be eased if ...",
+                "Ultimately, the most effective response will be one that tackles the causes rather than only the symptoms."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "comparison": {
+      "label_zh": "比较类任务",
+      "label_en": "Comparison Essay",
+      "task_form_zh": "常见真实题型：Compare and contrast X and Y.",
+      "question_forms_en": [
+        "Compare and contrast X and Y."
+      ],
+      "structure_focus_zh": "比较类题最重要的是建立统一的比较维度，例如成本、效率、影响范围，而不是 A 讲一段、B 讲一段却没有真正对照。",
+      "overview_zh": "这类题要求在相同标准下比较两类对象。高分的关键在于标准清楚、对照明确，并能指出在什么条件下哪一方更占优势。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "界定比较对象，并说明比较维度。",
+          "planning_points_zh": [
+            "比较标准越早出现，正文越容易保持收束。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "入题句",
+              "stems_en": [
+                "Although both X and Y aim to ..., they differ in important ways.",
+                "A meaningful comparison between X and Y can be made by considering ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "围绕同一标准比较两方，而不是分开介绍。",
+          "planning_points_zh": [
+            "每段可以只围绕一个标准，如成本、效果、长期影响。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "对比句",
+              "stems_en": [
+                "Whereas X tends to ..., Y is more likely to ...",
+                "This contrast is most obvious when ..."
+              ]
+            },
+            {
+              "label_zh": "评估句",
+              "stems_en": [
+                "In contexts where ... matters most, X appears to be the stronger option.",
+                "By comparison, Y may be preferable when ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结比较结果，并指出最关键的区分标准。",
+          "planning_points_zh": [
+            "结尾不要只是说“它们都各有优缺点”，要回到比较标准。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结句",
+              "stems_en": [
+                "Overall, the better option depends largely on which criterion is given greatest weight.",
+                "The most significant difference lies not in ..., but in ..."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cause": {
+      "label_zh": "原因分析类任务",
+      "label_en": "Cause Essay",
+      "task_form_zh": "常见真实题型：Why is this happening?",
+      "question_forms_en": [
+        "Why is this happening?"
+      ],
+      "structure_focus_zh": "重点是找出主因和次因，并真正解释因果链。不要把“现象换一种说法”误当作原因分析。",
+      "overview_zh": "这类题通常只聚焦成因分析。高分关键在于把原因分层处理，并说明这些原因如何一步步导致当前现象。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "引言模板",
+          "purpose_zh": "界定现象，并说明将从几个层面解释其原因。",
+          "planning_points_zh": [
+            "开头不要急着评价，先把现象说清。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "入题句",
+              "stems_en": [
+                "The rise in ... has prompted growing concern in recent years.",
+                "An increasing number of ... has become a noticeable feature of modern life."
+              ]
+            },
+            {
+              "label_zh": "结构提示",
+              "stems_en": [
+                "This essay will explain the main reasons behind this development.",
+                "Several factors help to account for this trend."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "主体段模板",
+          "purpose_zh": "可先写主因，再写次因或放大因素。",
+          "planning_points_zh": [
+            "原因之间最好有层级，不要像平铺列表。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "主因句",
+              "stems_en": [
+                "The primary explanation is that ...",
+                "The most influential factor is ..."
+              ]
+            },
+            {
+              "label_zh": "次因句",
+              "stems_en": [
+                "A further contributing factor is ...",
+                "This issue is also intensified by ..."
+              ]
+            },
+            {
+              "label_zh": "因果推进句",
+              "stems_en": [
+                "This, in turn, leads to ...",
+                "As a result, ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "结尾模板",
+          "purpose_zh": "总结最核心的因果链，并点出问题的深层性质。",
+          "planning_points_zh": [
+            "结尾应回收 causation，而不是泛泛而谈。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结句",
+              "stems_en": [
+                "In short, the issue is driven not by one isolated factor, but by a combination of ...",
+                "Understanding this causal chain is essential if the problem is to be addressed effectively."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "undetermined": {
+      "label_zh": "待判定任务",
+      "label_en": "Task Type to Be Clarified",
+      "task_form_zh": "当题目缺失或无法可靠判定题型时，先用稳健的基础结构写作。",
+      "question_forms_en": [
+        "Prompt text unavailable or insufficient."
+      ],
+      "structure_focus_zh": "没有题目时先抓中心主题，按“入题—展开—收束”的最稳结构组织，后续补题后再细化。",
+      "overview_zh": "当命题缺失时，先使用一个保守而稳健的框架，避免把文章结构建立在错误题型判断上。",
+      "sections": [
+        {
+          "section_id": "intro",
+          "title_zh": "基础引言模板",
+          "purpose_zh": "先交代主题，再说明文章将从几个角度展开。",
+          "planning_points_zh": [
+            "没有 prompt 时，应优先围绕作文中的核心争议组织文章。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "入题句",
+              "stems_en": [
+                "The topic of ... has become increasingly important in recent years.",
+                "This issue deserves attention because ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "body",
+          "title_zh": "基础主体模板",
+          "purpose_zh": "每段围绕一个核心点推进，保持段落边界清晰。",
+          "planning_points_zh": [
+            "先写最重要的一点，再补第二个支撑点。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "主题句",
+              "stems_en": [
+                "One important aspect of this issue is ...",
+                "A further point worth considering is ..."
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "conclusion",
+          "title_zh": "基础结尾模板",
+          "purpose_zh": "总结核心观点，并回扣全文。",
+          "planning_points_zh": [
+            "结尾不要突然开新点。"
+          ],
+          "sentence_groups": [
+            {
+              "label_zh": "总结句",
+              "stems_en": [
+                "Overall, the issue becomes clearer when these points are considered together.",
+                "For this reason, it is sensible to conclude that ..."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

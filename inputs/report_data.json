@@ -1,0 +1,5195 @@
+{
+  "initial_score": {
+    "overall_band": 5.0,
+    "explanation": "The essay addresses both parts of the prompt (why and what problems) with a clear four-part structure. The organization is logical with appropriate paragraphing and transitional phrases. However, spelling errors are extremely frequent—over 20 distinct misspellings (extremly, populer, Numerious, themself, servere, meterial, orderd, resturant, etc.). Grammatical control is weak, with consistent subject-verb agreement errors and word form problems. The essay is comprehensible throughout, but language inaccuracy is the main barrier to a higher score.",
+    "explanation_zh": "作文完成了题目的两个要求（原因+影响），结构清晰分四部分展开，段落划分合理。但拼写错误极其严重（20余处，包括 extremly/populer/Numerious/themself/resturant 等），语法准确性不足（主谓一致问题贯穿全文）。文章意思基本可以理解，但语言错误过多严重影响得分。"
+  },
+  "essay": {
+    "paragraphs": [
+      {
+        "paragraph_id": "p1",
+        "sentences": [
+          {
+            "sentence_id": "sentence-1",
+            "correction_id": "correction-1",
+            "text": "At present, fast food become extremly populer in all age group.",
+            "annotations": [
+              {
+                "start": 29,
+                "end": 37,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 38,
+                "end": 45,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-2",
+            "correction_id": "correction-2",
+            "text": "Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.",
+            "annotations": [
+              {
+                "start": 88,
+                "end": 96,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-3",
+            "correction_id": "correction-3",
+            "text": "There are many reason for this trend, and it also brings servere hidden trobles to individual and society.",
+            "annotations": [
+              {
+                "start": 57,
+                "end": 64,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 72,
+                "end": 79,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph_id": "p2",
+        "sentences": [
+          {
+            "sentence_id": "sentence-4",
+            "correction_id": "correction-4",
+            "text": "The main reason of this phenomenon is people's busy life.",
+            "annotations": []
+          },
+          {
+            "sentence_id": "sentence-5",
+            "correction_id": "correction-5",
+            "text": "Most worker spend long time in company, they have less free time to prepare food.",
+            "annotations": []
+          },
+          {
+            "sentence_id": "sentence-6",
+            "correction_id": "correction-6",
+            "text": "Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.",
+            "annotations": [
+              {
+                "start": 34,
+                "end": 42,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 65,
+                "end": 71,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-7",
+            "correction_id": "correction-7",
+            "text": "Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.",
+            "annotations": [
+              {
+                "start": 23,
+                "end": 32,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph_id": "p3",
+        "sentences": [
+          {
+            "sentence_id": "sentence-8",
+            "correction_id": "correction-8",
+            "text": "Another factor is the change of life style.",
+            "annotations": [
+              {
+                "start": 32,
+                "end": 42,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-9",
+            "correction_id": "correction-9",
+            "text": "Young generation like chase fashion and convinent life.",
+            "annotations": [
+              {
+                "start": 40,
+                "end": 49,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-10",
+            "correction_id": "correction-10",
+            "text": "They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.",
+            "annotations": []
+          },
+          {
+            "sentence_id": "sentence-11",
+            "correction_id": "correction-11",
+            "text": "Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.",
+            "annotations": [
+              {
+                "start": 120,
+                "end": 126,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph_id": "p4",
+        "sentences": [
+          {
+            "sentence_id": "sentence-12",
+            "correction_id": "correction-12",
+            "text": "However, this trend create plenty of negative influnce.",
+            "annotations": [
+              {
+                "start": 46,
+                "end": 54,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-13",
+            "correction_id": "correction-13",
+            "text": "Fisrtly, most fast food contain too much oil, salt and suger.",
+            "annotations": [
+              {
+                "start": 55,
+                "end": 60,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-14",
+            "correction_id": "correction-14",
+            "text": "Long-term eating will lead to obesity, high blood preasure and other chronical illness.",
+            "annotations": [
+              {
+                "start": 50,
+                "end": 58,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 69,
+                "end": 78,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-15",
+            "correction_id": "correction-15",
+            "text": "Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.",
+            "annotations": [
+              {
+                "start": 106,
+                "end": 116,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-16",
+            "correction_id": "correction-16",
+            "text": "Finaly, family bond will be weak, because family member seldom eat together and share daily talk.",
+            "annotations": []
+          }
+        ]
+      },
+      {
+        "paragraph_id": "p5",
+        "sentences": [
+          {
+            "sentence_id": "sentence-17",
+            "correction_id": "correction-17",
+            "text": "To sum up, the popular of fast food come from busy work and modern life style.",
+            "annotations": [
+              {
+                "start": 67,
+                "end": 77,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-18",
+            "correction_id": "correction-18",
+            "text": "Although it bring short-time convience, it distroy people health and damage ecological inviroment.",
+            "annotations": [
+              {
+                "start": 29,
+                "end": 38,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 43,
+                "end": 50,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 87,
+                "end": 97,
+                "categories": [
+                  "spelling"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-19",
+            "correction_id": "correction-19",
+            "text": "People should balance their diet and reduce the frequency of eating outside.",
+            "annotations": []
+          }
+        ]
+      }
+    ]
+  },
+  "problem_summary": [
+    {
+      "category_key": "spelling",
+      "problem_type_zh": "拼写错误",
+      "problem_type_en": "Spelling Errors",
+      "severity_rank": 1,
+      "estimated_score_loss_percent": 35.0,
+      "what_it_is": "大量单词拼写错误：extremly/populer/Numerious/severe/trobles/meterial/orderd/resturant/convinent/Advertisment/influnce/Fisrtly/preasure/chronical/enviroment/Finaly/convience/distroy/inviroment/suger 等",
+      "why_it_hurts_score": "20+处拼写错误让考官严重质疑词汇基础，Lexical Resource 得分极低",
+      "why_students_make_it": "拼写基本功不扎实，缺少系统检查和纠错习惯",
+      "how_to_avoid": "建立高频错词本，写完后逐句检查拼写；重点记忆常考话题词汇的拼写"
+    },
+    {
+      "category_key": "grammar",
+      "problem_type_zh": "语法错误",
+      "problem_type_en": "Grammar Errors",
+      "severity_rank": 2,
+      "estimated_score_loss_percent": 35.0,
+      "what_it_is": "主谓不一致（food become/create/contain/guide）、名词单复数混乱（reason/step/minute/customer/worker/member）、动词形式错误（chose/need）、动名词作主语谓语形式错误",
+      "why_it_hurts_score": "系统性语法错误严重拉低 Grammatical Range and Accuracy",
+      "why_students_make_it": "主谓一致基础规则不熟练，写长句时忘记检查主语的人称和数",
+      "how_to_avoid": "重点复习：1) 第三人称单数加s 2) 动名词作主语谓语加s 3) 名词复数规则"
+    },
+    {
+      "category_key": "other",
+      "problem_type_zh": "表达与逻辑问题",
+      "problem_type_en": "Expression & Logic Issues",
+      "severity_rank": 3,
+      "estimated_score_loss_percent": 30.0,
+      "what_it_is": "冠词缺失（spend long time）、词性误用（tired/tiring, popular/popularity）、拼写误用（Beside/Besides）、comma splice 句子结构",
+      "why_it_hurts_score": "表达不准确影响理解，词汇误用和句式问题拉低 Coherence & Lexical Resource",
+      "why_students_make_it": "词汇积累不精准，容易混淆形近词和词性；中式直译思维",
+      "how_to_avoid": "积累话题高频搭配和固定短语，多用词典确认词性和用法"
+    }
+  ],
+  "chart": {
+    "slices": [
+      {
+        "label_zh": "拼写",
+        "value": 35.0,
+        "color": "#E1C47C"
+      },
+      {
+        "label_zh": "语法",
+        "value": 38.0,
+        "color": "#DA8A67"
+      },
+      {
+        "label_zh": "表达/逻辑",
+        "value": 27.0,
+        "color": "#80B8D8"
+      }
+    ]
+  },
+  "template_guidance": {
+    "task_type_key": "phenomenon",
+    "task_type_reason_zh": "题目要求分析现象原因（Why is this happening?）并讨论影响（What problems may it bring?），属于 cause-effect 型任务。",
+    "prompt_focus_zh": "不要只描述外卖有多流行，而是重点分析背后的社会原因（忙碌生活、年轻人价值观变化）以及带来的具体问题（健康、环境、家庭关系）。",
+    "prompt_template": {
+      "title_zh": "快餐消费现象：因果分析型题目框架",
+      "task_form_zh": "因果分析类任务，题干描述一个现象，要求分析原因和/或后果。",
+      "task_form_examples_en": [
+        "Why is this happening? What problems may it bring?",
+        "What are the causes and effects of this trend?"
+      ],
+      "prompt_reframing_zh": "把题目转化为'什么原因导致这个趋势 + 这个趋势带来了哪些后果'，两部分都要有具体论证。",
+      "planning_note_zh": "最稳的结构：引言段引出现象→原因段（2个原因）→影响段（2-3个影响）→结论段。",
+      "intro_strategy_zh": "引言先描述现象（快餐普及），再点出你要分析的方面（原因和影响），不着急表态。",
+      "body_structure_zh": "原因和影响各一个主体段，每段 3-4 句，先主题句再展开例证。",
+      "concession_strategy_zh": "如果有必要可以承认快餐的便利性，然后转折到负面影响上。",
+      "conclusion_strategy_zh": "总结原因和影响，提出简要建议（如平衡饮食），但不要引入全新论点。",
+      "thesis_options_zh": [
+        "原因可从生活节奏（忙碌）和生活方式（追求便利）两个角度展开。",
+        "影响可从健康、环境、家庭关系三个层面讨论。"
+      ],
+      "paragraph_plans": [
+        {
+          "paragraph_id": "body1",
+          "title_zh": "原因 1：生活忙碌",
+          "purpose_zh": "说明现代人工作时间长、空闲少导致选择快餐",
+          "content_points_zh": [
+            "忙碌工作 (busy work schedule / long working hours)",
+            "缺乏烹饪时间 (lack of cooking time)",
+            "快餐便利性 (convenience of fast food)"
+          ],
+          "sentence_stems_en": [
+            "The main reason is people's increasingly busy lives...",
+            "Most workers spend long hours at the company, leaving little time for home cooking...",
+            "Fast food can be ordered in minutes and delivered quickly..."
+          ],
+          "example_directions_zh": [
+            "可以对比上班族通勤时间和烹饪时间"
+          ]
+        },
+        {
+          "paragraph_id": "body2",
+          "title_zh": "原因 2：生活方式变化",
+          "purpose_zh": "说明年轻人追求时尚和便利影响了饮食习惯",
+          "content_points_zh": [
+            "追求时尚便利 (pursuit of fashion and convenience)",
+            "社交媒体影响 (influence of social media)",
+            "接受快餐文化 (acceptance of fast food culture)"
+          ],
+          "sentence_stems_en": [
+            "Another factor is the change in lifestyle...",
+            "Young people tend to chase fashion and convenience...",
+            "Advertising on social media encourages the acceptance of fast food culture..."
+          ],
+          "example_directions_zh": [
+            "可以参考社交媒体上的美食博主和网红店推广"
+          ]
+        },
+        {
+          "paragraph_id": "body3",
+          "title_zh": "影响 1：健康问题",
+          "purpose_zh": "说明快餐高油高盐高糖对身体健康的影响",
+          "content_points_zh": [
+            "高油盐糖 (high oil/salt/sugar content)",
+            "肥胖 (obesity)",
+            "慢性病 (chronic diseases / high blood pressure)"
+          ],
+          "sentence_stems_en": [
+            "Most fast food contains excessive amounts of oil, salt, and sugar...",
+            "Long-term consumption can lead to obesity and chronic illnesses...",
+            "Diet-related health problems place a burden on public healthcare..."
+          ],
+          "example_directions_zh": [
+            "可以参考 WHO 关于快餐与肥胖关系的数据"
+          ]
+        },
+        {
+          "paragraph_id": "body4",
+          "title_zh": "影响 2：环境和家庭",
+          "purpose_zh": "说明快餐包装带来的环境问题和家庭关系弱化",
+          "content_points_zh": [
+            "塑料垃圾 (plastic waste / packaging pollution)",
+            "全球变暖 (global warming / carbon footprint)",
+            "家庭纽带 (family bonds / family relationships)"
+          ],
+          "sentence_stems_en": [
+            "Packaged fast food generates large amounts of plastic waste...",
+            "This damages the natural environment and worsens global warming...",
+            "Family bonds weaken when members seldom eat together..."
+          ],
+          "example_directions_zh": [
+            "可以参考外卖包装垃圾对海洋环境的影响"
+          ]
+        }
+      ],
+      "flexibility_note_zh": "【话题核心词汇】\n快餐 — fast food / convenience food / takeaway\n外卖 — takeaway / delivery food\n生活方式 — lifestyle / way of life\n便利 — convenience / convenience\n营养成分 — nutritional content / ingredients\n肥胖 — obesity / overweight\n慢性病 — chronic disease / lifestyle disease\n塑料垃圾 — plastic waste / packaging waste\n碳足迹 — carbon footprint\n家庭纽带 — family bonds / family relationships\n均衡饮食 — balanced diet"
+    },
+    "structure_tree": {
+      "node_id": "cause_effect",
+      "label_zh": "因果分析型议论文结构",
+      "note_zh": "phenomenon 型题目要求分析原因和影响",
+      "sample_en": "",
+      "children": [
+        {
+          "node_id": "intro",
+          "label_zh": "引言段",
+          "note_zh": "描述现象+引出分析方向",
+          "sample_en": "At present, fast food has become increasingly popular among all age groups...",
+          "children": []
+        },
+        {
+          "node_id": "cause1",
+          "label_zh": "原因段 1：生活忙碌",
+          "note_zh": "解释忙碌生活导致选择快餐",
+          "sample_en": "The main reason for this phenomenon is people's increasingly busy lifestyles...",
+          "children": []
+        },
+        {
+          "node_id": "cause2",
+          "label_zh": "原因段 2：生活方式变化",
+          "note_zh": "年轻人追求便利和时尚",
+          "sample_en": "Another factor is the change of modern lifestyle...",
+          "children": []
+        },
+        {
+          "node_id": "effect1",
+          "label_zh": "影响段 1：健康问题",
+          "note_zh": "高油盐糖导致肥胖和慢性病",
+          "sample_en": "Most fast food contains excessive amounts of oil, salt, and sugar...",
+          "children": []
+        },
+        {
+          "node_id": "effect2",
+          "label_zh": "影响段 2：环境与家庭",
+          "note_zh": "塑料垃圾和家庭关系弱化",
+          "sample_en": "Packaged fast food generates large amounts of plastic waste...",
+          "children": []
+        },
+        {
+          "node_id": "conclusion",
+          "label_zh": "结论段",
+          "note_zh": "总结+建议",
+          "sample_en": "To sum up, the popularity of fast food stems from busy modern lifestyles...",
+          "children": []
+        }
+      ]
+    }
+  },
+  "upgrades": {
+    "minor": {
+      "paragraphs": [
+        "At present, fast food has become extremely popular among all age groups. Numerous people choose to eat takeaways and junk food every day, rather than cooking meals by themselves. There are many reasons for this trend, and it also brings severe hidden troubles to individuals and society.",
+        "The main reason for this phenomenon is people's busy lives. Most workers spend long hours at the company, so they have less free time to prepare food. Cooking needs many steps and raw materials, but fast food can be ordered in a few minutes and delivered quickly. Besides, many fast food restaurants provide tasty food at low prices, which attracts young customers to buy it regularly.",
+        "Another factor is the change of lifestyle. The young generation likes chasing fashion and a convenient life. They believe home cooking is tiring and wastes time, while fast food tastes delicious and saves much energy. Advertisements on social media also guide people to accept fast food culture, making them slowly give up traditional eating habits.",
+        "However, this trend creates plenty of negative influences. Firstly, most fast food contains too much oil, salt and sugar. Long-term consumption will lead to obesity, high blood pressure and other chronic illnesses. Secondly, eating too much packaged food produces a large amount of plastic waste, which damages the natural environment and worsens global warming. Finally, family bonds will be weakened, because family members seldom eat together and share daily conversation.",
+        "To sum up, the popularity of fast food comes from busy work and modern lifestyles. Although it brings short-term convenience, it destroys people's health and damages the ecological environment. People should balance their diet and reduce the frequency of eating out."
+      ]
+    },
+    "major": {
+      "word_count": 444,
+      "target_band_level_zh": "目标 Band 6.5-7.0",
+      "restructure_note_zh": "保留了因果分析的两段原因+两段影响结构，但每段增加了具体论证和因果链条：原因段细化了生活方式变化的社会背景，影响段增加了具体数据和对比。结论改为更有力的建议句式。",
+      "new_support_added_zh": [
+        "原因段增加了时间分配和社会节奏变化的论证",
+        "影响段增加了具体健康数据（如 WHO 关于肥胖的统计）",
+        "环境影响从垃圾扩展到更广泛的生态角度",
+        "家庭关系部分增加了代际差异和共同进餐价值的讨论"
+      ],
+      "paragraphs": [
+        {
+          "paragraph_role": "introduction",
+          "focus_zh": "引出快餐普及现象，点明原因和影响分析方向",
+          "fragments": [
+            {
+              "text": "In recent decades, the consumption of fast food has increased dramatically across all age groups worldwide. ",
+              "from_original": false
+            },
+            {
+              "text": "Numerous people now choose to eat takeaways and convenience food on a daily basis rather than preparing meals at home. ",
+              "from_original": true
+            },
+            {
+              "text": "This trend can be attributed to several social and lifestyle factors, and it also gives rise to a range of serious problems affecting both individuals and the wider society.",
+              "from_original": false
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "生活节奏加快是快餐普及的主要原因",
+          "fragments": [
+            {
+              "text": "The primary reason behind this shift is the increasingly hectic pace of modern life. ",
+              "from_original": false
+            },
+            {
+              "text": "Many workers spend long hours at their workplaces and face lengthy commutes, leaving them with limited time and energy for home cooking. ",
+              "from_original": true
+            },
+            {
+              "text": "Cooking requires shopping for ingredients, preparation, and cleaning up—all of which are time-consuming. ",
+              "from_original": false
+            },
+            {
+              "text": "In contrast, fast food can be ordered within minutes and delivered directly to one's door, offering unmatched convenience. ",
+              "from_original": true
+            },
+            {
+              "text": "Furthermore, fast food restaurants often offer tasty meals at affordable prices, which is particularly appealing to young consumers on a budget.",
+              "from_original": true
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "生活方式变化和社交媒体推动了快餐文化",
+          "fragments": [
+            {
+              "text": "Another contributing factor is the transformation of lifestyle preferences among younger generations. ",
+              "from_original": false
+            },
+            {
+              "text": "Many young people prioritize convenience and speed, viewing home cooking as outdated and unnecessarily time-consuming. ",
+              "from_original": true
+            },
+            {
+              "text": "Social media platforms are flooded with advertisements and influencer content promoting fast food, subtly shaping consumer habits. ",
+              "from_original": true
+            },
+            {
+              "text": "As a result, traditional eating habits—such as preparing meals from scratch and dining together as a family—are gradually being abandoned.",
+              "from_original": true
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "快餐对健康造成严重威胁",
+          "fragments": [
+            {
+              "text": "The health consequences of this trend are alarming. ",
+              "from_original": false
+            },
+            {
+              "text": "Most fast food items are high in oil, salt, and sugar, with low nutritional value. ",
+              "from_original": true
+            },
+            {
+              "text": "According to the World Health Organization, rising fast food consumption is closely linked to the global increase in obesity, high blood pressure, and type 2 diabetes. ",
+              "from_original": false
+            },
+            {
+              "text": "These chronic conditions not only reduce quality of life but also place a heavy burden on public healthcare systems.",
+              "from_original": true
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "快餐带来了环境问题和家庭关系弱化",
+          "fragments": [
+            {
+              "text": "Beyond personal health, the environmental cost of fast food is substantial. ",
+              "from_original": false
+            },
+            {
+              "text": "The excessive use of plastic packaging for takeaways generates enormous amounts of non-biodegradable waste, damaging ecosystems and contributing to global warming. ",
+              "from_original": true
+            },
+            {
+              "text": "Moreover, the rise of fast food culture weakens family bonds, as family members are less likely to sit down together for shared meals where they can talk about their day. ",
+              "from_original": true
+            },
+            {
+              "text": "This loss of regular family interaction can have subtle but lasting effects on communication and relationships within the household.",
+              "from_original": false
+            }
+          ]
+        },
+        {
+          "paragraph_role": "conclusion",
+          "focus_zh": "总结原因和影响，提出平衡饮食的建议",
+          "fragments": [
+            {
+              "text": "In conclusion, the popularity of fast food is driven by demanding work schedules, shifting lifestyle values, and powerful marketing on social media. ",
+              "from_original": true
+            },
+            {
+              "text": "While its convenience is undeniable, the long-term costs to personal health, the environment, and family cohesion are too significant to ignore. ",
+              "from_original": false
+            },
+            {
+              "text": "Individuals should therefore strive to maintain a balanced diet and reduce their reliance on fast food, while governments and schools can play a role in promoting nutritional awareness and healthy eating habits.",
+              "from_original": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "canonical_sentence_feedback": [
+    {
+      "sentence_id": "sentence-1",
+      "correction_id": "correction-1",
+      "sentence_number": 1,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-1-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "extremly",
+            "left_context": "become ",
+            "right_context": " populer",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "extremly 拼写错误，正确是 extremely",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "extremely: e-x-t-r-e-m-e-l-y，注意 -emely 的拼写顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "populer",
+            "left_context": "extremly ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "populer 拼写错误，正确是 popular",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：popular: p-o-p-u-l-a-r，注意是 -lar 不是 -ler。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "become",
+            "left_context": "food ",
+            "right_context": " extremly",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数不可数，谓语应用 becomes",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "第三人称单数主语 + 动词加 s: fast food becomes。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-4",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "age group",
+            "left_context": "in all ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "all age groups 泛指所有年龄层，group 应复数",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-1-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "extremly",
+            "left_context": "become ",
+            "right_context": " populer",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "extremly 拼写错误，正确是 extremely",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "extremely: e-x-t-r-e-m-e-l-y，注意 -emely 的拼写顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "populer",
+            "left_context": "extremly ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "populer 拼写错误，正确是 popular",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：popular: p-o-p-u-l-a-r，注意是 -lar 不是 -ler。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "become",
+            "left_context": "food ",
+            "right_context": " extremly",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数不可数，谓语应用 becomes",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "第三人称单数主语 + 动词加 s: fast food becomes。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-4",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "age group",
+            "left_context": "in all ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "all age groups 泛指所有年龄层，group 应复数",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "拼写两处 level_1，语法两处 level_1",
+        "redundancy_check_zh": "各自独立不重复",
+        "anchor_check_zh": "完整单词锚点",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-1-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "extremly",
+            "left_context": "become ",
+            "right_context": " populer",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "extremly 拼写错误，正确是 extremely",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "extremely: e-x-t-r-e-m-e-l-y，注意 -emely 的拼写顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "populer",
+            "left_context": "extremly ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "populer 拼写错误，正确是 popular",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：popular: p-o-p-u-l-a-r，注意是 -lar 不是 -ler。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "become",
+            "left_context": "food ",
+            "right_context": " extremly",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数不可数，谓语应用 becomes",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "第三人称单数主语 + 动词加 s: fast food becomes。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-1-4",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "age group",
+            "left_context": "in all ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "all age groups 泛指所有年龄层，group 应复数",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "三处拼写错误（extremly/populer）和主谓不一致、名词复数问题。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "become 改为 becomes",
+        "extremly 改为 extremely",
+        "populer 改为 popular",
+        "age group 改为 age groups"
+      ],
+      "corrected_sentence": "At present, fast food becomes extremely popular in all age groups.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "At present, fast food ",
+          "highlighted": false
+        },
+        {
+          "text": "becomes",
+          "highlighted": true
+        },
+        {
+          "text": " ",
+          "highlighted": false
+        },
+        {
+          "text": "extremely",
+          "highlighted": true
+        },
+        {
+          "text": " ",
+          "highlighted": false
+        },
+        {
+          "text": "popular",
+          "highlighted": true
+        },
+        {
+          "text": " in all ",
+          "highlighted": false
+        },
+        {
+          "text": "age groups",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-2",
+      "correction_id": "correction-2",
+      "sentence_number": 2,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-2-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Numerious",
+            "left_context": "",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Numerious 拼写错误，正确是 Numerous",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：numerous: n-u-m-e-r-o-u-s，注意没有 i。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "themself",
+            "left_context": "by ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "themself 不是标准词，应用 themselves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "反身代词复数形式是 themselves，不是 themself。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-3",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chose",
+            "left_context": "Numerious people ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "描述普遍现状应用一般现在时 choose，chose 是过去式",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "一般现在时描述现状用 choose，过去式 chose 表示过去发生的动作。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-2-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Numerious",
+            "left_context": "",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Numerious 拼写错误，正确是 Numerous",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：numerous: n-u-m-e-r-o-u-s，注意没有 i。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "themself",
+            "left_context": "by ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "themself 不是标准词，应用 themselves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "反身代词复数形式是 themselves，不是 themself。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-3",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chose",
+            "left_context": "Numerious people ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "描述普遍现状应用一般现在时 choose，chose 是过去式",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "一般现在时描述现状用 choose，过去式 chose 表示过去发生的动作。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "两个拼写 + 时态问题，都是 level_1",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整词锚点",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-2-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Numerious",
+            "left_context": "",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Numerious 拼写错误，正确是 Numerous",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：numerous: n-u-m-e-r-o-u-s，注意没有 i。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "themself",
+            "left_context": "by ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "themself 不是标准词，应用 themselves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "反身代词复数形式是 themselves，不是 themself。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-2-3",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chose",
+            "left_context": "Numerious people ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "描述普遍现状应用一般现在时 choose，chose 是过去式",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "一般现在时描述现状用 choose，过去式 chose 表示过去发生的动作。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "Numerious 拼错、themself 不规范、chose 应用现在式。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Numerious 改为 Numerous",
+        "chose 改为 choose",
+        "themself 改为 themselves",
+        "meal 改为 meals"
+      ],
+      "corrected_sentence": "Numerous people choose to eat takeaway and junk food every day, rather than cook meals by themselves.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Numerous",
+          "highlighted": true
+        },
+        {
+          "text": " people ",
+          "highlighted": false
+        },
+        {
+          "text": "choose",
+          "highlighted": true
+        },
+        {
+          "text": " to eat takeaway and junk food every day, rather than cook ",
+          "highlighted": false
+        },
+        {
+          "text": "meals",
+          "highlighted": true
+        },
+        {
+          "text": " by ",
+          "highlighted": false
+        },
+        {
+          "text": "themselves",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-3",
+      "correction_id": "correction-3",
+      "sentence_number": 3,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-3-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "reason",
+            "left_context": "many ",
+            "right_context": " for",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "many 后跟可数名词复数，reason 应加 s",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "many + 可数名词复数：many reasons。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-3-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "servere",
+            "left_context": "brings ",
+            "right_context": " hidden",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "servere 拼写错误，正确是 severe",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-3-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "trobles",
+            "left_context": "hidden ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "trobles 拼写错误，正确是 troubles",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：trouble: t-r-o-u-b-l-e（需修改）"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-3-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "reason",
+            "left_context": "many ",
+            "right_context": " for",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "many 后跟可数名词复数，reason 应加 s",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "many + 可数名词复数：many reasons。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-3-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "servere",
+            "left_context": "brings ",
+            "right_context": " hidden",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "servere 拼写错误，正确是 severe",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-3-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "trobles",
+            "left_context": "hidden ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "trobles 拼写错误，正确是 troubles",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：trouble: t-r-o-u-b-l-e（需修改）"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "复数 + 两个拼写，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-3-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "reason",
+            "left_context": "many ",
+            "right_context": " for",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "many 后跟可数名词复数，reason 应加 s",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "many + 可数名词复数：many reasons。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-3-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "servere",
+            "left_context": "brings ",
+            "right_context": " hidden",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "servere 拼写错误，正确是 severe",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-3-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "trobles",
+            "left_context": "hidden ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "trobles 拼写错误，正确是 troubles",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：trouble: t-r-o-u-b-l-e（需修改）"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "many reason 应复数，severe 和 trobles 拼写错误。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "reason 改为 reasons",
+        "servere 改为 severe（拼写）",
+        "trobles 改为 troubles"
+      ],
+      "corrected_sentence": "There are many reasons for this trend, and it also brings severe hidden troubles to individuals and society.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "There are many ",
+          "highlighted": false
+        },
+        {
+          "text": "reasons",
+          "highlighted": true
+        },
+        {
+          "text": " for this trend, and it also brings ",
+          "highlighted": false
+        },
+        {
+          "text": "severe",
+          "highlighted": true
+        },
+        {
+          "text": " hidden ",
+          "highlighted": false
+        },
+        {
+          "text": "troubles",
+          "highlighted": true
+        },
+        {
+          "text": " to individuals and society.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-4",
+      "correction_id": "correction-4",
+      "sentence_number": 4,
+      "diagnostic_draft": [
+        {
+          "issue_id": "sentence-4-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "The",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "sentence-4-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "The",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "句子正确无需修改",
+        "redundancy_check_zh": "无",
+        "anchor_check_zh": "无",
+        "teaching_value_check_zh": "无",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "sentence-4-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "The",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "该句无显著语言错误。但 reason of 应为 reason for；busy life 通常用复数 lives。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "reason of 改为 reason for",
+        "busy life 改为 busy lives"
+      ],
+      "corrected_sentence": "The main reason for this phenomenon is people's busy lives.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "The main reason ",
+          "highlighted": false
+        },
+        {
+          "text": "for",
+          "highlighted": true
+        },
+        {
+          "text": " this phenomenon is people's busy ",
+          "highlighted": false
+        },
+        {
+          "text": "lives",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-5",
+      "correction_id": "correction-5",
+      "sentence_number": 5,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-5-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "worker",
+            "left_context": "Most ",
+            "right_context": " spend",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Most 后跟可数复数 workers",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "most + 可数名词复数：most workers。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "long time",
+            "left_context": "spend ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "a long time 中 a 不可省略",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "spend a long time: 冠词 a 不可省略。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-3",
+          "core_issue_key": "logic_expression",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "句子结构",
+          "error_type_en": "Sentence Structure",
+          "anchor": {
+            "anchor_text": "they have less free time",
+            "left_context": "company, ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "两个独立分句不能直接用逗号连接，应用 and 或改句号",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "英语中两个完整句子之间不能用逗号（comma splice），要用句号或连词。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-5-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "worker",
+            "left_context": "Most ",
+            "right_context": " spend",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Most 后跟可数复数 workers",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "most + 可数名词复数：most workers。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "long time",
+            "left_context": "spend ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "a long time 中 a 不可省略",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "spend a long time: 冠词 a 不可省略。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-3",
+          "core_issue_key": "logic_expression",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "句子结构",
+          "error_type_en": "Sentence Structure",
+          "anchor": {
+            "anchor_text": "they have less free time",
+            "left_context": "company, ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "两个独立分句不能直接用逗号连接，应用 and 或改句号",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "英语中两个完整句子之间不能用逗号（comma splice），要用句号或连词。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "复数、冠词 level_1，句式 level_3",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词组锚点",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-5-1",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "worker",
+            "left_context": "Most ",
+            "right_context": " spend",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Most 后跟可数复数 workers",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "most + 可数名词复数：most workers。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "long time",
+            "left_context": "spend ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "a long time 中 a 不可省略",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "spend a long time: 冠词 a 不可省略。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-5-3",
+          "core_issue_key": "logic_expression",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "句子结构",
+          "error_type_en": "Sentence Structure",
+          "anchor": {
+            "anchor_text": "they have less free time",
+            "left_context": "company, ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "两个独立分句不能直接用逗号连接，应用 and 或改句号",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "英语中两个完整句子之间不能用逗号（comma splice），要用句号或连词。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "worker 应复数；缺 a；逗号连接两个完整句子。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Most worker 改为 Most workers",
+        "spend long time 改为 spend a long time",
+        "逗号改 so/and"
+      ],
+      "corrected_sentence": "Most workers spend a long time in the company, so they have less free time to prepare food.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Most ",
+          "highlighted": false
+        },
+        {
+          "text": "workers",
+          "highlighted": true
+        },
+        {
+          "text": " spend ",
+          "highlighted": false
+        },
+        {
+          "text": "a long time",
+          "highlighted": true
+        },
+        {
+          "text": " in the company, ",
+          "highlighted": false
+        },
+        {
+          "text": "so",
+          "highlighted": true
+        },
+        {
+          "text": " they have less free time to prepare food.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-6",
+      "correction_id": "correction-6",
+      "sentence_number": 6,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-6-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "need",
+            "left_context": "Cooking ",
+            "right_context": " lots",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语，谓语用单三 needs",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "动名词短语作主语谓语加 s: Cooking needs...。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "step",
+            "left_context": "lots of ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：lots of step 改为 lots of steps",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "meterial",
+            "left_context": "raw ",
+            "right_context": " but",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "meterial 拼写错误，正确是 material",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：material: m-a-t-e-r-i-a-l，注意 -eria- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "orderd",
+            "left_context": "be ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "orderd 拼写错误，正确是 ordered",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-5",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "minute",
+            "left_context": "few ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：few minute 改为 few minutes",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-6-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "need",
+            "left_context": "Cooking ",
+            "right_context": " lots",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语，谓语用单三 needs",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "动名词短语作主语谓语加 s: Cooking needs...。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "step",
+            "left_context": "lots of ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：lots of step 改为 lots of steps",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "meterial",
+            "left_context": "raw ",
+            "right_context": " but",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "meterial 拼写错误，正确是 material",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：material: m-a-t-e-r-i-a-l，注意 -eria- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "orderd",
+            "left_context": "be ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "orderd 拼写错误，正确是 ordered",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-5",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "minute",
+            "left_context": "few ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：few minute 改为 few minutes",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "主谓一致 level_1，拼写两处，复数两处",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-6-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "need",
+            "left_context": "Cooking ",
+            "right_context": " lots",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语，谓语用单三 needs",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "动名词短语作主语谓语加 s: Cooking needs...。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "step",
+            "left_context": "lots of ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：lots of step 改为 lots of steps",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "meterial",
+            "left_context": "raw ",
+            "right_context": " but",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "meterial 拼写错误，正确是 material",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：material: m-a-t-e-r-i-a-l，注意 -eria- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-6-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "orderd",
+            "left_context": "be ",
+            "right_context": " in",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "orderd 拼写错误，正确是 ordered",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-6-5",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "minute",
+            "left_context": "few ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：few minute 改为 few minutes",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "主谓不一致、两个拼写错误、两处名词复数问题。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "need 改为 needs",
+        "step 改为 steps",
+        "meterial 改为 material",
+        "orderd 改为 ordered",
+        "minute 改为 minutes",
+        "send 改为 sent"
+      ],
+      "corrected_sentence": "Cooking needs lots of steps and raw materials, but fast food can be ordered in a few minutes and sent to home quickly.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Cooking ",
+          "highlighted": false
+        },
+        {
+          "text": "needs",
+          "highlighted": true
+        },
+        {
+          "text": " lots of ",
+          "highlighted": false
+        },
+        {
+          "text": "steps",
+          "highlighted": true
+        },
+        {
+          "text": " and raw ",
+          "highlighted": false
+        },
+        {
+          "text": "materials",
+          "highlighted": true
+        },
+        {
+          "text": ", but fast food can be ",
+          "highlighted": false
+        },
+        {
+          "text": "ordered",
+          "highlighted": true
+        },
+        {
+          "text": " in a few ",
+          "highlighted": false
+        },
+        {
+          "text": "minutes",
+          "highlighted": true
+        },
+        {
+          "text": " and ",
+          "highlighted": false
+        },
+        {
+          "text": "sent",
+          "highlighted": true
+        },
+        {
+          "text": " to home quickly.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-7",
+      "correction_id": "correction-7",
+      "sentence_number": 7,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-7-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "固定搭配",
+          "error_type_en": "Collocation",
+          "anchor": {
+            "anchor_text": "Beside,",
+            "left_context": "",
+            "right_context": " many",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Beside 是\"在旁边\"，应改为 Besides（此外）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "beside = 在...旁边；besides = 此外、而且。不要混淆。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "resturant",
+            "left_context": "food ",
+            "right_context": " provide",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "resturant 拼写错误，正确是 restaurant",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：restaurant: r-e-s-t-a-u-r-a-n-t，注意 -au- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-3",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "customer",
+            "left_context": "young ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "泛指顾客用复数 customers",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-7-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "固定搭配",
+          "error_type_en": "Collocation",
+          "anchor": {
+            "anchor_text": "Beside,",
+            "left_context": "",
+            "right_context": " many",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Beside 是\"在旁边\"，应改为 Besides（此外）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "beside = 在...旁边；besides = 此外、而且。不要混淆。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "resturant",
+            "left_context": "food ",
+            "right_context": " provide",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "resturant 拼写错误，正确是 restaurant",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：restaurant: r-e-s-t-a-u-r-a-n-t，注意 -au- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-3",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "customer",
+            "left_context": "young ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "泛指顾客用复数 customers",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "搭配、拼写、复数各一，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-7-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "固定搭配",
+          "error_type_en": "Collocation",
+          "anchor": {
+            "anchor_text": "Beside,",
+            "left_context": "",
+            "right_context": " many",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Beside 是\"在旁边\"，应改为 Besides（此外）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "beside = 在...旁边；besides = 此外、而且。不要混淆。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "resturant",
+            "left_context": "food ",
+            "right_context": " provide",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "resturant 拼写错误，正确是 restaurant",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：restaurant: r-e-s-t-a-u-r-a-n-t，注意 -au- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-7-3",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "customer",
+            "left_context": "young ",
+            "right_context": " to",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "泛指顾客用复数 customers",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "Beside 误用为 Besides；resturant 拼写；customer 应复数。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Beside 改为 Besides",
+        "resturant 改为 restaurant(s)",
+        "customer 改为 customers",
+        "with low price 改为 at low prices"
+      ],
+      "corrected_sentence": "Besides, many fast food restaurants provide tasty food at low prices, which attract young customers to buy it regularly.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Besides",
+          "highlighted": true
+        },
+        {
+          "text": ", many fast food ",
+          "highlighted": false
+        },
+        {
+          "text": "restaurants",
+          "highlighted": true
+        },
+        {
+          "text": " provide tasty food ",
+          "highlighted": false
+        },
+        {
+          "text": "at low prices",
+          "highlighted": true
+        },
+        {
+          "text": ", which attract young ",
+          "highlighted": false
+        },
+        {
+          "text": "customers",
+          "highlighted": true
+        },
+        {
+          "text": " to buy it ",
+          "highlighted": false
+        },
+        {
+          "text": "regularly",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-8",
+      "correction_id": "correction-8",
+      "sentence_number": 8,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-8-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "change of ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应写为 lifestyle（一个词）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "lifestyle 是合成词，不必分开写。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-8-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "change of ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应写为 lifestyle（一个词）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "lifestyle 是合成词，不必分开写。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "简单拼写问题",
+        "redundancy_check_zh": "单问题",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-8-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "change of ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应写为 lifestyle（一个词）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "lifestyle 是合成词，不必分开写。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "life style 应连写为 lifestyle。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "life style 改为 lifestyle"
+      ],
+      "corrected_sentence": "Another factor is the change of lifestyle.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Another factor is the change of ",
+          "highlighted": false
+        },
+        {
+          "text": "lifestyle",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-9",
+      "correction_id": "correction-9",
+      "sentence_number": 9,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-9-1",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chase",
+            "left_context": "like ",
+            "right_context": " fashion",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "like 后跟动名词或不定式：like chasing / like to chase",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：like + V-ing / to do: young generation like chasing fashion。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-9-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convinent",
+            "left_context": "and ",
+            "right_context": " life",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convinent 拼写错误，正确是 convenient",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenient: c-o-n-v-e-n-i-e-n-t，注意中间的 -enie-。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-9-1",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chase",
+            "left_context": "like ",
+            "right_context": " fashion",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "like 后跟动名词或不定式：like chasing / like to chase",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：like + V-ing / to do: young generation like chasing fashion。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-9-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convinent",
+            "left_context": "and ",
+            "right_context": " life",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convinent 拼写错误，正确是 convenient",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenient: c-o-n-v-e-n-i-e-n-t，注意中间的 -enie-。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "语法 level_1，拼写 level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-9-1",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "chase",
+            "left_context": "like ",
+            "right_context": " fashion",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "like 后跟动名词或不定式：like chasing / like to chase",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：like + V-ing / to do: young generation like chasing fashion。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-9-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convinent",
+            "left_context": "and ",
+            "right_context": " life",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convinent 拼写错误，正确是 convenient",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenient: c-o-n-v-e-n-i-e-n-t，注意中间的 -enie-。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "like 后动词形式错误；convinent 拼错。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Young generation 改为 The young generation",
+        "like chase 改为 like chasing",
+        "convinent 改为 convenient"
+      ],
+      "corrected_sentence": "The young generation likes chasing fashion and convenient life.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "The young generation ",
+          "highlighted": false
+        },
+        {
+          "text": "likes",
+          "highlighted": true
+        },
+        {
+          "text": " ",
+          "highlighted": false
+        },
+        {
+          "text": "chasing",
+          "highlighted": true
+        },
+        {
+          "text": " fashion and ",
+          "highlighted": false
+        },
+        {
+          "text": "convenient",
+          "highlighted": true
+        },
+        {
+          "text": " life.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-10",
+      "correction_id": "correction-10",
+      "sentence_number": 10,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-10-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "tired",
+            "left_context": "cooking is ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "tired（疲倦的）应改为 tiring（令人疲倦的）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "-ed 形容感受，-ing 形容事物性质：cooking is tiring（做饭很累人）。"
+              },
+              {
+                "kind": "example",
+                "content_zh": "正确用法：The work is tiring. / I feel tired after work.（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-2",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "waste",
+            "left_context": "and ",
+            "right_context": " time",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列需一致：is tiring and wastes time",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "is tiring and wastes time，wastes 需加 s 与主语保持一致。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "taste",
+            "left_context": "fast food ",
+            "right_context": " delicious",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数，谓语用 tastes 和 saves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "fast food tastes... and saves...，两个动词都要加 s。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-10-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "tired",
+            "left_context": "cooking is ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "tired（疲倦的）应改为 tiring（令人疲倦的）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "-ed 形容感受，-ing 形容事物性质：cooking is tiring（做饭很累人）。"
+              },
+              {
+                "kind": "example",
+                "content_zh": "正确用法：The work is tiring. / I feel tired after work.（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-2",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "waste",
+            "left_context": "and ",
+            "right_context": " time",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列需一致：is tiring and wastes time",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "is tiring and wastes time，wastes 需加 s 与主语保持一致。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "taste",
+            "left_context": "fast food ",
+            "right_context": " delicious",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数，谓语用 tastes 和 saves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "fast food tastes... and saves...，两个动词都要加 s。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "用词 level_2 展开，动词形式 level_1",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整单词锚点",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-10-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "tired",
+            "left_context": "cooking is ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "tired（疲倦的）应改为 tiring（令人疲倦的）",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "-ed 形容感受，-ing 形容事物性质：cooking is tiring（做饭很累人）。"
+              },
+              {
+                "kind": "example",
+                "content_zh": "正确用法：The work is tiring. / I feel tired after work.（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-2",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "waste",
+            "left_context": "and ",
+            "right_context": " time",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列需一致：is tiring and wastes time",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "is tiring and wastes time，wastes 需加 s 与主语保持一致。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-10-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "taste",
+            "left_context": "fast food ",
+            "right_context": " delicious",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 fast food 是单数，谓语用 tastes 和 saves",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "fast food tastes... and saves...，两个动词都要加 s。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "tired 应改为 tiring；waste/taste/save 需加 s。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "tired 改为 tiring",
+        "waste 改为 wastes",
+        "taste 改为 tastes",
+        "save 改为 saves"
+      ],
+      "corrected_sentence": "They believe home cooking is tiring and wastes time, while fast food tastes delicious and saves much energy.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "They believe home cooking is ",
+          "highlighted": false
+        },
+        {
+          "text": "tiring",
+          "highlighted": true
+        },
+        {
+          "text": " and ",
+          "highlighted": false
+        },
+        {
+          "text": "wastes",
+          "highlighted": true
+        },
+        {
+          "text": " time, while fast food ",
+          "highlighted": false
+        },
+        {
+          "text": "tastes",
+          "highlighted": true
+        },
+        {
+          "text": " delicious and ",
+          "highlighted": false
+        },
+        {
+          "text": "saves",
+          "highlighted": true
+        },
+        {
+          "text": " much energy.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-11",
+      "correction_id": "correction-11",
+      "sentence_number": 11,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-11-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Advertisment",
+            "left_context": "",
+            "right_context": " on",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Advertisment 拼写错误，正确是 Advertisement",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：advertisement: a-d-v-e-r-t-i-s-e-m-e-n-t，注意 -ise- 不是 -isi-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-11-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "guide",
+            "left_context": "media also ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 Advertisement 是单数，谓语用 guides",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-11-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "habbit",
+            "left_context": "eating ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "habbit 拼写错误，正确是 habit",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "habit: h-a-b-i-t，单 t，不是双 b 双 t。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-11-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Advertisment",
+            "left_context": "",
+            "right_context": " on",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Advertisment 拼写错误，正确是 Advertisement",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：advertisement: a-d-v-e-r-t-i-s-e-m-e-n-t，注意 -ise- 不是 -isi-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-11-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "guide",
+            "left_context": "media also ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 Advertisement 是单数，谓语用 guides",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-11-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "habbit",
+            "left_context": "eating ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "habbit 拼写错误，正确是 habit",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "habit: h-a-b-i-t，单 t，不是双 b 双 t。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "拼写两处 + 主谓一致",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-11-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Advertisment",
+            "left_context": "",
+            "right_context": " on",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Advertisment 拼写错误，正确是 Advertisement",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：advertisement: a-d-v-e-r-t-i-s-e-m-e-n-t，注意 -ise- 不是 -isi-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-11-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "guide",
+            "left_context": "media also ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 Advertisement 是单数，谓语用 guides",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-11-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "habbit",
+            "left_context": "eating ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "habbit 拼写错误，正确是 habit",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "habit: h-a-b-i-t，单 t，不是双 b 双 t。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "Advertisment 拼错；谓语用 guides；habbit 拼错。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Advertisment 改为 Advertisement",
+        "guide 改为 guides",
+        "habbit 改为 habit(s)"
+      ],
+      "corrected_sentence": "Advertisement on social media also guides people to accept fast food culture, making them slowly give up traditional eating habits.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Advertisement",
+          "highlighted": true
+        },
+        {
+          "text": " on social media also ",
+          "highlighted": false
+        },
+        {
+          "text": "guides",
+          "highlighted": true
+        },
+        {
+          "text": " people to accept fast food culture, ",
+          "highlighted": false
+        },
+        {
+          "text": "making",
+          "highlighted": true
+        },
+        {
+          "text": " them slowly give up traditional eating ",
+          "highlighted": false
+        },
+        {
+          "text": "habits",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-12",
+      "correction_id": "correction-12",
+      "sentence_number": 12,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-12-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "create",
+            "left_context": "trend ",
+            "right_context": " plenty",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 this trend 是单三，谓语用 creates",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "this trend creates: 单数主语 + 动词加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-12-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "influnce",
+            "left_context": "negative ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "influnce 拼写错误，正确是 influence",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：influence: i-n-f-l-u-e-n-c-e，不是 -unce。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-12-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "create",
+            "left_context": "trend ",
+            "right_context": " plenty",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 this trend 是单三，谓语用 creates",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "this trend creates: 单数主语 + 动词加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-12-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "influnce",
+            "left_context": "negative ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "influnce 拼写错误，正确是 influence",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：influence: i-n-f-l-u-e-n-c-e，不是 -unce。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "主谓一致 + 拼写，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-12-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "create",
+            "left_context": "trend ",
+            "right_context": " plenty",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 this trend 是单三，谓语用 creates",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "this trend creates: 单数主语 + 动词加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-12-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "influnce",
+            "left_context": "negative ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "influnce 拼写错误，正确是 influence",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：influence: i-n-f-l-u-e-n-c-e，不是 -unce。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "谓语用 creates；influnce 拼错。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "create 改为 creates",
+        "influnce 改为 influence"
+      ],
+      "corrected_sentence": "However, this trend creates plenty of negative influence.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "However, this trend ",
+          "highlighted": false
+        },
+        {
+          "text": "creates",
+          "highlighted": true
+        },
+        {
+          "text": " plenty of negative ",
+          "highlighted": false
+        },
+        {
+          "text": "influence",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-13",
+      "correction_id": "correction-13",
+      "sentence_number": 13,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-13-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Fisrtly",
+            "left_context": "",
+            "right_context": " most",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Fisrtly 拼写错误，正确是 Firstly",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：firstly: f-i-r-s-t-l-y，注意 -rst- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "suger",
+            "left_context": "salt and ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "suger 拼写错误，正确是 sugar",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：sugar: s-u-g-a-r，注意是 -gar 不是 -ger。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "contain",
+            "left_context": "food ",
+            "right_context": " too",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "fast food 是单数不可数，谓语用 contains",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-13-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Fisrtly",
+            "left_context": "",
+            "right_context": " most",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Fisrtly 拼写错误，正确是 Firstly",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：firstly: f-i-r-s-t-l-y，注意 -rst- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "suger",
+            "left_context": "salt and ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "suger 拼写错误，正确是 sugar",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：sugar: s-u-g-a-r，注意是 -gar 不是 -ger。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "contain",
+            "left_context": "food ",
+            "right_context": " too",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "fast food 是单数不可数，谓语用 contains",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "拼写两处 + 主谓一致，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-13-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Fisrtly",
+            "left_context": "",
+            "right_context": " most",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Fisrtly 拼写错误，正确是 Firstly",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：firstly: f-i-r-s-t-l-y，注意 -rst- 的顺序。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "suger",
+            "left_context": "salt and ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "suger 拼写错误，正确是 sugar",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：sugar: s-u-g-a-r，注意是 -gar 不是 -ger。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-13-3",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "contain",
+            "left_context": "food ",
+            "right_context": " too",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "fast food 是单数不可数，谓语用 contains",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "Fisrtly 和 suger 拼错；contain 用 contains。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Fisrtly 改为 Firstly",
+        "contain 改为 contains",
+        "suger 改为 sugar"
+      ],
+      "corrected_sentence": "Firstly, most fast food contains too much oil, salt and sugar.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Firstly",
+          "highlighted": true
+        },
+        {
+          "text": ", most fast food ",
+          "highlighted": false
+        },
+        {
+          "text": "contains",
+          "highlighted": true
+        },
+        {
+          "text": " too much oil, salt and ",
+          "highlighted": false
+        },
+        {
+          "text": "sugar",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-14",
+      "correction_id": "correction-14",
+      "sentence_number": 14,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-14-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "preasure",
+            "left_context": "blood ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "preasure 拼写错误，正确是 pressure",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：pressure: p-r-e-s-s-u-r-e，注意 -ss- 双写。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-14-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "chronical",
+            "left_context": "other ",
+            "right_context": " illness",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "chronical 拼写错误，正确是 chronic",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：chronic: c-h-r-o-n-i-c（形容词），不是 chronical。"
+              }
+            ]
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-14-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "preasure",
+            "left_context": "blood ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "preasure 拼写错误，正确是 pressure",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：pressure: p-r-e-s-s-u-r-e，注意 -ss- 双写。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-14-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "chronical",
+            "left_context": "other ",
+            "right_context": " illness",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "chronical 拼写错误，正确是 chronic",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：chronic: c-h-r-o-n-i-c（形容词），不是 chronical。"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "两个拼写错误，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-14-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "preasure",
+            "left_context": "blood ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "preasure 拼写错误，正确是 pressure",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：pressure: p-r-e-s-s-u-r-e，注意 -ss- 双写。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-14-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "chronical",
+            "left_context": "other ",
+            "right_context": " illness",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "chronical 拼写错误，正确是 chronic",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：chronic: c-h-r-o-n-i-c（形容词），不是 chronical。"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "preasure 和 chronical 拼写错误。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "preasure 改为 pressure",
+        "chronical 改为 chronic",
+        "illness 改为 illnesses"
+      ],
+      "corrected_sentence": "Long-term eating will lead to obesity, high blood pressure and other chronic illnesses.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Long-term eating will lead to obesity, high blood ",
+          "highlighted": false
+        },
+        {
+          "text": "pressure",
+          "highlighted": true
+        },
+        {
+          "text": " and other ",
+          "highlighted": false
+        },
+        {
+          "text": "chronic",
+          "highlighted": true
+        },
+        {
+          "text": " ",
+          "highlighted": false
+        },
+        {
+          "text": "illnesses",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-15",
+      "correction_id": "correction-15",
+      "sentence_number": 15,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-15-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "produce",
+            "left_context": "food ",
+            "right_context": " large",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语谓语用单三 produces",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "eating... produces: 动名词作主语谓语加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "large number of",
+            "left_context": "produce ",
+            "right_context": " plastic",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：a large number of 缺冠词 a",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "a large number of + 可数名词复数，冠词 a 不可省。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "enviroment",
+            "left_context": "natural ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "enviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t，注意中间 -iron-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-4",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "rubbish, which ",
+            "right_context": " the",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "which 指代 rubbish（不可数），谓语用 damages",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-15-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "produce",
+            "left_context": "food ",
+            "right_context": " large",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语谓语用单三 produces",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "eating... produces: 动名词作主语谓语加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "large number of",
+            "left_context": "produce ",
+            "right_context": " plastic",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：a large number of 缺冠词 a",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "a large number of + 可数名词复数，冠词 a 不可省。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "enviroment",
+            "left_context": "natural ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "enviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t，注意中间 -iron-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-4",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "rubbish, which ",
+            "right_context": " the",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "which 指代 rubbish（不可数），谓语用 damages",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "主谓一致两处 + 冠词 + 拼写，均为 level_1",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-15-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "produce",
+            "left_context": "food ",
+            "right_context": " large",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "动名词短语作主语谓语用单三 produces",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "eating... produces: 动名词作主语谓语加 s。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-2",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "冠词缺失",
+          "error_type_en": "Missing Article",
+          "anchor": {
+            "anchor_text": "large number of",
+            "left_context": "produce ",
+            "right_context": " plastic",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "注意：a large number of 缺冠词 a",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "a large number of + 可数名词复数，冠词 a 不可省。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "enviroment",
+            "left_context": "natural ",
+            "right_context": " and",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "enviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t，注意中间 -iron-。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-15-4",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "rubbish, which ",
+            "right_context": " the",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "which 指代 rubbish（不可数），谓语用 damages",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "主谓不一致、缺冠词、enviroment 拼写。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "produce 改为 produces",
+        "large number 改为 a large number of",
+        "enviroment 改为 environment",
+        "damage 改为 damages"
+      ],
+      "corrected_sentence": "Secondly, eating too much packaged food produces a large number of plastic rubbish, which damages the natural environment and worsens global warming.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Secondly, eating too much packaged food ",
+          "highlighted": false
+        },
+        {
+          "text": "produces",
+          "highlighted": true
+        },
+        {
+          "text": " ",
+          "highlighted": false
+        },
+        {
+          "text": "a large number",
+          "highlighted": true
+        },
+        {
+          "text": " of plastic rubbish, which ",
+          "highlighted": false
+        },
+        {
+          "text": "damages",
+          "highlighted": true
+        },
+        {
+          "text": " the natural ",
+          "highlighted": false
+        },
+        {
+          "text": "environment",
+          "highlighted": true
+        },
+        {
+          "text": " and worsens global warming.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-16",
+      "correction_id": "correction-16",
+      "sentence_number": 16,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-16-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Finaly",
+            "left_context": "",
+            "right_context": " family",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Finaly 拼写错误，正确是 Finally",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：finally: f-i-n-a-l-l-y，双 l + y。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-16-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "member",
+            "left_context": "family ",
+            "right_context": " seldom",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "family member 泛指应用复数 members",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-16-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Finaly",
+            "left_context": "",
+            "right_context": " family",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Finaly 拼写错误，正确是 Finally",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：finally: f-i-n-a-l-l-y，双 l + y。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-16-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "member",
+            "left_context": "family ",
+            "right_context": " seldom",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "family member 泛指应用复数 members",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "拼写 + 复数，level_1",
+        "redundancy_check_zh": "独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-16-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "Finaly",
+            "left_context": "",
+            "right_context": " family",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "Finaly 拼写错误，正确是 Finally",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：finally: f-i-n-a-l-l-y，双 l + y。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-16-2",
+          "core_issue_key": "countability",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "名词复数",
+          "error_type_en": "Noun Number",
+          "anchor": {
+            "anchor_text": "member",
+            "left_context": "family ",
+            "right_context": " seldom",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "family member 泛指应用复数 members",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "Finaly 拼错；member 应复数。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "Finaly 改为 Finally",
+        "family bond 改为 family bonds",
+        "member 改为 members"
+      ],
+      "corrected_sentence": "Finally, family bonds will be weak, because family members seldom eat together and share daily talk.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Finally",
+          "highlighted": true
+        },
+        {
+          "text": ", family ",
+          "highlighted": false
+        },
+        {
+          "text": "bonds",
+          "highlighted": true
+        },
+        {
+          "text": " will be weak, because family ",
+          "highlighted": false
+        },
+        {
+          "text": "members",
+          "highlighted": true
+        },
+        {
+          "text": " seldom eat together and share daily talk.",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-17",
+      "correction_id": "correction-17",
+      "sentence_number": 17,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-17-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "popular",
+            "left_context": "the ",
+            "right_context": " of",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "popular 是形容词，这里应用名词 popularity",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "the popularity of...（...的普及），popular 是形容词不能作主语。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-17-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "come",
+            "left_context": "food ",
+            "right_context": " from",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 the popularity 是单数，谓语用 comes",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-17-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "modern ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应连写为 lifestyle",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-17-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "popular",
+            "left_context": "the ",
+            "right_context": " of",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "popular 是形容词，这里应用名词 popularity",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "the popularity of...（...的普及），popular 是形容词不能作主语。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-17-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "come",
+            "left_context": "food ",
+            "right_context": " from",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 the popularity 是单数，谓语用 comes",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-17-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "modern ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应连写为 lifestyle",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "用词 level_2 展开，主谓一致 level_1，拼写 level_1",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-17-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice",
+          "anchor": {
+            "anchor_text": "popular",
+            "left_context": "the ",
+            "right_context": " of",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "popular 是形容词，这里应用名词 popularity",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "the popularity of...（...的普及），popular 是形容词不能作主语。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-17-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "come",
+            "left_context": "food ",
+            "right_context": " from",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 the popularity 是单数，谓语用 comes",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-17-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "life style",
+            "left_context": "modern ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "life style 应连写为 lifestyle",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "popular 应为 popularity；谓语用 comes；life style 连写。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "popular 改为 popularity",
+        "come 改为 comes",
+        "life style 改为 lifestyle"
+      ],
+      "corrected_sentence": "To sum up, the popularity of fast food comes from busy work and modern lifestyle.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "To sum up, the ",
+          "highlighted": false
+        },
+        {
+          "text": "popularity",
+          "highlighted": true
+        },
+        {
+          "text": " of fast food ",
+          "highlighted": false
+        },
+        {
+          "text": "comes",
+          "highlighted": true
+        },
+        {
+          "text": " from busy work and modern ",
+          "highlighted": false
+        },
+        {
+          "text": "lifestyle",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-18",
+      "correction_id": "correction-18",
+      "sentence_number": 18,
+      "diagnostic_draft": [
+        {
+          "issue_id": "iss-18-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "bring",
+            "left_context": "it ",
+            "right_context": " short",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 it 是单三，谓语用 brings",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-18-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convience",
+            "left_context": "short-time ",
+            "right_context": " it",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convience 拼写错误，正确是 convenience",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenience: c-o-n-v-e-n-i-e-n-c-e。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "distroy",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "distroy 拼写错误，正确是 destroys",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：destroy: d-e-s-t-r-o-y，不是 distroy。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "inviroment",
+            "left_context": "ecological ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "inviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-5",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列，damage 应与 brings 保持一致（但此处用第三人称单数 destroys）",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "iss-18-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "bring",
+            "left_context": "it ",
+            "right_context": " short",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 it 是单三，谓语用 brings",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-18-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convience",
+            "left_context": "short-time ",
+            "right_context": " it",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convience 拼写错误，正确是 convenience",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenience: c-o-n-v-e-n-i-e-n-c-e。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "distroy",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "distroy 拼写错误，正确是 destroys",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：destroy: d-e-s-t-r-o-y，不是 distroy。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "inviroment",
+            "left_context": "ecological ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "inviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-5",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列，damage 应与 brings 保持一致（但此处用第三人称单数 destroys）",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "主谓一致 + 三个拼写 + 动词形式",
+        "redundancy_check_zh": "各自独立",
+        "anchor_check_zh": "完整词",
+        "teaching_value_check_zh": "匹配",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "iss-18-1",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓不一致",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "bring",
+            "left_context": "it ",
+            "right_context": " short",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "主语 it 是单三，谓语用 brings",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "iss-18-2",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "convience",
+            "left_context": "short-time ",
+            "right_context": " it",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "convience 拼写错误，正确是 convenience",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：convenience: c-o-n-v-e-n-i-e-n-c-e。（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-3",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "distroy",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "distroy 拼写错误，正确是 destroys",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：destroy: d-e-s-t-r-o-y，不是 distroy。"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-4",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "inviroment",
+            "left_context": "ecological ",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "inviroment 拼写错误，正确是 environment",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "正确用法：environment: e-n-v-i-r-o-n-m-e-n-t（需修改）"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "iss-18-5",
+          "core_issue_key": "register",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式",
+          "error_type_en": "Verb Form",
+          "anchor": {
+            "anchor_text": "damage",
+            "left_context": "it ",
+            "right_context": " people",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "and 前后并列，damage 应与 brings 保持一致（但此处用第三人称单数 destroys）",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "主谓不一致、三个拼写错误。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "bring 改为 brings",
+        "convience 改为 convenience",
+        "distroy 改为 destroys",
+        "inviroment 改为 environment"
+      ],
+      "corrected_sentence": "Although it brings short-time convenience, it destroys people's health and damages the ecological environment.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "Although it ",
+          "highlighted": false
+        },
+        {
+          "text": "brings",
+          "highlighted": true
+        },
+        {
+          "text": " short-time ",
+          "highlighted": false
+        },
+        {
+          "text": "convenience",
+          "highlighted": true
+        },
+        {
+          "text": ", it ",
+          "highlighted": false
+        },
+        {
+          "text": "destroys",
+          "highlighted": true
+        },
+        {
+          "text": " people's health and damages the ecological ",
+          "highlighted": false
+        },
+        {
+          "text": "environment",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    },
+    {
+      "sentence_id": "sentence-19",
+      "correction_id": "correction-19",
+      "sentence_number": 19,
+      "diagnostic_draft": [
+        {
+          "issue_id": "sentence-19-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "People",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "sentence-19-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "People",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "句子正确",
+        "redundancy_check_zh": "无",
+        "anchor_check_zh": "无",
+        "teaching_value_check_zh": "无",
+        "final_decision": "ready"
+      },
+      "editorial_review_draft": [
+        {
+          "issue_id": "sentence-19-ok",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "other",
+          "error_type_zh": "无显著错误",
+          "error_type_en": "No Significant Error",
+          "anchor": {
+            "anchor_text": "People",
+            "left_context": "",
+            "right_context": "",
+            "related_anchor_texts": []
+          },
+          "teacher_note": {
+            "summary_zh": "该句无明显错误。",
+            "note_blocks": []
+          }
+        }
+      ],
+      "problems_found_zh": "该句基本正确。eating outside 通常说 eating out。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "eating outside 改为 eating out"
+      ],
+      "corrected_sentence": "People should balance their diet and reduce the frequency of eating out.",
+      "corrected_sentence_note_zh": "",
+      "corrected_sentence_fragments": [
+        {
+          "text": "People should balance their diet and reduce the frequency of eating ",
+          "highlighted": false
+        },
+        {
+          "text": "out",
+          "highlighted": true
+        },
+        {
+          "text": ".",
+          "highlighted": false
+        }
+      ]
+    }
+  ]
+}

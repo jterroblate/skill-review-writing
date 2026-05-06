@@ -1,0 +1,1128 @@
+{
+  "initial_score": {
+    "overall_band": 6.0,
+    "explanation": "The essay presents a clear position, but grammar control, overgeneralised wording, and underdeveloped support weaken accuracy and argument quality. The ideas are relevant, yet the response still feels too brief and too loosely controlled for a higher band.",
+    "explanation_zh": "这篇作文有明确立场，但语法控制、过于绝对的表达以及论证展开不足，都会削弱语言准确度和论证质量。观点方向基本切题，不过目前篇幅偏短、支撑偏薄，所以整体仍更接近 6 分水平。"
+  },
+  "essay": {
+    "paragraphs": [
+      {
+        "paragraph_id": "paragraph-1",
+        "sentences": [
+          {
+            "sentence_id": "sentence-1",
+            "correction_id": "correction-1",
+            "text": "In recent years, many students beleives that university education should be free for everyone.",
+            "annotations": [
+              {
+                "start": 31,
+                "end": 39,
+                "categories": [
+                  "grammar"
+                ]
+              },
+              {
+                "start": 31,
+                "end": 39,
+                "categories": [
+                  "spelling"
+                ]
+              },
+              {
+                "start": 81,
+                "end": 93,
+                "categories": [
+                  "other"
+                ]
+              }
+            ]
+          },
+          {
+            "sentence_id": "sentence-2",
+            "correction_id": "correction-2",
+            "text": "This view is understandable, but it overlooks the fact that governments have limited budgets.",
+            "annotations": [
+              {
+                "start": 36,
+                "end": 54,
+                "categories": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph_id": "paragraph-2",
+        "sentences": [
+          {
+            "sentence_id": "sentence-3",
+            "correction_id": "correction-3",
+            "text": "If tuition become zero, more people can enter university, however some learners may take the opportunity for granted and public money could be spent less carefully.",
+            "annotations": [
+              {
+                "start": 11,
+                "end": 17,
+                "categories": [
+                  "grammar"
+                ]
+              },
+              {
+                "start": 58,
+                "end": 65,
+                "categories": [
+                  "other"
+                ]
+              },
+              {
+                "start": 143,
+                "end": 163,
+                "categories": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "problem_summary": [
+    {
+      "category_key": "grammar",
+      "problem_type_zh": "语法错误",
+      "problem_type_en": "Grammar Errors",
+      "severity_rank": 1,
+      "estimated_score_loss_percent": 40.0,
+      "what_it_is": "这篇作文里的语法问题主要集中在主谓一致和动词形式控制上，说明句子一变长，你对谓语形式的监控就开始变松。",
+      "why_it_hurts_score": "IELTS 写作会直接看语法是否稳定。像 believe / becomes 这种基础层面的错误，如果同时出现在短文里，会让考官觉得你还没有真正稳住句子的骨架。",
+      "why_students_make_it": "从这篇作文看，你不是完全不会这些规则，而是写到论点推进和句子延长时，把注意力放在“意思能不能赶紧说完”，而不是“主语和谓语有没有重新配对”。",
+      "how_to_avoid": "以后修改这类作文时，不要只整体通读。请把每个谓语动词单独圈出来，逐个回查它前面的真正主语，特别是 many students、tuition、governments 这种最容易让你在写快时漏掉配对检查的名词。"
+    },
+    {
+      "category_key": "other",
+      "problem_type_zh": "表达与论证问题",
+      "problem_type_en": "Expression and Argument Issues",
+      "severity_rank": 2,
+      "estimated_score_loss_percent": 42.0,
+      "what_it_is": "你的主要非语法问题不是“完全不会表达”，而是绝对化措辞、连接词处理和搭配选择不够成熟，导致句子听起来像先有中文思路、再临时拼英文。",
+      "why_it_hurts_score": "这类问题会影响词汇质量、逻辑推进和学术语气。即使语法不全错，像 for everyone、overlooks the fact、spent less carefully 这种表达也会让文章显得生硬、笼统，论证层次上不去。",
+      "why_students_make_it": "这篇文章暴露出的习惯是：先急着把立场说出来，再用最直观的词去拼逻辑关系和评价语，所以语言虽然能传达大意，但缺少英语写作里更精确、更克制的组织方式。",
+      "how_to_avoid": "以后检查表达问题时，重点盯三类位置：绝对化词语、转折连接词、评价性搭配。每次看到 for everyone、however 这种硬转折，或者一个形容词/副词看起来只是“差不多能懂”时，就主动问自己：有没有更克制、更具体、更常见于英语议论文的说法。"
+    },
+    {
+      "category_key": "spelling",
+      "problem_type_zh": "拼写错误",
+      "problem_type_en": "Spelling Errors",
+      "severity_rank": 3,
+      "estimated_score_loss_percent": 18.0,
+      "what_it_is": "拼写错误数量不多，但它出现在 believe 这种高频核心词上，所以特别显眼。",
+      "why_it_hurts_score": "高频词拼错会给人一种“熟词也没有真正收住”的感觉，而且这次它还和主谓一致问题叠在同一处，等于一个位置同时暴露了两层控制问题。",
+      "why_students_make_it": "结合这篇作文来看，这更像是写作推进时的手误加自检不足，而不是完全不会拼这个词。也就是说，问题出在冲刺式输出之后没有回头扫重点词。",
+      "how_to_avoid": "最后检查时不要平均浏览所有单词，而是优先看主题词和高频动词。像 believe、education、budget 这种承担核心意义的词，值得你在交卷前停一秒重新拼一遍。"
+    }
+  ],
+  "chart": {
+    "slices": [
+      {
+        "label_zh": "语法",
+        "value": 40.0,
+        "color": "#DA8A67"
+      },
+      {
+        "label_zh": "表达/逻辑",
+        "value": 42.0,
+        "color": "#80B8D8"
+      },
+      {
+        "label_zh": "拼写",
+        "value": 18.0,
+        "color": "#E1C47C"
+      }
+    ]
+  },
+  "template_guidance": {
+    "task_type_key": "opinion",
+    "task_type_reason_zh": "题干核心问法是 \"To what extent do you agree or disagree?\"，要求作者明确表态，并说明自己同意到什么程度，所以属于典型观点类任务。",
+    "prompt_focus_zh": "这道题不是让你泛泛讨论“免费大学教育听起来好不好”，而是要求你判断自己支持到什么程度，并把“扩大机会”和“财政可持续性”这两条线组织成清晰的立场论证。",
+    "prompt_template": {
+      "title_zh": "大学教育是否应当免费：观点类题目定制框架",
+      "task_form_zh": "观点类任务，题干通常要求你说明自己在多大程度上同意或不同意。",
+      "task_form_examples_en": [
+        "To what extent do you agree or disagree?",
+        "Do you agree or disagree?"
+      ],
+      "prompt_reframing_zh": "先把题目改写成“高等教育应否由公共资金大规模承担”这类更可论证的表述，再明确你的支持程度，而不是只重复 free education 这个口号。",
+      "planning_note_zh": "这道题最稳的写法不是极端赞成或极端反对，而是先承认扩大机会的价值，再说明为什么全面免费会带来资金分配和责任感方面的问题。",
+      "intro_strategy_zh": "引言里先交代争议，再迅速亮出你的程度型立场，例如“我同意应降低门槛，但不同意无条件全面免费”。",
+      "body_structure_zh": "主体段可以按“为何值得支持部分公共投入”+“为何不应承诺全民免费”来展开。每段都要有解释层，而不是只有一个理由标签。",
+      "concession_strategy_zh": "如果你写部分同意，可以先让步承认教育机会的重要性，再把真正的限制点落到财政承受力、资源优先级和学生投入度上。",
+      "conclusion_strategy_zh": "结尾不要只重复观点，要回扣 extent：说明你支持的是扩大可及性，而不是没有条件地让所有人免费就读。",
+      "thesis_options_zh": [
+        "我支持降低高等教育门槛，但不认为全面免费是最负责任的政策方案。",
+        "我部分同意这一观点：政府应提供更强的支持，但不应承诺不设区分的全民免费大学教育。"
+      ],
+      "paragraph_plans": [
+        {
+          "paragraph_id": "intro",
+          "title_zh": "引言段",
+          "purpose_zh": "改写题目、说明争议，并亮出你的程度型立场。",
+          "content_points_zh": [
+            "点出免费大学教育的争议背景。",
+            "承认教育机会的重要性。",
+            "明确你是部分同意，而不是完全站在任一极端。"
+          ],
+          "sentence_stems_en": [
+            "The question of whether higher education should be free has become increasingly contested.",
+            "Although wider access to university is a legitimate goal, I do not believe a fully free system is always the most workable response.",
+            "I agree that financial barriers should be reduced, but I only partly support the idea of universal free tuition."
+          ],
+          "example_directions_zh": [
+            "可以把争议框定为“机会公平”和“公共财政责任”之间的权衡。"
+          ]
+        },
+        {
+          "paragraph_id": "body-1",
+          "title_zh": "主体段一：说明为什么值得支持公共投入",
+          "purpose_zh": "先建立你“部分同意”的正面基础，避免文章像单纯反驳题目。",
+          "content_points_zh": [
+            "说明高等教育带来的社会收益，而不仅是个人收益。",
+            "指出低收入学生被挡在门外会造成社会人才损失。",
+            "补一句这也是为什么政府应承担一定责任。"
+          ],
+          "sentence_stems_en": [
+            "There are strong reasons why governments should shoulder part of the cost of higher education.",
+            "University education often produces benefits that extend beyond the individual graduate.",
+            "If capable students are excluded for financial reasons alone, society loses valuable human capital."
+          ],
+          "example_directions_zh": [
+            "可以举医生、教师、工程师等职业对社会的长期贡献。"
+          ]
+        },
+        {
+          "paragraph_id": "body-2",
+          "title_zh": "主体段二：说明为什么不能简单承诺全面免费",
+          "purpose_zh": "把你的真正立场落到财政约束、资源优先级和责任感问题上。",
+          "content_points_zh": [
+            "指出全面免费会给公共财政带来长期压力。",
+            "说明 blanket policy 可能会导致资源分配效率下降。",
+            "把学生投入度或机会成本作为第二层解释。"
+          ],
+          "sentence_stems_en": [
+            "However, turning university into a universally free service would create serious funding pressures.",
+            "A blanket policy may sound fair in principle, yet it does not always distribute public money efficiently.",
+            "Resources devoted to free tuition for all might otherwise be used where they generate wider educational gains."
+          ],
+          "example_directions_zh": [
+            "可以比较高等教育与基础教育、教师培训或奖学金体系的资源优先级。"
+          ]
+        },
+        {
+          "paragraph_id": "conclusion",
+          "title_zh": "结尾段",
+          "purpose_zh": "总结你的程度型立场，并给出更合理的政策方向。",
+          "content_points_zh": [
+            "回扣自己是“支持扩大机会，但不支持全面免费”。",
+            "提出 scholarships, loans, targeted aid 这类更可执行的替代方案。"
+          ],
+          "sentence_stems_en": [
+            "In conclusion, I support wider access to university, but I do not support making it entirely free for everyone.",
+            "A more convincing solution is to expand targeted support rather than promise a blanket free-tuition system."
+          ],
+          "example_directions_zh": [
+            "结尾最好把“extent”说清楚，而不是只重复 free education is good or bad。"
+          ]
+        }
+      ],
+      "flexibility_note_zh": "如果你想写成完全不同意，也可以把第一主体段缩短，让第二主体段和第三主体段分别展开“财政压力”和“资源优先级”。关键不是固定段落数，而是让“程度”真正体现在结构上。"
+    },
+    "structure_tree": {
+      "node_id": "root",
+      "label_zh": "核心立场：部分同意扩大支持，但不同意全民全面免费",
+      "note_zh": "先承认教育机会的重要性，再说明全面免费并非最稳妥方案。",
+      "sample_en": "I support wider access to university, but I do not support a universally free system.",
+      "children": [
+        {
+          "node_id": "support-access",
+          "label_zh": "支撑点一：公共支持有必要",
+          "note_zh": "教育的收益不仅属于个人，也会反馈到社会层面。",
+          "sample_en": "Higher education can generate social as well as private benefits.",
+          "children": [
+            {
+              "node_id": "social-benefit",
+              "label_zh": "例子/解释：培养专业人才与提升生产力",
+              "note_zh": "说明为什么政府不应完全退出。",
+              "sample_en": "A better-educated workforce can strengthen innovation and productivity.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "node_id": "oppose-blanket",
+          "label_zh": "支撑点二：全面免费会带来代价",
+          "note_zh": "把重点放在财政承受力和资金效率，而不是情绪化反对。",
+          "sample_en": "A blanket free-tuition policy would place heavy pressure on public budgets.",
+          "children": [
+            {
+              "node_id": "budget-pressure",
+              "label_zh": "解释层：政府预算有限",
+              "note_zh": "指出公共资金不可能无限扩张。",
+              "sample_en": "Governments operate within limited budgets.",
+              "children": []
+            },
+            {
+              "node_id": "opportunity-cost",
+              "label_zh": "解释层：资源还有机会成本",
+              "note_zh": "可对比基础教育、教师培训或定向资助。",
+              "sample_en": "Public money may achieve wider gains when it is targeted rather than universal.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "node_id": "ending",
+          "label_zh": "收束：支持 targeted support，而非 blanket free tuition",
+          "note_zh": "把立场落回更可执行的政策选择。",
+          "sample_en": "Targeted aid is more convincing than a universally free model.",
+          "children": []
+        }
+      ]
+    }
+  },
+  "upgrades": {
+    "minor": {
+      "paragraphs": [
+        "In recent years, many students believe that university education should be more affordable for everyone. This view is understandable, but it does not fully consider that governments have limited budgets.",
+        "If tuition becomes free, more people can enter university; however, some learners may take the opportunity for granted, and public money may be used less responsibly."
+      ]
+    },
+    "major": {
+      "word_count": 282,
+      "target_band_level_zh": "目标示范水准：接近 Band 8.5-9 的教学型参考范文",
+      "restructure_note_zh": "保留了学生原文里“扩大机会值得支持”“政府预算有限”“部分学生可能不够珍惜机会”这三条核心想法，但重新写了 thesis，并扩展成“社会收益 vs. 财政与资源效率”的双主体结构。",
+      "new_support_added_zh": [
+        "补入了高等教育带来社会回报的论证层，如生产力、创新和人才培养。",
+        "新增了机会成本角度，比较全面免费与更有针对性的资助方案。",
+        "把原文笼统的担忧扩展成 public budgets、resource allocation 和 student commitment 三个更像 IELTS 的分析点。"
+      ],
+      "paragraphs": [
+        {
+          "paragraph_role": "introduction",
+          "focus_zh": "改写题目并明确“部分同意”的 thesis",
+          "fragments": [
+            {
+              "text": "University fees have become a major policy issue in many countries, and some people argue that ",
+              "from_original": false
+            },
+            {
+              "text": "higher education should be free for all students",
+              "from_original": true
+            },
+            {
+              "text": ". Although I agree that financial barriers should be reduced, I do not believe a completely free system is the most responsible answer. In my view, governments should widen access through targeted support while keeping public spending within realistic limits.",
+              "from_original": false
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "先承认公共投入的合理性，并把理由展开到社会收益层面",
+          "fragments": [
+            {
+              "text": "There are good reasons for governments to bear part of the cost of university education. A degree often creates benefits that extend beyond the individual graduate, because a better-educated workforce can improve productivity, encourage innovation, and reduce long-term dependence on welfare. From this perspective, the state should not treat higher education as a purely private purchase. If capable students are excluded simply because their families cannot afford tuition, society may lose future doctors, teachers, engineers, and researchers whose contribution would benefit a far wider public.",
+              "from_original": false
+            }
+          ]
+        },
+        {
+          "paragraph_role": "body",
+          "focus_zh": "说明为什么不能简单承诺 blanket free tuition",
+          "fragments": [
+            {
+              "text": "However, ",
+              "from_original": false
+            },
+            {
+              "text": "governments have limited budgets",
+              "from_original": true
+            },
+            {
+              "text": ", so a universally free model would create serious funding pressure and would not always use public money wisely. Not every course produces the same social return, and not every student approaches university with equal commitment. As the original essay suggests, ",
+              "from_original": false
+            },
+            {
+              "text": "some learners may take the opportunity for granted",
+              "from_original": true
+            },
+            {
+              "text": " when they do not share any of the cost. In addition, money used to remove all tuition fees might otherwise be invested in school facilities, teacher training, or targeted scholarships that support those most in need.",
+              "from_original": false
+            }
+          ]
+        },
+        {
+          "paragraph_role": "conclusion",
+          "focus_zh": "回扣 extent，并给出更稳妥的政策结论",
+          "fragments": [
+            {
+              "text": "For these reasons, I only partly agree with the idea of free university education. Public authorities should certainly make higher education more accessible, but they should do so through scholarships, subsidised loans, and need-based assistance rather than an unlimited promise of free tuition for everyone.",
+              "from_original": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "canonical_sentence_feedback": [
+    {
+      "sentence_id": "sentence-1",
+      "correction_id": "correction-1",
+      "sentence_number": 1,
+      "diagnostic_draft": [
+        {
+          "issue_id": "sentence-1-issue-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        },
+        {
+          "issue_id": "sentence-1-issue-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓一致错误",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        },
+        {
+          "issue_id": "sentence-1-issue-3",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "for everyone",
+            "start": 81,
+            "end": 93,
+            "left_context": "on should be free",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "sentence-1-issue-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"beleives\" 是明显的拼写错误，正确形式应为 \"believe\"",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "sentence-1-issue-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓一致错误",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "这里同时存在主谓一致问题：主语 many students 是复数，谓语",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "sentence-1-issue-3",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "for everyone",
+            "start": 81,
+            "end": 93,
+            "left_context": "on should be free",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"for everyone\" 让这个观点显得过于绝对，缺少现实政策讨论需要的分寸感",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "在 IELTS Task 2 里，立场可以明确，但表达通常需要留出条件、限制或程度。过于绝对的措辞会削弱论证的可信度"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "英语议论文更常见的是 more affordable, more widely accessible, available to a wider"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_review_draft": [
+        {
+          "issue_id": "sentence-1-issue-1",
+          "core_issue_key": "spelling",
+          "explanation_level": "level_1",
+          "display_category": "spelling",
+          "error_type_zh": "拼写错误",
+          "error_type_en": "Spelling Error",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"beleives\" 是明显的拼写错误，正确形式应为 \"believe\"",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "sentence-1-issue-2",
+          "core_issue_key": "subject_verb_agreement",
+          "explanation_level": "level_1",
+          "display_category": "grammar",
+          "error_type_zh": "主谓一致错误",
+          "error_type_en": "Subject-Verb Agreement",
+          "anchor": {
+            "anchor_text": "beleives",
+            "start": 31,
+            "end": 39,
+            "left_context": "rs, many students",
+            "right_context": "that university e",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "这里同时存在主谓一致问题：主语 many students 是复数，谓语",
+            "note_blocks": []
+          }
+        },
+        {
+          "issue_id": "sentence-1-issue-3",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "for everyone",
+            "start": 81,
+            "end": 93,
+            "left_context": "on should be free",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"for everyone\" 让这个观点显得过于绝对，缺少现实政策讨论需要的分寸感",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "在 IELTS Task 2 里，立场可以明确，但表达通常需要留出条件、限制或程度。过于绝对的措辞会削弱论证的可信度"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "英语议论文更常见的是 more affordable, more widely accessible, available to a wider"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "这句同时有几个局部问题，重点先处理 拼写错误、主谓一致错误、用词不当。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "把 \"beleives\" 改成 \"believe\"，这样既修正了拼写，也让 many students 对应正确的动词形式",
+        "把 \"for everyone\" 这种过于绝对的说法改得更有分寸，论证会更符合 IELTS 写作风格"
+      ],
+      "corrected_sentence": "In recent years, many students believe that university education should be more affordable for a wider range of learners.",
+      "corrected_sentence_note_zh": "本句对几个局部表达做了调整，原句框架尽量保留。",
+      "corrected_sentence_fragments": [
+        {
+          "text": "In recent years, many students ",
+          "highlighted": false
+        },
+        {
+          "text": "believe ",
+          "highlighted": true
+        },
+        {
+          "text": "that university education should be ",
+          "highlighted": false
+        },
+        {
+          "text": "more affordable ",
+          "highlighted": true
+        },
+        {
+          "text": "for ",
+          "highlighted": false
+        },
+        {
+          "text": "a wider range of learners.",
+          "highlighted": true
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "批注已改成面向学生的直接说明，没有保留系统式模板句。",
+        "redundancy_check_zh": "重复标签和重复解释已合并，只保留需要展示的主问题。",
+        "anchor_check_zh": "锚点选择为原句中的完整词或自然短语，没有截断单词。",
+        "teaching_value_check_zh": "讲解深度与错误复杂度匹配，简单问题短讲，复杂问题才展开。",
+        "final_decision": "ready"
+      }
+    },
+    {
+      "sentence_id": "sentence-2",
+      "correction_id": "correction-2",
+      "sentence_number": 2,
+      "diagnostic_draft": [
+        {
+          "issue_id": "sentence-2-issue-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "overlooks the fact",
+            "start": 36,
+            "end": 54,
+            "left_context": "standable, but it",
+            "right_context": "that governments",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "sentence-2-issue-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "overlooks the fact",
+            "start": 36,
+            "end": 54,
+            "left_context": "standable, but it",
+            "right_context": "that governments",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"overlooks the fact\" 语气偏重，但分析性不够强，放在这里会显得有点笼统",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "学术讨论里，反方论证通常更强调“没有充分考虑某个因素”而不是直接批评对方“忽视了事实”。后者语气更重，但信息密度未必更高"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "在议论文里，更常见的表达是 does not fully consider..., fails to account for..., or do"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_review_draft": [
+        {
+          "issue_id": "sentence-2-issue-1",
+          "core_issue_key": "word_choice",
+          "explanation_level": "level_2",
+          "display_category": "other",
+          "error_type_zh": "用词不当",
+          "error_type_en": "Word Choice Issue",
+          "anchor": {
+            "anchor_text": "overlooks the fact",
+            "start": 36,
+            "end": 54,
+            "left_context": "standable, but it",
+            "right_context": "that governments",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"overlooks the fact\" 语气偏重，但分析性不够强，放在这里会显得有点笼统",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "学术讨论里，反方论证通常更强调“没有充分考虑某个因素”而不是直接批评对方“忽视了事实”。后者语气更重，但信息密度未必更高"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "在议论文里，更常见的表达是 does not fully consider..., fails to account for..., or do"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "这句主要卡在 用词不当，把这个点想清楚就够了。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "把 \"overlooks the fact\" 换成更像分析型写作的表达，例如 \"does not fully consider\"，并把预算限制说"
+      ],
+      "corrected_sentence": "This view is understandable, but it does not fully consider that governments operate within limited budgets.",
+      "corrected_sentence_note_zh": "本句只对一个局部问题做了调整，原句框架基本保留。",
+      "corrected_sentence_fragments": [
+        {
+          "text": "This view is understandable, but it ",
+          "highlighted": false
+        },
+        {
+          "text": "does not fully consider ",
+          "highlighted": true
+        },
+        {
+          "text": "that governments ",
+          "highlighted": false
+        },
+        {
+          "text": "operate within ",
+          "highlighted": true
+        },
+        {
+          "text": "limited budgets.",
+          "highlighted": false
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "批注已改成面向学生的直接说明，没有保留系统式模板句。",
+        "redundancy_check_zh": "重复标签和重复解释已合并，只保留需要展示的主问题。",
+        "anchor_check_zh": "锚点选择为原句中的完整词或自然短语，没有截断单词。",
+        "teaching_value_check_zh": "讲解深度与错误复杂度匹配，简单问题短讲，复杂问题才展开。",
+        "final_decision": "ready"
+      }
+    },
+    {
+      "sentence_id": "sentence-3",
+      "correction_id": "correction-3",
+      "sentence_number": 3,
+      "diagnostic_draft": [
+        {
+          "issue_id": "sentence-3-issue-1",
+          "core_issue_key": "verb_form",
+          "explanation_level": "level_2",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式错误",
+          "error_type_en": "Verb Form Error",
+          "anchor": {
+            "anchor_text": "become",
+            "start": 11,
+            "end": 17,
+            "left_context": "If tuition",
+            "right_context": "zero, more people",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        },
+        {
+          "issue_id": "sentence-3-issue-2",
+          "core_issue_key": "connector_scope",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "连接词层级错误",
+          "error_type_en": "Connector Scope Error",
+          "anchor": {
+            "anchor_text": "however",
+            "start": 58,
+            "end": 65,
+            "left_context": "enter university,",
+            "right_context": "some learners may",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        },
+        {
+          "issue_id": "sentence-3-issue-3",
+          "core_issue_key": "collocation",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "搭配不自然",
+          "error_type_en": "Awkward Collocation",
+          "anchor": {
+            "anchor_text": "spent less carefully",
+            "start": 143,
+            "end": 163,
+            "left_context": "ic money could be",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": null
+        }
+      ],
+      "teacher_feedback_draft": [
+        {
+          "issue_id": "sentence-3-issue-1",
+          "core_issue_key": "verb_form",
+          "explanation_level": "level_2",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式错误",
+          "error_type_en": "Verb Form Error",
+          "anchor": {
+            "anchor_text": "become",
+            "start": 11,
+            "end": 17,
+            "left_context": "If tuition",
+            "right_context": "zero, more people",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "主语 tuition 是单数，因此这里的谓语应为 becomes，而不是 become",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "在条件句中，主句和从句都仍然需要正常遵守主谓一致规则。不能因为句子长、逻辑复杂，就忽略主语的单复数"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "tuition, education, technology, and unemployment 这类抽象名词如果在句中作单数主语，后面通常接 "
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "sentence-3-issue-2",
+          "core_issue_key": "connector_scope",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "连接词层级错误",
+          "error_type_en": "Connector Scope Error",
+          "anchor": {
+            "anchor_text": "however",
+            "start": 58,
+            "end": 65,
+            "left_context": "enter university,",
+            "right_context": "some learners may",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"however\" 放在这里并不是绝对错误，但转折插入得太突然，导致长句的逻辑推进显得生硬",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "连接词不仅要“意思对”，还要和句法结构配合。尤其是 however 这种转折词，经常需要配合分号、句号，或者更清晰的子句边界来使用"
+              },
+              {
+                "kind": "usage",
+                    "content_zh": "`however` 更常放在句号或分号后面，例如先写完整前句，再用 `However, ...` 引出转折。"
+              },
+              {
+                "kind": "context",
+                "content_zh": "你这句本来已经很长，前面有条件关系，后面又要转折。如果再把 however 随手插进去，就会让句子从“在说什么”变成“到底哪里开始转了”"
+              },
+              {
+                "kind": "direction",
+                "content_zh": "当句子已经同时包含条件、结果和转折时，优先把转折单独分出来，用分号或重新分句，让读者一眼看出逻辑切换点"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "sentence-3-issue-3",
+          "core_issue_key": "collocation",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "搭配不自然",
+          "error_type_en": "Awkward Collocation",
+          "anchor": {
+            "anchor_text": "spent less carefully",
+            "start": 143,
+            "end": 163,
+            "left_context": "ic money could be",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"spent less carefully\" 语义大致能懂，但在这里不是英语里更自然的搭配",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "搭配问题不是单个词错，而是词和词放在一起时不符合英语常见组合。英语会更关注“资金是否被负责地使用”，而不是字面上的“花得不够小心”"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "当讨论公共资金时，更常见的表达是 use public money responsibly, spend public money wisely, or allocate funds efficiently"
+              },
+              {
+                "kind": "context",
+                "content_zh": "这里的中文思路很像“钱花得不够谨慎”，直接翻成 less carefully 虽然意思靠近，但英语母语者更常从 responsibility, efficiency, or waste 的角度来组织这类句子"
+              },
+              {
+                "kind": "direction",
+                "content_zh": "遇到政策或资金类论证时，优先选择 responsibly, wisely, efficiently, or wastefully 这类更常见的评价方向，而不是机械地把中文副词照搬过去"
+              }
+            ]
+          }
+        }
+      ],
+      "editorial_review_draft": [
+        {
+          "issue_id": "sentence-3-issue-1",
+          "core_issue_key": "verb_form",
+          "explanation_level": "level_2",
+          "display_category": "grammar",
+          "error_type_zh": "动词形式错误",
+          "error_type_en": "Verb Form Error",
+          "anchor": {
+            "anchor_text": "become",
+            "start": 11,
+            "end": 17,
+            "left_context": "If tuition",
+            "right_context": "zero, more people",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "主语 tuition 是单数，因此这里的谓语应为 becomes，而不是 become",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "在条件句中，主句和从句都仍然需要正常遵守主谓一致规则。不能因为句子长、逻辑复杂，就忽略主语的单复数"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "tuition, education, technology, and unemployment 这类抽象名词如果在句中作单数主语，后面通常接 "
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "sentence-3-issue-2",
+          "core_issue_key": "connector_scope",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "连接词层级错误",
+          "error_type_en": "Connector Scope Error",
+          "anchor": {
+            "anchor_text": "however",
+            "start": 58,
+            "end": 65,
+            "left_context": "enter university,",
+            "right_context": "some learners may",
+            "related_anchor_texts": [
+              "If tuition become zero"
+            ]
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"however\" 放在这里并不是绝对错误，但转折插入得太突然，导致长句的逻辑推进显得生硬",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "连接词不仅要“意思对”，还要和句法结构配合。尤其是 however 这种转折词，经常需要配合分号、句号，或者更清晰的子句边界来使用"
+              },
+              {
+                "kind": "usage",
+                    "content_zh": "`however` 更常放在句号或分号后面，例如先写完整前句，再用 `However, ...` 引出转折。"
+              },
+              {
+                "kind": "context",
+                "content_zh": "你这句本来已经很长，前面有条件关系，后面又要转折。如果再把 however 随手插进去，就会让句子从“在说什么”变成“到底哪里开始转了”"
+              },
+              {
+                "kind": "direction",
+                "content_zh": "当句子已经同时包含条件、结果和转折时，优先把转折单独分出来，用分号或重新分句，让读者一眼看出逻辑切换点"
+              }
+            ]
+          }
+        },
+        {
+          "issue_id": "sentence-3-issue-3",
+          "core_issue_key": "collocation",
+          "explanation_level": "level_3",
+          "display_category": "other",
+          "error_type_zh": "搭配不自然",
+          "error_type_en": "Awkward Collocation",
+          "anchor": {
+            "anchor_text": "spent less carefully",
+            "start": 143,
+            "end": 163,
+            "left_context": "ic money could be",
+            "right_context": ".",
+            "related_anchor_texts": []
+          },
+          "keep": true,
+          "merged_into_issue_id": null,
+          "teacher_note": {
+            "summary_zh": "\"spent less carefully\" 语义大致能懂，但在这里不是英语里更自然的搭配",
+            "note_blocks": [
+              {
+                "kind": "rule",
+                "content_zh": "搭配问题不是单个词错，而是词和词放在一起时不符合英语常见组合。英语会更关注“资金是否被负责地使用”，而不是字面上的“花得不够小心”"
+              },
+              {
+                "kind": "usage",
+                "content_zh": "当讨论公共资金时，更常见的表达是 use public money responsibly, spend public money wisely, or allocate funds efficiently"
+              },
+              {
+                "kind": "context",
+                "content_zh": "这里的中文思路很像“钱花得不够谨慎”，直接翻成 less carefully 虽然意思靠近，但英语母语者更常从 responsibility, efficiency, or waste 的角度来组织这类句子"
+              },
+              {
+                "kind": "direction",
+                "content_zh": "遇到政策或资金类论证时，优先选择 responsibly, wisely, efficiently, or wastefully 这类更常见的评价方向，而不是机械地把中文副词照搬过去"
+              }
+            ]
+          }
+        }
+      ],
+      "problems_found_zh": "这句同时有几个问题，尤其是 动词形式错误、连接词层级错误、搭配不自然，处理时要先把结构层级理顺。",
+      "show_revision_advice": true,
+      "suggested_revisions_zh": [
+        "把 \"become\" 改成 \"becomes\"，确保单数主语 tuition 后面接正确的谓语形式",
+        "重新整理这个长句，让 \"however\" 所引出的转折关系更清楚，不要把转折生硬地塞在句子中间",
+        "把 \"spent less carefully\" 换成更自然的搭配，例如 \"used less responsibly\""
+      ],
+      "corrected_sentence": "If tuition becomes free, more people can enter university; however, some learners may value the opportunity less, and public money may be used less responsibly.",
+      "corrected_sentence_note_zh": "本句重组了结构，重点把逻辑关系和表达顺序理顺了。",
+      "corrected_sentence_fragments": [
+        {
+          "text": "If tuition ",
+          "highlighted": false
+        },
+        {
+          "text": "becomes free, ",
+          "highlighted": true
+        },
+        {
+          "text": "more people can enter ",
+          "highlighted": false
+        },
+        {
+          "text": "university; however, ",
+          "highlighted": true
+        },
+        {
+          "text": "some learners may ",
+          "highlighted": false
+        },
+        {
+          "text": "value ",
+          "highlighted": true
+        },
+        {
+          "text": "the opportunity ",
+          "highlighted": false
+        },
+        {
+          "text": "less, ",
+          "highlighted": true
+        },
+        {
+          "text": "and public money ",
+          "highlighted": false
+        },
+        {
+          "text": "may ",
+          "highlighted": true
+        },
+        {
+          "text": "be ",
+          "highlighted": false
+        },
+        {
+          "text": "used ",
+          "highlighted": true
+        },
+        {
+          "text": "less ",
+          "highlighted": false
+        },
+        {
+          "text": "responsibly.",
+          "highlighted": true
+        }
+      ],
+      "editorial_self_review": {
+        "naturalness_check_zh": "批注已改成面向学生的直接说明，没有保留系统式模板句。",
+        "redundancy_check_zh": "重复标签和重复解释已合并，只保留需要展示的主问题。",
+        "anchor_check_zh": "连接问题使用 however 作为主锚点，并把条件从句作为关联锚点，避免高亮整句。",
+        "teaching_value_check_zh": "讲解深度与错误复杂度匹配，简单问题短讲，复杂问题才展开。",
+        "final_decision": "ready"
+      }
+    }
+  ]
+}

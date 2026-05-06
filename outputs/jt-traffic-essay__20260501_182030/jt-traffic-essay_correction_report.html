@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measures to Solve Traffic and Pollution Problems</title>
+  <style>
+:root {
+  --bg: #f5f1ea;
+  --card: #fffdf9;
+  --ink: #22323a;
+  --muted: #6f7e86;
+  --line: #d9d4cb;
+  --accent: #58727d;
+  --active: #edf5f7;
+  --err-other: #d9ecff;
+  --from-original: #e4f2e6;
+  --corrected: #fff2b8;
+  --shadow: 0 18px 40px rgba(34, 50, 58, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f3efe8 0%, #f7f4ef 100%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.report-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+.report-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  gap: 18px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: var(--shadow);
+}
+.prompt-panel h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 700;
+}
+.prompt-label {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  background: #eee7dc;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.prompt-text {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 17px;
+  white-space: pre-wrap;
+}
+.header-chart {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #faf6f0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.header-chart h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.meta-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f0ebe3;
+}
+.tab-list {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+.tab-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.85);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.tab-button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.report-tab {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.95);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.report-tab.active {
+  display: block;
+}
+.score-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f9f5ee;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+}
+.score-toggle, .export-button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.score-content {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.score-content.visible {
+  display: block;
+}
+.band-score {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.score-zh {
+  margin-top: 10px;
+  color: #32484f;
+}
+.split-layout {
+  display: grid;
+  gap: 20px;
+}
+.split-layout.original-view {
+  grid-template-columns: minmax(340px, 1fr) minmax(460px, 1.12fr);
+  align-items: start;
+}
+.split-layout.summary-view {
+  grid-template-columns: minmax(560px, 2fr) minmax(260px, 0.9fr);
+}
+.split-layout.upgrade-view {
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+}
+.split-layout.template-view {
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  margin-bottom: 20px;
+}
+.panel-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  min-height: 420px;
+}
+.original-stack {
+  position: relative;
+  padding-right: 6px;
+}
+.essay-paragraph {
+  margin: 0 0 14px;
+  line-height: 1.9;
+  font-size: 18px;
+}
+.sentence-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 2px 4px;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+.sentence-link:hover,
+.sentence-link.active {
+  background: var(--active);
+  box-shadow: inset 0 0 0 1px rgba(88, 114, 125, 0.15);
+}
+.issue-token {
+  cursor: help;
+}
+.corrected-change {
+  background: var(--corrected);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.correction-panel {
+  display: flex;
+  flex-direction: column;
+}
+.correction-stack {
+  overflow: auto;
+  padding-right: 6px;
+  scroll-behavior: smooth;
+}
+.correction-block {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fffefb;
+}
+.correction-block.active {
+  border-color: var(--accent);
+  background: #f4f8f9;
+  box-shadow: inset 0 0 0 1px rgba(88, 114, 125, 0.15);
+}
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.marked-text {
+  line-height: 1.8;
+  font-size: 17px;
+}
+.detail-block {
+  margin-top: 14px;
+}
+.detail-list {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+.zh-card {
+  color: #42575f;
+  background: #f3efe7;
+  border-left: 3px solid #b9aa91;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.err-other {
+  background: var(--err-other);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.from-original {
+  background: var(--from-original);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.error-point-list {
+  display: grid;
+  gap: 10px;
+}
+.error-point {
+  border: 1px solid #e3ddd2;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fbf8f2;
+}
+.error-point-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.problem-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fffefb;
+}
+.problem-rank {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.subtype-group {
+  margin-top: 14px;
+  border-top: 1px dashed #d8d0c5;
+  padding-top: 14px;
+}
+.subtype-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.subtype-frequency {
+  color: var(--muted);
+  font-size: 13px;
+}
+.subtype-entry {
+  border: 1px solid #e4ddd2;
+  border-radius: 14px;
+  background: #fcfaf6;
+  padding: 12px;
+  margin-top: 10px;
+}
+.entry-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.chart-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+.chart-caption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.template-banner {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #faf6f0;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.template-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #efe6d7;
+  color: #42575f;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.template-overview {
+  margin: 0 0 10px;
+  line-height: 1.8;
+}
+.template-section,
+.template-plan-card {
+  border: 1px solid #e4ddd2;
+  border-radius: 16px;
+  background: #fcfaf6;
+  padding: 14px;
+  margin-top: 12px;
+}
+.template-section h3,
+.template-plan-card h3,
+.tree-node-box h4 {
+  margin: 0 0 8px;
+}
+.template-purpose {
+  margin: 0 0 10px;
+  color: #42575f;
+}
+.template-list,
+.template-stem-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.template-list li,
+.template-stem-list li {
+  margin-bottom: 6px;
+  line-height: 1.7;
+}
+.template-stem-list {
+  margin-top: 10px;
+}
+.template-plan-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.template-submeta {
+  margin-top: 10px;
+  color: #42575f;
+  line-height: 1.7;
+}
+.template-form-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.stem-group {
+  margin-top: 10px;
+}
+.stem-group-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #31454d;
+}
+.template-tree-shell {
+  border: 1px solid #e4ddd2;
+  border-radius: 18px;
+  background: #fcfaf6;
+  padding: 16px 18px;
+}
+.tree-list,
+.tree-children {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.tree-item {
+  position: relative;
+  padding-left: 22px;
+  margin-top: 12px;
+}
+.tree-item::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -6px;
+  bottom: -10px;
+  border-left: 1px solid #cfbea5;
+}
+.tree-item::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 24px;
+  width: 10px;
+  border-top: 1px solid #cfbea5;
+}
+.tree-item.root-item {
+  padding-left: 0;
+  margin-top: 0;
+}
+.tree-item.root-item::before,
+.tree-item.root-item::after {
+  display: none;
+}
+.tree-node-box {
+  border: 1px solid #d9d0c4;
+  border-radius: 14px;
+  background: #fffdf9;
+  padding: 12px 14px;
+}
+.tree-node-note {
+  color: #42575f;
+  line-height: 1.7;
+}
+.tree-node-sample {
+  margin-top: 8px;
+  color: #31454d;
+  font-style: italic;
+}
+.tree-children {
+  margin-left: 10px;
+}
+.upgrade-meta-box {
+  border: 1px solid #dfd7ca;
+  border-radius: 16px;
+  background: #faf6ef;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.upgrade-meta-box ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.paragraph-focus {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.upgrade-paragraph {
+  margin: 0 0 14px;
+  line-height: 1.9;
+  font-size: 18px;
+}
+@media (max-width: 980px) {
+  .report-header,
+  .split-layout.original-view,
+  .split-layout.summary-view,
+  .split-layout.template-view,
+  .split-layout.upgrade-view {
+    grid-template-columns: 1fr;
+  }
+  .correction-stack {
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+}
+  </style>
+</head>
+<body>
+<main class="report-shell">
+      
+    <header class="report-header">
+      <section class="prompt-panel">
+        <h1>Measures to Solve Traffic and Pollution Problems</h1>
+        <div class="prompt-label">作文命题</div><p class="prompt-text">The use of cars has increased rapidly in recent years. This leads to traffic problems and air pollution. What measures can be taken to solve these problems?</p>
+        <div class="report-meta"><span class="meta-pill">学生：JT</span><span class="meta-pill">标题区已显示作文题目/命题</span></div>
+      </section>
+      <aside class="header-chart">
+        <h2>错误分布图</h2>
+        <svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Problem summary pie chart"><path d="M 90.0 90.0 L 90.00 26.00 A 64 64 0 0 1 141.78 127.62 Z" fill="#E1C47C" stroke="#fffdf9" stroke-width="2"></path><path d="M 90.0 90.0 L 141.78 127.62 A 64 64 0 0 1 26.50 98.02 Z" fill="#DA8A67" stroke="#fffdf9" stroke-width="2"></path><path d="M 90.0 90.0 L 26.50 98.02 A 64 64 0 0 1 90.00 26.00 Z" fill="#80B8D8" stroke="#fffdf9" stroke-width="2"></path><text x="131.06" y="69.08" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">拼写</text><text x="78.54" y="134.63" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">语法</text><text x="55.43" y="59.53" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">表达/逻辑</text></svg>
+      </aside>
+    </header>
+    
+      <nav class="tab-list" aria-label="Report sections">
+        <button class="tab-button active" data-tab-target="tab-original">原文批改</button>
+        <button class="tab-button" data-tab-target="tab-summary">问题总结</button>
+        <button class="tab-button" data-tab-target="tab-template">模板句与框架</button>
+        <button class="tab-button" data-tab-target="tab-upgrade">升级范文</button>
+      </nav>
+      
+    <section class="report-tab active" id="tab-original">
+      
+    <section class="score-panel">
+      <button class="score-toggle" type="button">点击查看评分</button>
+      <div class="score-content">
+        <div class="band-score">Overall Band: 5.0</div>
+        <div class="score-zh">作文完成了题目的两个要求（原因+影响），结构清晰分四部分展开，段落划分合理。但拼写错误极其严重（20余处，包括 extremly/populer/Numerious/themself/resturant 等），语法准确性不足（主谓一致问题贯穿全文）。文章意思基本可以理解，但语言错误过多严重影响得分。</div>
+      </div>
+    </section>
+    
+      <div class="split-layout original-view">
+        <section class="panel-card" id="original-panel">
+          <h2>原文批改</h2>
+          <div class="original-stack" id="original-stack">
+            <p class="essay-paragraph"><a href="#correction-1" id="sentence-1" class="sentence-link" data-correction-id="correction-1">At present, fast food <span class="issue-token" title="主谓不一致"><u>become</u></span> <span class="issue-token" title="拼写错误"><strong>extremly</strong></span> <span class="issue-token" title="拼写错误"><strong>populer</strong></span> in all <span class="issue-token" title="名词复数"><u>age group</u></span>.</a> <a href="#correction-2" id="sentence-2" class="sentence-link" data-correction-id="correction-2"><span class="issue-token" title="拼写错误"><strong>Numerious</strong></span> people <span class="issue-token" title="动词形式"><u>chose</u></span> to eat takeaway and junk food everyday, rather than cook meal by <span class="issue-token" title="拼写错误"><strong>themself</strong></span>.</a> <a href="#correction-3" id="sentence-3" class="sentence-link" data-correction-id="correction-3">There are many <span class="issue-token" title="名词复数"><u>reason</u></span> for this trend, and it also brings <span class="issue-token" title="拼写错误"><strong>servere</strong></span> hidden <span class="issue-token" title="拼写错误"><strong>trobles</strong></span> to individual and society.</a></p><p class="essay-paragraph"><a href="#correction-4" id="sentence-4" class="sentence-link" data-correction-id="correction-4"><span class="issue-token" title="无显著错误"><span class="err-other">The</span></span> main reason of this phenomenon is people&#x27;s busy life.</a> <a href="#correction-5" id="sentence-5" class="sentence-link" data-correction-id="correction-5">Most <span class="issue-token" title="名词复数"><u>worker</u></span> spend <span class="issue-token" title="冠词缺失"><span class="err-other">long time</span></span> in company, <span class="issue-token" title="句子结构"><span class="err-other">they have less free time</span></span> to prepare food.</a> <a href="#correction-6" id="sentence-6" class="sentence-link" data-correction-id="correction-6">Cooking <span class="issue-token" title="主谓不一致"><u>need</u></span> lots of <span class="issue-token" title="名词复数"><u>step</u></span> and raw <span class="issue-token" title="拼写错误"><strong>meterial</strong></span>, but fast food can be <span class="issue-token" title="拼写错误"><strong>orderd</strong></span> in few <span class="issue-token" title="名词复数"><u>minute</u></span> and send to home quickly.</a> <a href="#correction-7" id="sentence-7" class="sentence-link" data-correction-id="correction-7"><span class="issue-token" title="固定搭配"><span class="err-other">Beside,</span></span> many fast food <span class="issue-token" title="拼写错误"><strong>resturant</strong></span> provide tasty food with low price, which attract young <span class="issue-token" title="名词复数"><u>customer</u></span> to buy it regular.</a></p><p class="essay-paragraph"><a href="#correction-8" id="sentence-8" class="sentence-link" data-correction-id="correction-8">Another factor is the change of <span class="issue-token" title="拼写错误"><strong>life style</strong></span>.</a> <a href="#correction-9" id="sentence-9" class="sentence-link" data-correction-id="correction-9">Young generation like <span class="issue-token" title="动词形式"><u>chase</u></span> fashion and <span class="issue-token" title="拼写错误"><strong>convinent</strong></span> life.</a> <a href="#correction-10" id="sentence-10" class="sentence-link" data-correction-id="correction-10">They believe home cooking is <span class="issue-token" title="用词不当"><span class="err-other">tired</span></span> and <span class="issue-token" title="动词形式"><u>waste</u></span> time, while fast food <span class="issue-token" title="主谓不一致"><u>taste</u></span> delicious and save much energy.</a> <a href="#correction-11" id="sentence-11" class="sentence-link" data-correction-id="correction-11"><span class="issue-token" title="拼写错误"><strong>Advertisment</strong></span> on social media also <span class="issue-token" title="主谓不一致"><u>guide</u></span> people to accept fast food culture, make them slowly give up traditional eating <span class="issue-token" title="拼写错误"><strong>habbit</strong></span>.</a></p><p class="essay-paragraph"><a href="#correction-12" id="sentence-12" class="sentence-link" data-correction-id="correction-12">However, this trend <span class="issue-token" title="主谓不一致"><u>create</u></span> plenty of negative <span class="issue-token" title="拼写错误"><strong>influnce</strong></span>.</a> <a href="#correction-13" id="sentence-13" class="sentence-link" data-correction-id="correction-13"><span class="issue-token" title="拼写错误"><strong>Fisrtly</strong></span>, most fast food <span class="issue-token" title="主谓不一致"><u>contain</u></span> too much oil, salt and <span class="issue-token" title="拼写错误"><strong>suger</strong></span>.</a> <a href="#correction-14" id="sentence-14" class="sentence-link" data-correction-id="correction-14">Long-term eating will lead to obesity, high blood <span class="issue-token" title="拼写错误"><strong>preasure</strong></span> and other <span class="issue-token" title="拼写错误"><strong>chronical</strong></span> illness.</a> <a href="#correction-15" id="sentence-15" class="sentence-link" data-correction-id="correction-15">Secondly, eating too much packaged food <span class="issue-token" title="主谓不一致"><u>produce</u></span> <span class="issue-token" title="冠词缺失"><span class="err-other">large number of</span></span> plastic rubbish, which <span class="issue-token" title="主谓不一致"><u>damage</u></span> the natural <span class="issue-token" title="拼写错误"><strong>enviroment</strong></span> and worsen global warming.</a> <a href="#correction-16" id="sentence-16" class="sentence-link" data-correction-id="correction-16"><span class="issue-token" title="拼写错误"><strong>Finaly</strong></span>, family bond will be weak, because family <span class="issue-token" title="名词复数"><u>member</u></span> seldom eat together and share daily talk.</a></p><p class="essay-paragraph"><a href="#correction-17" id="sentence-17" class="sentence-link" data-correction-id="correction-17">To sum up, the <span class="issue-token" title="用词不当"><span class="err-other">popular</span></span> of fast food <span class="issue-token" title="主谓不一致"><u>come</u></span> from busy work and modern <span class="issue-token" title="拼写错误"><strong>life style</strong></span>.</a> <a href="#correction-18" id="sentence-18" class="sentence-link" data-correction-id="correction-18">Although it <span class="issue-token" title="主谓不一致"><u>bring</u></span> short-time <span class="issue-token" title="拼写错误"><strong>convience</strong></span>, it <span class="issue-token" title="拼写错误"><strong>distroy</strong></span> people health and <span class="issue-token" title="动词形式"><u>damage</u></span> ecological <span class="issue-token" title="拼写错误"><strong>inviroment</strong></span>.</a> <a href="#correction-19" id="sentence-19" class="sentence-link" data-correction-id="correction-19"><span class="issue-token" title="无显著错误"><span class="err-other">People</span></span> should balance their diet and reduce the frequency of eating outside.</a></p>
+          </div>
+        </section>
+        <section class="panel-card correction-panel" id="correction-panel">
+          <h2>逐句批改</h2>
+          <div class="correction-stack" id="correction-stack">
+            
+            <article class="correction-block" id="correction-1" data-sentence-id="sentence-1">
+              <h3>句子 1</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">At present, fast food <span class="issue-token" title="主谓不一致"><u>become</u></span> <span class="issue-token" title="拼写错误"><strong>extremly</strong></span> <span class="issue-token" title="拼写错误"><strong>populer</strong></span> in all <span class="issue-token" title="名词复数"><u>age group</u></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">三处拼写错误（extremly/populer）和主谓不一致、名词复数问题。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>become</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 fast food 是单数不可数，谓语应用 becomes</div><div class="zh-card" style="margin-top:8px;">第三人称单数主语 + 动词加 s: fast food becomes。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>extremly</div>
+              <div style="margin-top:8px;"><div class="zh-card">extremly 拼写错误，正确是 extremely</div><div class="zh-card" style="margin-top:8px;">extremely: e-x-t-r-e-m-e-l-y，注意 -emely 的拼写顺序。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>populer</div>
+              <div style="margin-top:8px;"><div class="zh-card">populer 拼写错误，正确是 popular</div><div class="zh-card" style="margin-top:8px;">正确用法：popular: p-o-p-u-l-a-r，注意是 -lar 不是 -ler。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>age group</div>
+              <div style="margin-top:8px;"><div class="zh-card">all age groups 泛指所有年龄层，group 应复数</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>become 改为 becomes</li><li>extremly 改为 extremely</li><li>populer 改为 popular</li><li>age group 改为 age groups</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">At present, fast food <span class="issue-token" title="修改后高亮"><span class="corrected-change">becomes</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">extremely</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">popular</span></span> in all <span class="issue-token" title="修改后高亮"><span class="corrected-change">age groups</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-2" data-sentence-id="sentence-2">
+              <h3>句子 2</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="拼写错误"><strong>Numerious</strong></span> people <span class="issue-token" title="动词形式"><u>chose</u></span> to eat takeaway and junk food everyday, rather than cook meal by <span class="issue-token" title="拼写错误"><strong>themself</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Numerious 拼错、themself 不规范、chose 应用现在式。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>Numerious</div>
+              <div style="margin-top:8px;"><div class="zh-card">Numerious 拼写错误，正确是 Numerous</div><div class="zh-card" style="margin-top:8px;">正确用法：numerous: n-u-m-e-r-o-u-s，注意没有 i。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>chose</div>
+              <div style="margin-top:8px;"><div class="zh-card">描述普遍现状应用一般现在时 choose，chose 是过去式</div><div class="zh-card" style="margin-top:8px;">一般现在时描述现状用 choose，过去式 chose 表示过去发生的动作。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>themself</div>
+              <div style="margin-top:8px;"><div class="zh-card">themself 不是标准词，应用 themselves</div><div class="zh-card" style="margin-top:8px;">反身代词复数形式是 themselves，不是 themself。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Numerious 改为 Numerous</li><li>chose 改为 choose</li><li>themself 改为 themselves</li><li>meal 改为 meals</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Numerous</span></span> people <span class="issue-token" title="修改后高亮"><span class="corrected-change">choose</span></span> to eat takeaway and junk food every day, rather than cook <span class="issue-token" title="修改后高亮"><span class="corrected-change">meals</span></span> by <span class="issue-token" title="修改后高亮"><span class="corrected-change">themselves</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-3" data-sentence-id="sentence-3">
+              <h3>句子 3</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">There are many <span class="issue-token" title="名词复数"><u>reason</u></span> for this trend, and it also brings <span class="issue-token" title="拼写错误"><strong>servere</strong></span> hidden <span class="issue-token" title="拼写错误"><strong>trobles</strong></span> to individual and society.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">many reason 应复数，severe 和 trobles 拼写错误。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>reason</div>
+              <div style="margin-top:8px;"><div class="zh-card">many 后跟可数名词复数，reason 应加 s</div><div class="zh-card" style="margin-top:8px;">many + 可数名词复数：many reasons。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>servere</div>
+              <div style="margin-top:8px;"><div class="zh-card">servere 拼写错误，正确是 severe</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>trobles</div>
+              <div style="margin-top:8px;"><div class="zh-card">trobles 拼写错误，正确是 troubles</div><div class="zh-card" style="margin-top:8px;">正确用法：trouble: t-r-o-u-b-l-e（需修改）</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>reason 改为 reasons</li><li>servere 改为 severe（拼写）</li><li>trobles 改为 troubles</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">There are many <span class="issue-token" title="修改后高亮"><span class="corrected-change">reasons</span></span> for this trend, and it also brings <span class="issue-token" title="修改后高亮"><span class="corrected-change">severe</span></span> hidden <span class="issue-token" title="修改后高亮"><span class="corrected-change">troubles</span></span> to individuals and society.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-4" data-sentence-id="sentence-4">
+              <h3>句子 4</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="无显著错误"><span class="err-other">The</span></span> main reason of this phenomenon is people&#x27;s busy life.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">该句无显著语言错误。但 reason of 应为 reason for；busy life 通常用复数 lives。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：无显著错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>The</div>
+              <div style="margin-top:8px;"><div class="zh-card">该句无明显错误。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>reason of 改为 reason for</li><li>busy life 改为 busy lives</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">The main reason <span class="issue-token" title="修改后高亮"><span class="corrected-change">for</span></span> this phenomenon is people&#x27;s busy <span class="issue-token" title="修改后高亮"><span class="corrected-change">lives</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-5" data-sentence-id="sentence-5">
+              <h3>句子 5</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Most <span class="issue-token" title="名词复数"><u>worker</u></span> spend <span class="issue-token" title="冠词缺失"><span class="err-other">long time</span></span> in company, <span class="issue-token" title="句子结构"><span class="err-other">they have less free time</span></span> to prepare food.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">worker 应复数；缺 a；逗号连接两个完整句子。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>worker</div>
+              <div style="margin-top:8px;"><div class="zh-card">Most 后跟可数复数 workers</div><div class="zh-card" style="margin-top:8px;">most + 可数名词复数：most workers。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：冠词缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>long time</div>
+              <div style="margin-top:8px;"><div class="zh-card">a long time 中 a 不可省略</div><div class="zh-card" style="margin-top:8px;">spend a long time: 冠词 a 不可省略。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：句子结构</div>
+              <div><span class="entry-label">错误词/短语</span><br>they have less free time</div>
+              <div style="margin-top:8px;"><div class="zh-card">两个独立分句不能直接用逗号连接，应用 and 或改句号</div><div class="zh-card" style="margin-top:8px;">英语中两个完整句子之间不能用逗号（comma splice），要用句号或连词。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Most worker 改为 Most workers</li><li>spend long time 改为 spend a long time</li><li>逗号改 so/and</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Most <span class="issue-token" title="修改后高亮"><span class="corrected-change">workers</span></span> spend <span class="issue-token" title="修改后高亮"><span class="corrected-change">a long time</span></span> in the company, <span class="issue-token" title="修改后高亮"><span class="corrected-change">so</span></span> they have less free time to prepare food.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-6" data-sentence-id="sentence-6">
+              <h3>句子 6</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Cooking <span class="issue-token" title="主谓不一致"><u>need</u></span> lots of <span class="issue-token" title="名词复数"><u>step</u></span> and raw <span class="issue-token" title="拼写错误"><strong>meterial</strong></span>, but fast food can be <span class="issue-token" title="拼写错误"><strong>orderd</strong></span> in few <span class="issue-token" title="名词复数"><u>minute</u></span> and send to home quickly.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">主谓不一致、两个拼写错误、两处名词复数问题。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>need</div>
+              <div style="margin-top:8px;"><div class="zh-card">动名词短语作主语，谓语用单三 needs</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语加 s: Cooking needs...。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>step</div>
+              <div style="margin-top:8px;"><div class="zh-card">注意：lots of step 改为 lots of steps</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>meterial</div>
+              <div style="margin-top:8px;"><div class="zh-card">meterial 拼写错误，正确是 material</div><div class="zh-card" style="margin-top:8px;">正确用法：material: m-a-t-e-r-i-a-l，注意 -eria- 的顺序。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>orderd</div>
+              <div style="margin-top:8px;"><div class="zh-card">orderd 拼写错误，正确是 ordered</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>minute</div>
+              <div style="margin-top:8px;"><div class="zh-card">注意：few minute 改为 few minutes</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>need 改为 needs</li><li>step 改为 steps</li><li>meterial 改为 material</li><li>orderd 改为 ordered</li><li>minute 改为 minutes</li><li>send 改为 sent</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Cooking <span class="issue-token" title="修改后高亮"><span class="corrected-change">needs</span></span> lots of <span class="issue-token" title="修改后高亮"><span class="corrected-change">steps</span></span> and raw <span class="issue-token" title="修改后高亮"><span class="corrected-change">materials</span></span>, but fast food can be <span class="issue-token" title="修改后高亮"><span class="corrected-change">ordered</span></span> in a few <span class="issue-token" title="修改后高亮"><span class="corrected-change">minutes</span></span> and <span class="issue-token" title="修改后高亮"><span class="corrected-change">sent</span></span> to home quickly.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-7" data-sentence-id="sentence-7">
+              <h3>句子 7</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="固定搭配"><span class="err-other">Beside,</span></span> many fast food <span class="issue-token" title="拼写错误"><strong>resturant</strong></span> provide tasty food with low price, which attract young <span class="issue-token" title="名词复数"><u>customer</u></span> to buy it regular.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Beside 误用为 Besides；resturant 拼写；customer 应复数。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：固定搭配</div>
+              <div><span class="entry-label">错误词/短语</span><br>Beside,</div>
+              <div style="margin-top:8px;"><div class="zh-card">Beside 是&quot;在旁边&quot;，应改为 Besides（此外）</div><div class="zh-card" style="margin-top:8px;">beside = 在...旁边；besides = 此外、而且。不要混淆。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>resturant</div>
+              <div style="margin-top:8px;"><div class="zh-card">resturant 拼写错误，正确是 restaurant</div><div class="zh-card" style="margin-top:8px;">正确用法：restaurant: r-e-s-t-a-u-r-a-n-t，注意 -au- 的顺序。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>customer</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指顾客用复数 customers</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Beside 改为 Besides</li><li>resturant 改为 restaurant(s)</li><li>customer 改为 customers</li><li>with low price 改为 at low prices</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Besides</span></span>, many fast food <span class="issue-token" title="修改后高亮"><span class="corrected-change">restaurants</span></span> provide tasty food <span class="issue-token" title="修改后高亮"><span class="corrected-change">at low prices</span></span>, which attract young <span class="issue-token" title="修改后高亮"><span class="corrected-change">customers</span></span> to buy it <span class="issue-token" title="修改后高亮"><span class="corrected-change">regularly</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-8" data-sentence-id="sentence-8">
+              <h3>句子 8</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Another factor is the change of <span class="issue-token" title="拼写错误"><strong>life style</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">life style 应连写为 lifestyle。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>life style</div>
+              <div style="margin-top:8px;"><div class="zh-card">life style 应写为 lifestyle（一个词）</div><div class="zh-card" style="margin-top:8px;">lifestyle 是合成词，不必分开写。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>life style 改为 lifestyle</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Another factor is the change of <span class="issue-token" title="修改后高亮"><span class="corrected-change">lifestyle</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-9" data-sentence-id="sentence-9">
+              <h3>句子 9</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Young generation like <span class="issue-token" title="动词形式"><u>chase</u></span> fashion and <span class="issue-token" title="拼写错误"><strong>convinent</strong></span> life.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">like 后动词形式错误；convinent 拼错。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>chase</div>
+              <div style="margin-top:8px;"><div class="zh-card">like 后跟动名词或不定式：like chasing / like to chase</div><div class="zh-card" style="margin-top:8px;">正确用法：like + V-ing / to do: young generation like chasing fashion。（需修改）</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>convinent</div>
+              <div style="margin-top:8px;"><div class="zh-card">convinent 拼写错误，正确是 convenient</div><div class="zh-card" style="margin-top:8px;">正确用法：convenient: c-o-n-v-e-n-i-e-n-t，注意中间的 -enie-。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Young generation 改为 The young generation</li><li>like chase 改为 like chasing</li><li>convinent 改为 convenient</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">The young generation <span class="issue-token" title="修改后高亮"><span class="corrected-change">likes</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">chasing</span></span> fashion and <span class="issue-token" title="修改后高亮"><span class="corrected-change">convenient</span></span> life.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-10" data-sentence-id="sentence-10">
+              <h3>句子 10</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">They believe home cooking is <span class="issue-token" title="用词不当"><span class="err-other">tired</span></span> and <span class="issue-token" title="动词形式"><u>waste</u></span> time, while fast food <span class="issue-token" title="主谓不一致"><u>taste</u></span> delicious and save much energy.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">tired 应改为 tiring；waste/taste/save 需加 s。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不当</div>
+              <div><span class="entry-label">错误词/短语</span><br>tired</div>
+              <div style="margin-top:8px;"><div class="zh-card">tired（疲倦的）应改为 tiring（令人疲倦的）</div><div class="zh-card" style="margin-top:8px;">-ed 形容感受，-ing 形容事物性质：cooking is tiring（做饭很累人）。</div><div class="zh-card" style="margin-top:8px;">正确用法：The work is tiring. / I feel tired after work.（需修改）</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>waste</div>
+              <div style="margin-top:8px;"><div class="zh-card">and 前后并列需一致：is tiring and wastes time</div><div class="zh-card" style="margin-top:8px;">is tiring and wastes time，wastes 需加 s 与主语保持一致。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>taste</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 fast food 是单数，谓语用 tastes 和 saves</div><div class="zh-card" style="margin-top:8px;">fast food tastes... and saves...，两个动词都要加 s。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>tired 改为 tiring</li><li>waste 改为 wastes</li><li>taste 改为 tastes</li><li>save 改为 saves</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">They believe home cooking is <span class="issue-token" title="修改后高亮"><span class="corrected-change">tiring</span></span> and <span class="issue-token" title="修改后高亮"><span class="corrected-change">wastes</span></span> time, while fast food <span class="issue-token" title="修改后高亮"><span class="corrected-change">tastes</span></span> delicious and <span class="issue-token" title="修改后高亮"><span class="corrected-change">saves</span></span> much energy.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-11" data-sentence-id="sentence-11">
+              <h3>句子 11</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="拼写错误"><strong>Advertisment</strong></span> on social media also <span class="issue-token" title="主谓不一致"><u>guide</u></span> people to accept fast food culture, make them slowly give up traditional eating <span class="issue-token" title="拼写错误"><strong>habbit</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Advertisment 拼错；谓语用 guides；habbit 拼错。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>Advertisment</div>
+              <div style="margin-top:8px;"><div class="zh-card">Advertisment 拼写错误，正确是 Advertisement</div><div class="zh-card" style="margin-top:8px;">正确用法：advertisement: a-d-v-e-r-t-i-s-e-m-e-n-t，注意 -ise- 不是 -isi-。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>guide</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 Advertisement 是单数，谓语用 guides</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>habbit</div>
+              <div style="margin-top:8px;"><div class="zh-card">habbit 拼写错误，正确是 habit</div><div class="zh-card" style="margin-top:8px;">habit: h-a-b-i-t，单 t，不是双 b 双 t。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Advertisment 改为 Advertisement</li><li>guide 改为 guides</li><li>habbit 改为 habit(s)</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Advertisement</span></span> on social media also <span class="issue-token" title="修改后高亮"><span class="corrected-change">guides</span></span> people to accept fast food culture, <span class="issue-token" title="修改后高亮"><span class="corrected-change">making</span></span> them slowly give up traditional eating <span class="issue-token" title="修改后高亮"><span class="corrected-change">habits</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-12" data-sentence-id="sentence-12">
+              <h3>句子 12</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">However, this trend <span class="issue-token" title="主谓不一致"><u>create</u></span> plenty of negative <span class="issue-token" title="拼写错误"><strong>influnce</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">谓语用 creates；influnce 拼错。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>create</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 this trend 是单三，谓语用 creates</div><div class="zh-card" style="margin-top:8px;">this trend creates: 单数主语 + 动词加 s。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>influnce</div>
+              <div style="margin-top:8px;"><div class="zh-card">influnce 拼写错误，正确是 influence</div><div class="zh-card" style="margin-top:8px;">正确用法：influence: i-n-f-l-u-e-n-c-e，不是 -unce。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>create 改为 creates</li><li>influnce 改为 influence</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">However, this trend <span class="issue-token" title="修改后高亮"><span class="corrected-change">creates</span></span> plenty of negative <span class="issue-token" title="修改后高亮"><span class="corrected-change">influence</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-13" data-sentence-id="sentence-13">
+              <h3>句子 13</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="拼写错误"><strong>Fisrtly</strong></span>, most fast food <span class="issue-token" title="主谓不一致"><u>contain</u></span> too much oil, salt and <span class="issue-token" title="拼写错误"><strong>suger</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Fisrtly 和 suger 拼错；contain 用 contains。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>Fisrtly</div>
+              <div style="margin-top:8px;"><div class="zh-card">Fisrtly 拼写错误，正确是 Firstly</div><div class="zh-card" style="margin-top:8px;">正确用法：firstly: f-i-r-s-t-l-y，注意 -rst- 的顺序。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>contain</div>
+              <div style="margin-top:8px;"><div class="zh-card">fast food 是单数不可数，谓语用 contains</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>suger</div>
+              <div style="margin-top:8px;"><div class="zh-card">suger 拼写错误，正确是 sugar</div><div class="zh-card" style="margin-top:8px;">正确用法：sugar: s-u-g-a-r，注意是 -gar 不是 -ger。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Fisrtly 改为 Firstly</li><li>contain 改为 contains</li><li>suger 改为 sugar</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Firstly</span></span>, most fast food <span class="issue-token" title="修改后高亮"><span class="corrected-change">contains</span></span> too much oil, salt and <span class="issue-token" title="修改后高亮"><span class="corrected-change">sugar</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-14" data-sentence-id="sentence-14">
+              <h3>句子 14</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Long-term eating will lead to obesity, high blood <span class="issue-token" title="拼写错误"><strong>preasure</strong></span> and other <span class="issue-token" title="拼写错误"><strong>chronical</strong></span> illness.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">preasure 和 chronical 拼写错误。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>preasure</div>
+              <div style="margin-top:8px;"><div class="zh-card">preasure 拼写错误，正确是 pressure</div><div class="zh-card" style="margin-top:8px;">正确用法：pressure: p-r-e-s-s-u-r-e，注意 -ss- 双写。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>chronical</div>
+              <div style="margin-top:8px;"><div class="zh-card">chronical 拼写错误，正确是 chronic</div><div class="zh-card" style="margin-top:8px;">正确用法：chronic: c-h-r-o-n-i-c（形容词），不是 chronical。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>preasure 改为 pressure</li><li>chronical 改为 chronic</li><li>illness 改为 illnesses</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Long-term eating will lead to obesity, high blood <span class="issue-token" title="修改后高亮"><span class="corrected-change">pressure</span></span> and other <span class="issue-token" title="修改后高亮"><span class="corrected-change">chronic</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">illnesses</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-15" data-sentence-id="sentence-15">
+              <h3>句子 15</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Secondly, eating too much packaged food <span class="issue-token" title="主谓不一致"><u>produce</u></span> <span class="issue-token" title="冠词缺失"><span class="err-other">large number of</span></span> plastic rubbish, which <span class="issue-token" title="主谓不一致"><u>damage</u></span> the natural <span class="issue-token" title="拼写错误"><strong>enviroment</strong></span> and worsen global warming.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">主谓不一致、缺冠词、enviroment 拼写。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>produce</div>
+              <div style="margin-top:8px;"><div class="zh-card">动名词短语作主语谓语用单三 produces</div><div class="zh-card" style="margin-top:8px;">eating... produces: 动名词作主语谓语加 s。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：冠词缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>large number of</div>
+              <div style="margin-top:8px;"><div class="zh-card">注意：a large number of 缺冠词 a</div><div class="zh-card" style="margin-top:8px;">a large number of + 可数名词复数，冠词 a 不可省。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>damage</div>
+              <div style="margin-top:8px;"><div class="zh-card">which 指代 rubbish（不可数），谓语用 damages</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>enviroment</div>
+              <div style="margin-top:8px;"><div class="zh-card">enviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确用法：environment: e-n-v-i-r-o-n-m-e-n-t，注意中间 -iron-。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>produce 改为 produces</li><li>large number 改为 a large number of</li><li>enviroment 改为 environment</li><li>damage 改为 damages</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Secondly, eating too much packaged food <span class="issue-token" title="修改后高亮"><span class="corrected-change">produces</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">a large number</span></span> of plastic rubbish, which <span class="issue-token" title="修改后高亮"><span class="corrected-change">damages</span></span> the natural <span class="issue-token" title="修改后高亮"><span class="corrected-change">environment</span></span> and worsens global warming.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-16" data-sentence-id="sentence-16">
+              <h3>句子 16</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="拼写错误"><strong>Finaly</strong></span>, family bond will be weak, because family <span class="issue-token" title="名词复数"><u>member</u></span> seldom eat together and share daily talk.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Finaly 拼错；member 应复数。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>Finaly</div>
+              <div style="margin-top:8px;"><div class="zh-card">Finaly 拼写错误，正确是 Finally</div><div class="zh-card" style="margin-top:8px;">正确用法：finally: f-i-n-a-l-l-y，双 l + y。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>member</div>
+              <div style="margin-top:8px;"><div class="zh-card">family member 泛指应用复数 members</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Finaly 改为 Finally</li><li>family bond 改为 family bonds</li><li>member 改为 members</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Finally</span></span>, family <span class="issue-token" title="修改后高亮"><span class="corrected-change">bonds</span></span> will be weak, because family <span class="issue-token" title="修改后高亮"><span class="corrected-change">members</span></span> seldom eat together and share daily talk.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-17" data-sentence-id="sentence-17">
+              <h3>句子 17</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">To sum up, the <span class="issue-token" title="用词不当"><span class="err-other">popular</span></span> of fast food <span class="issue-token" title="主谓不一致"><u>come</u></span> from busy work and modern <span class="issue-token" title="拼写错误"><strong>life style</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">popular 应为 popularity；谓语用 comes；life style 连写。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不当</div>
+              <div><span class="entry-label">错误词/短语</span><br>popular</div>
+              <div style="margin-top:8px;"><div class="zh-card">popular 是形容词，这里应用名词 popularity</div><div class="zh-card" style="margin-top:8px;">the popularity of...（...的普及），popular 是形容词不能作主语。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>come</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 the popularity 是单数，谓语用 comes</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>life style</div>
+              <div style="margin-top:8px;"><div class="zh-card">life style 应连写为 lifestyle</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>popular 改为 popularity</li><li>come 改为 comes</li><li>life style 改为 lifestyle</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">To sum up, the <span class="issue-token" title="修改后高亮"><span class="corrected-change">popularity</span></span> of fast food <span class="issue-token" title="修改后高亮"><span class="corrected-change">comes</span></span> from busy work and modern <span class="issue-token" title="修改后高亮"><span class="corrected-change">lifestyle</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-18" data-sentence-id="sentence-18">
+              <h3>句子 18</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Although it <span class="issue-token" title="主谓不一致"><u>bring</u></span> short-time <span class="issue-token" title="拼写错误"><strong>convience</strong></span>, it <span class="issue-token" title="拼写错误"><strong>distroy</strong></span> people health and <span class="issue-token" title="动词形式"><u>damage</u></span> ecological <span class="issue-token" title="拼写错误"><strong>inviroment</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">主谓不一致、三个拼写错误。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>bring</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语 it 是单三，谓语用 brings</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>convience</div>
+              <div style="margin-top:8px;"><div class="zh-card">convience 拼写错误，正确是 convenience</div><div class="zh-card" style="margin-top:8px;">正确用法：convenience: c-o-n-v-e-n-i-e-n-c-e。（需修改）</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>distroy</div>
+              <div style="margin-top:8px;"><div class="zh-card">distroy 拼写错误，正确是 destroys</div><div class="zh-card" style="margin-top:8px;">正确用法：destroy: d-e-s-t-r-o-y，不是 distroy。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>damage</div>
+              <div style="margin-top:8px;"><div class="zh-card">and 前后并列，damage 应与 brings 保持一致（但此处用第三人称单数 destroys）</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>inviroment</div>
+              <div style="margin-top:8px;"><div class="zh-card">inviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确用法：environment: e-n-v-i-r-o-n-m-e-n-t（需修改）</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>bring 改为 brings</li><li>convience 改为 convenience</li><li>distroy 改为 destroys</li><li>inviroment 改为 environment</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Although it <span class="issue-token" title="修改后高亮"><span class="corrected-change">brings</span></span> short-time <span class="issue-token" title="修改后高亮"><span class="corrected-change">convenience</span></span>, it <span class="issue-token" title="修改后高亮"><span class="corrected-change">destroys</span></span> people&#x27;s health and damages the ecological <span class="issue-token" title="修改后高亮"><span class="corrected-change">environment</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-19" data-sentence-id="sentence-19">
+              <h3>句子 19</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="无显著错误"><span class="err-other">People</span></span> should balance their diet and reduce the frequency of eating outside.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">该句基本正确。eating outside 通常说 eating out。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：无显著错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>People</div>
+              <div style="margin-top:8px;"><div class="zh-card">该句无明显错误。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>eating outside 改为 eating out</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">People should balance their diet and reduce the frequency of eating <span class="issue-token" title="修改后高亮"><span class="corrected-change">out</span></span>.</div>
+                
+              </div>
+            </article>
+            
+          </div>
+        </section>
+      </div>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-summary">
+      <div class="split-layout summary-view">
+        <section class="panel-card">
+          <div class="summary-actions">
+            <button class="export-button" id="export-error-csv" type="button">导出错误明细 CSV</button>
+          </div>
+          <h2>问题总结</h2>
+          
+            <article class="problem-card">
+              <div class="problem-rank">第 1 位重点问题</div>
+              <h3>拼写错误（频率：24）</h3>
+              <div class="zh-card">大量单词拼写错误：extremly/populer/Numerious/severe/trobles/meterial/orderd/resturant/convinent/Advertisment/influnce/Fisrtly/preasure/chronical/enviroment/Finaly/convience/distroy/inviroment/suger 等</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：20+处拼写错误让考官严重质疑词汇基础，Lexical Resource 得分极低</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：拼写基本功不扎实，缺少系统检查和纠错习惯</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：建立高频错词本，写完后逐句检查拼写；重点记忆常考话题词汇的拼写</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">拼写错误</div>
+                  <div class="subtype-frequency">频率：24</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>At present, fast food become extremly populer in all age group.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>extremly</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">extremly 拼写错误，正确是 extremely</div><div class="zh-card" style="margin-top:8px;">extremely: e-x-t-r-e-m-e-l-y，注意 -emely 的拼写顺序。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>At present, fast food become extremly populer in all age group.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>populer</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">populer 拼写错误，正确是 popular</div><div class="zh-card" style="margin-top:8px;">正确用法：popular: p-o-p-u-l-a-r，注意是 -lar 不是 -ler。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Numerious</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Numerious 拼写错误，正确是 Numerous</div><div class="zh-card" style="margin-top:8px;">正确用法：numerous: n-u-m-e-r-o-u-s，注意没有 i。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>themself</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">themself 不是标准词，应用 themselves</div><div class="zh-card" style="margin-top:8px;">反身代词复数形式是 themselves，不是 themself。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>There are many reason for this trend, and it also brings servere hidden trobles to individual and society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>servere</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">servere 拼写错误，正确是 severe</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>There are many reason for this trend, and it also brings servere hidden trobles to individual and society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>trobles</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">trobles 拼写错误，正确是 troubles</div><div class="zh-card" style="margin-top:8px;">正确用法：trouble: t-r-o-u-b-l-e（需修改）</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>meterial</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">meterial 拼写错误，正确是 material</div><div class="zh-card" style="margin-top:8px;">正确用法：material: m-a-t-e-r-i-a-l，注意 -eria- 的顺序。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>orderd</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">orderd 拼写错误，正确是 ordered</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>resturant</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">resturant 拼写错误，正确是 restaurant</div><div class="zh-card" style="margin-top:8px;">正确用法：restaurant: r-e-s-t-a-u-r-a-n-t，注意 -au- 的顺序。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Another factor is the change of life style.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>life style</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">life style 应写为 lifestyle（一个词）</div><div class="zh-card" style="margin-top:8px;">lifestyle 是合成词，不必分开写。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Young generation like chase fashion and convinent life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>convinent</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">convinent 拼写错误，正确是 convenient</div><div class="zh-card" style="margin-top:8px;">正确用法：convenient: c-o-n-v-e-n-i-e-n-t，注意中间的 -enie-。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Advertisment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Advertisment 拼写错误，正确是 Advertisement</div><div class="zh-card" style="margin-top:8px;">正确用法：advertisement: a-d-v-e-r-t-i-s-e-m-e-n-t，注意 -ise- 不是 -isi-。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>habbit</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">habbit 拼写错误，正确是 habit</div><div class="zh-card" style="margin-top:8px;">habit: h-a-b-i-t，单 t，不是双 b 双 t。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>However, this trend create plenty of negative influnce.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>influnce</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">influnce 拼写错误，正确是 influence</div><div class="zh-card" style="margin-top:8px;">正确用法：influence: i-n-f-l-u-e-n-c-e，不是 -unce。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Fisrtly, most fast food contain too much oil, salt and suger.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Fisrtly</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Fisrtly 拼写错误，正确是 Firstly</div><div class="zh-card" style="margin-top:8px;">正确用法：firstly: f-i-r-s-t-l-y，注意 -rst- 的顺序。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Fisrtly, most fast food contain too much oil, salt and suger.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>suger</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">suger 拼写错误，正确是 sugar</div><div class="zh-card" style="margin-top:8px;">正确用法：sugar: s-u-g-a-r，注意是 -gar 不是 -ger。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Long-term eating will lead to obesity, high blood preasure and other chronical illness.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>preasure</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">preasure 拼写错误，正确是 pressure</div><div class="zh-card" style="margin-top:8px;">正确用法：pressure: p-r-e-s-s-u-r-e，注意 -ss- 双写。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Long-term eating will lead to obesity, high blood preasure and other chronical illness.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>chronical</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">chronical 拼写错误，正确是 chronic</div><div class="zh-card" style="margin-top:8px;">正确用法：chronic: c-h-r-o-n-i-c（形容词），不是 chronical。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>enviroment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">enviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确用法：environment: e-n-v-i-r-o-n-m-e-n-t，注意中间 -iron-。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Finaly, family bond will be weak, because family member seldom eat together and share daily talk.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Finaly</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Finaly 拼写错误，正确是 Finally</div><div class="zh-card" style="margin-top:8px;">正确用法：finally: f-i-n-a-l-l-y，双 l + y。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>To sum up, the popular of fast food come from busy work and modern life style.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>life style</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">life style 应连写为 lifestyle</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Although it bring short-time convience, it distroy people health and damage ecological inviroment.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>convience</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">convience 拼写错误，正确是 convenience</div><div class="zh-card" style="margin-top:8px;">正确用法：convenience: c-o-n-v-e-n-i-e-n-c-e。（需修改）</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Although it bring short-time convience, it distroy people health and damage ecological inviroment.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>distroy</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">distroy 拼写错误，正确是 destroys</div><div class="zh-card" style="margin-top:8px;">正确用法：destroy: d-e-s-t-r-o-y，不是 distroy。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Although it bring short-time convience, it distroy people health and damage ecological inviroment.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>inviroment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">inviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确用法：environment: e-n-v-i-r-o-n-m-e-n-t（需修改）</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+            <article class="problem-card">
+              <div class="problem-rank">第 2 位重点问题</div>
+              <h3>语法错误（频率：21）</h3>
+              <div class="zh-card">主谓不一致（food become/create/contain/guide）、名词单复数混乱（reason/step/minute/customer/worker/member）、动词形式错误（chose/need）、动名词作主语谓语形式错误</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：系统性语法错误严重拉低 Grammatical Range and Accuracy</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：主谓一致基础规则不熟练，写长句时忘记检查主语的人称和数</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：重点复习：1) 第三人称单数加s 2) 动名词作主语谓语加s 3) 名词复数规则</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">主谓不一致</div>
+                  <div class="subtype-frequency">频率：10</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>At present, fast food become extremly populer in all age group.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>become</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 fast food 是单数不可数，谓语应用 becomes</div><div class="zh-card" style="margin-top:8px;">第三人称单数主语 + 动词加 s: fast food becomes。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>need</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">动名词短语作主语，谓语用单三 needs</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语加 s: Cooking needs...。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>taste</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 fast food 是单数，谓语用 tastes 和 saves</div><div class="zh-card" style="margin-top:8px;">fast food tastes... and saves...，两个动词都要加 s。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>guide</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 Advertisement 是单数，谓语用 guides</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>However, this trend create plenty of negative influnce.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>create</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 this trend 是单三，谓语用 creates</div><div class="zh-card" style="margin-top:8px;">this trend creates: 单数主语 + 动词加 s。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Fisrtly, most fast food contain too much oil, salt and suger.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>contain</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">fast food 是单数不可数，谓语用 contains</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>produce</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">动名词短语作主语谓语用单三 produces</div><div class="zh-card" style="margin-top:8px;">eating... produces: 动名词作主语谓语加 s。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>damage</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">which 指代 rubbish（不可数），谓语用 damages</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>To sum up, the popular of fast food come from busy work and modern life style.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>come</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 the popularity 是单数，谓语用 comes</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Although it bring short-time convience, it distroy people health and damage ecological inviroment.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>bring</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语 it 是单三，谓语用 brings</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">名词复数</div>
+                  <div class="subtype-frequency">频率：7</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>At present, fast food become extremly populer in all age group.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>age group</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">all age groups 泛指所有年龄层，group 应复数</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>There are many reason for this trend, and it also brings servere hidden trobles to individual and society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>reason</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">many 后跟可数名词复数，reason 应加 s</div><div class="zh-card" style="margin-top:8px;">many + 可数名词复数：many reasons。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Most worker spend long time in company, they have less free time to prepare food.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>worker</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Most 后跟可数复数 workers</div><div class="zh-card" style="margin-top:8px;">most + 可数名词复数：most workers。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>step</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">注意：lots of step 改为 lots of steps</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>minute</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">注意：few minute 改为 few minutes</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>customer</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指顾客用复数 customers</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Finaly, family bond will be weak, because family member seldom eat together and share daily talk.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>member</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">family member 泛指应用复数 members</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">动词形式</div>
+                  <div class="subtype-frequency">频率：4</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>chose</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">描述普遍现状应用一般现在时 choose，chose 是过去式</div><div class="zh-card" style="margin-top:8px;">一般现在时描述现状用 choose，过去式 chose 表示过去发生的动作。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Young generation like chase fashion and convinent life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>chase</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">like 后跟动名词或不定式：like chasing / like to chase</div><div class="zh-card" style="margin-top:8px;">正确用法：like + V-ing / to do: young generation like chasing fashion。（需修改）</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>waste</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">and 前后并列需一致：is tiring and wastes time</div><div class="zh-card" style="margin-top:8px;">is tiring and wastes time，wastes 需加 s 与主语保持一致。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Although it bring short-time convience, it distroy people health and damage ecological inviroment.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>damage</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">and 前后并列，damage 应与 brings 保持一致（但此处用第三人称单数 destroys）</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+            <article class="problem-card">
+              <div class="problem-rank">第 3 位重点问题</div>
+              <h3>表达与逻辑问题（频率：8）</h3>
+              <div class="zh-card">冠词缺失（spend long time）、词性误用（tired/tiring, popular/popularity）、拼写误用（Beside/Besides）、comma splice 句子结构</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：表达不准确影响理解，词汇误用和句式问题拉低 Coherence &amp; Lexical Resource</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：词汇积累不精准，容易混淆形近词和词性；中式直译思维</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：积累话题高频搭配和固定短语，多用词典确认词性和用法</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">冠词缺失</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Most worker spend long time in company, they have less free time to prepare food.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>long time</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">a long time 中 a 不可省略</div><div class="zh-card" style="margin-top:8px;">spend a long time: 冠词 a 不可省略。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>large number of</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">注意：a large number of 缺冠词 a</div><div class="zh-card" style="margin-top:8px;">a large number of + 可数名词复数，冠词 a 不可省。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">无显著错误</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>The main reason of this phenomenon is people&#x27;s busy life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>The</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">该句无明显错误。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>People should balance their diet and reduce the frequency of eating outside.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>People</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">该句无明显错误。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">用词不当</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>tired</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">tired（疲倦的）应改为 tiring（令人疲倦的）</div><div class="zh-card" style="margin-top:8px;">-ed 形容感受，-ing 形容事物性质：cooking is tiring（做饭很累人）。</div><div class="zh-card" style="margin-top:8px;">正确用法：The work is tiring. / I feel tired after work.（需修改）</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>To sum up, the popular of fast food come from busy work and modern life style.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>popular</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">popular 是形容词，这里应用名词 popularity</div><div class="zh-card" style="margin-top:8px;">the popularity of...（...的普及），popular 是形容词不能作主语。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">句子结构</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Most worker spend long time in company, they have less free time to prepare food.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>they have less free time</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">两个独立分句不能直接用逗号连接，应用 and 或改句号</div><div class="zh-card" style="margin-top:8px;">英语中两个完整句子之间不能用逗号（comma splice），要用句号或连词。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">固定搭配</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Beside,</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Beside 是&quot;在旁边&quot;，应改为 Besides（此外）</div><div class="zh-card" style="margin-top:8px;">beside = 在...旁边；besides = 此外、而且。不要混淆。</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+        </section>
+        <section class="panel-card chart-box">
+          <div>
+            <svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Problem summary pie chart"><path d="M 150.0 150.0 L 150.00 40.00 A 110 110 0 0 1 238.99 214.66 Z" fill="#E1C47C" stroke="#fffdf9" stroke-width="2"></path><path d="M 150.0 150.0 L 238.99 214.66 A 110 110 0 0 1 40.87 163.79 Z" fill="#DA8A67" stroke="#fffdf9" stroke-width="2"></path><path d="M 150.0 150.0 L 40.87 163.79 A 110 110 0 0 1 150.00 40.00 Z" fill="#80B8D8" stroke="#fffdf9" stroke-width="2"></path><text x="220.57" y="114.04" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">拼写</text><text x="130.30" y="226.71" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">语法</text><text x="90.59" y="97.62" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">表达/逻辑</text></svg>
+            <div class="chart-caption">错误先按大类排序，再按子类频率与严重性展开。</div>
+          </div>
+        </section>
+      </div>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-template">
+      <section class="template-banner">
+        <div class="template-badge">现象分析类任务 | Phenomenon Essay</div>
+        <p class="template-overview">这类题通常要求解释某个社会现象的成因、问题或影响。高分关键在于真正写出 causal chain，而不是只是换一种说法重复题目。</p>
+        <div class="zh-card">真实题型形式：常见真实题型：Why is this happening? / What problems does this cause?</div>
+        <ul class="template-form-list"><li>Why is this happening?</li><li>What problems does this cause?</li></ul>
+        <div class="zh-card" style="margin-top:10px;">该题型的结构重点：先把现象界定清楚，再决定重点写原因还是后果。不能一上来只表态，要先搭起“现象—原因—问题/影响”的逻辑链。</div>
+        <div class="zh-card">判定依据：题目要求分析现象原因（Why is this happening?）并讨论影响（What problems may it bring?），属于 cause-effect 型任务。</div>
+        <div class="zh-card" style="margin-top:10px;">本题写作焦点：不要只描述外卖有多流行，而是重点分析背后的社会原因（忙碌生活、年轻人价值观变化）以及带来的具体问题（健康、环境、家庭关系）。</div>
+      </section>
+      <div class="split-layout template-view">
+        <section class="panel-card">
+          <h2>第一级模板：通用任务框架</h2>
+          
+            <section class="template-section">
+              <h3>引言模板</h3>
+              <p class="template-purpose">界定趋势或现象，并交代文章将分析原因或问题。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>如果题目同时问原因和问题，开头就应提示双重结构。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">现象引入</div>
+                  <ul class="template-stem-list"><li>In many societies, it has become increasingly common for ...</li><li>A noticeable trend in recent years has been ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">结构提示</div>
+                  <ul class="template-stem-list"><li>This essay will examine the factors behind this trend and the problems that may follow from it.</li><li>Several connected causes help explain this development, and it also creates a number of concerns.</li></ul>
+                </div>
+                
+            </section>
+            
+            <section class="template-section">
+              <h3>主体段模板</h3>
+              <p class="template-purpose">按原因、影响或问题分段，不要把所有内容混成一个大段。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>原因段要写 why，不只是改写现象。</li><li>问题段要写 who is affected / how serious it is。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">原因句</div>
+                  <ul class="template-stem-list"><li>One major reason for this development is that ...</li><li>This trend is largely driven by ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">问题句</div>
+                  <ul class="template-stem-list"><li>A serious consequence of this trend is that ...</li><li>This can create problems for ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">影响句</div>
+                  <ul class="template-stem-list"><li>If this pattern continues, ...</li><li>The longer-term effect may be ...</li></ul>
+                </div>
+                
+            </section>
+            
+            <section class="template-section">
+              <h3>结尾模板</h3>
+              <p class="template-purpose">总结主因和最值得警惕的影响。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>结尾应回收前文的逻辑链，而不是只说“这是个值得关注的问题”。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">总结句</div>
+                  <ul class="template-stem-list"><li>Overall, this trend appears to stem from ..., and its consequences are likely to become more serious unless ...</li><li>In short, the development is understandable, but it also creates pressures that should not be underestimated.</li></ul>
+                </div>
+                
+            </section>
+            
+        </section>
+        <section class="panel-card">
+          <h2>第二级模板：本题定制框架</h2>
+          <div class="zh-card">本题归属题型：因果分析类任务，题干描述一个现象，要求分析原因和/或后果。</div>
+          <ul class="template-form-list"><li>Why is this happening? What problems may it bring?</li><li>What are the causes and effects of this trend?</li></ul>
+          <div class="zh-card">把题目转化为&#x27;什么原因导致这个趋势 + 这个趋势带来了哪些后果&#x27;，两部分都要有具体论证。</div>
+          <div class="zh-card" style="margin-top:10px;">规划提示：最稳的结构：引言段引出现象→原因段（2个原因）→影响段（2-3个影响）→结论段。</div>
+          <div class="zh-card" style="margin-top:10px;">引言策略：引言先描述现象（快餐普及），再点出你要分析的方面（原因和影响），不着急表态。</div>
+          <div class="zh-card" style="margin-top:10px;">主体结构：原因和影响各一个主体段，每段 3-4 句，先主题句再展开例证。</div>
+          <div class="zh-card" style="margin-top:10px;">让步 / 反驳处理：如果有必要可以承认快餐的便利性，然后转折到负面影响上。</div>
+          <div class="zh-card" style="margin-top:10px;">结尾收束方式：总结原因和影响，提出简要建议（如平衡饮食），但不要引入全新论点。</div>
+          <div class="zh-card" style="margin-top:10px;">可选 thesis 写法</div>
+          <ul class="template-list"><li>原因可从生活节奏（忙碌）和生活方式（追求便利）两个角度展开。</li><li>影响可从健康、环境、家庭关系三个层面讨论。</li></ul>
+          
+            <section class="template-plan-card">
+              <h3>原因 1：生活忙碌</h3>
+              <div class="template-plan-meta">body1</div>
+              <div class="zh-card">说明现代人工作时间长、空闲少导致选择快餐</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>忙碌工作 (busy work schedule / long working hours)</li><li>缺乏烹饪时间 (lack of cooking time)</li><li>快餐便利性 (convenience of fast food)</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>The main reason is people&#x27;s increasingly busy lives...</li><li>Most workers spend long hours at the company, leaving little time for home cooking...</li><li>Fast food can be ordered in minutes and delivered quickly...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>可以对比上班族通勤时间和烹饪时间</li></ul>
+            </section>
+            
+            <section class="template-plan-card">
+              <h3>原因 2：生活方式变化</h3>
+              <div class="template-plan-meta">body2</div>
+              <div class="zh-card">说明年轻人追求时尚和便利影响了饮食习惯</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>追求时尚便利 (pursuit of fashion and convenience)</li><li>社交媒体影响 (influence of social media)</li><li>接受快餐文化 (acceptance of fast food culture)</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Another factor is the change in lifestyle...</li><li>Young people tend to chase fashion and convenience...</li><li>Advertising on social media encourages the acceptance of fast food culture...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>可以参考社交媒体上的美食博主和网红店推广</li></ul>
+            </section>
+            
+            <section class="template-plan-card">
+              <h3>影响 1：健康问题</h3>
+              <div class="template-plan-meta">body3</div>
+              <div class="zh-card">说明快餐高油高盐高糖对身体健康的影响</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>高油盐糖 (high oil/salt/sugar content)</li><li>肥胖 (obesity)</li><li>慢性病 (chronic diseases / high blood pressure)</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Most fast food contains excessive amounts of oil, salt, and sugar...</li><li>Long-term consumption can lead to obesity and chronic illnesses...</li><li>Diet-related health problems place a burden on public healthcare...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>可以参考 WHO 关于快餐与肥胖关系的数据</li></ul>
+            </section>
+            
+            <section class="template-plan-card">
+              <h3>影响 2：环境和家庭</h3>
+              <div class="template-plan-meta">body4</div>
+              <div class="zh-card">说明快餐包装带来的环境问题和家庭关系弱化</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>塑料垃圾 (plastic waste / packaging pollution)</li><li>全球变暖 (global warming / carbon footprint)</li><li>家庭纽带 (family bonds / family relationships)</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Packaged fast food generates large amounts of plastic waste...</li><li>This damages the natural environment and worsens global warming...</li><li>Family bonds weaken when members seldom eat together...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>可以参考外卖包装垃圾对海洋环境的影响</li></ul>
+            </section>
+            
+          <div class="zh-card" style="margin-top:12px;">灵活使用提示：【话题核心词汇】
+快餐 — fast food / convenience food / takeaway
+外卖 — takeaway / delivery food
+生活方式 — lifestyle / way of life
+便利 — convenience / convenience
+营养成分 — nutritional content / ingredients
+肥胖 — obesity / overweight
+慢性病 — chronic disease / lifestyle disease
+塑料垃圾 — plastic waste / packaging waste
+碳足迹 — carbon footprint
+家庭纽带 — family bonds / family relationships
+均衡饮食 — balanced diet</div>
+        </section>
+      </div>
+      <section class="panel-card">
+        <h2>树状图：论证结构展开</h2>
+        <div class="template-tree-shell">
+          <ul class="tree-list">
+            <li class="tree-item root-item"><div class="tree-node-box"><h4>因果分析型议论文结构</h4><div class="tree-node-note">phenomenon 型题目要求分析原因和影响</div></div><ul class="tree-children"><li class="tree-item"><div class="tree-node-box"><h4>引言段</h4><div class="tree-node-note">描述现象+引出分析方向</div><div class="tree-node-sample">At present, fast food has become increasingly popular among all age groups...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>原因段 1：生活忙碌</h4><div class="tree-node-note">解释忙碌生活导致选择快餐</div><div class="tree-node-sample">The main reason for this phenomenon is people&#x27;s increasingly busy lifestyles...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>原因段 2：生活方式变化</h4><div class="tree-node-note">年轻人追求便利和时尚</div><div class="tree-node-sample">Another factor is the change of modern lifestyle...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>影响段 1：健康问题</h4><div class="tree-node-note">高油盐糖导致肥胖和慢性病</div><div class="tree-node-sample">Most fast food contains excessive amounts of oil, salt, and sugar...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>影响段 2：环境与家庭</h4><div class="tree-node-note">塑料垃圾和家庭关系弱化</div><div class="tree-node-sample">Packaged fast food generates large amounts of plastic waste...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>结论段</h4><div class="tree-node-note">总结+建议</div><div class="tree-node-sample">To sum up, the popularity of fast food stems from busy modern lifestyles...</div></div></li></ul></li>
+          </ul>
+        </div>
+      </section>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-upgrade">
+      <div class="split-layout upgrade-view">
+        <section class="panel-card">
+          <h2>小升级版</h2>
+          <p class="upgrade-paragraph">At present, fast food has become extremely popular among all age groups. Numerous people choose to eat takeaways and junk food every day, rather than cooking meals by themselves. There are many reasons for this trend, and it also brings severe hidden troubles to individuals and society.</p><p class="upgrade-paragraph">The main reason for this phenomenon is people&#x27;s busy lives. Most workers spend long hours at the company, so they have less free time to prepare food. Cooking needs many steps and raw materials, but fast food can be ordered in a few minutes and delivered quickly. Besides, many fast food restaurants provide tasty food at low prices, which attracts young customers to buy it regularly.</p><p class="upgrade-paragraph">Another factor is the change of lifestyle. The young generation likes chasing fashion and a convenient life. They believe home cooking is tiring and wastes time, while fast food tastes delicious and saves much energy. Advertisements on social media also guide people to accept fast food culture, making them slowly give up traditional eating habits.</p><p class="upgrade-paragraph">However, this trend creates plenty of negative influences. Firstly, most fast food contains too much oil, salt and sugar. Long-term consumption will lead to obesity, high blood pressure and other chronic illnesses. Secondly, eating too much packaged food produces a large amount of plastic waste, which damages the natural environment and worsens global warming. Finally, family bonds will be weakened, because family members seldom eat together and share daily conversation.</p><p class="upgrade-paragraph">To sum up, the popularity of fast food comes from busy work and modern lifestyles. Although it brings short-term convenience, it destroys people&#x27;s health and damages the ecological environment. People should balance their diet and reduce the frequency of eating out.</p>
+        </section>
+        <section class="panel-card">
+          <h2>大升级版（接近 Band 9）</h2>
+          
+      <div class="upgrade-meta-box">
+        <div class="zh-card">目标水平：目标 Band 6.5-7.0</div>
+        <div class="zh-card" style="margin-top:10px;">重构说明：保留了因果分析的两段原因+两段影响结构，但每段增加了具体论证和因果链条：原因段细化了生活方式变化的社会背景，影响段增加了具体数据和对比。结论改为更有力的建议句式。</div>
+        <div class="zh-card" style="margin-top:10px;">实际字数：444 词</div>
+        <div class="zh-card" style="margin-top:10px;">新增或补强的论证内容</div>
+        <ul><li>原因段增加了时间分配和社会节奏变化的论证</li><li>影响段增加了具体健康数据（如 WHO 关于肥胖的统计）</li><li>环境影响从垃圾扩展到更广泛的生态角度</li><li>家庭关系部分增加了代际差异和共同进餐价值的讨论</li></ul>
+      </div>
+    
+          <div class="paragraph-focus">引出快餐普及现象，点明原因和影响分析方向</div><p class="upgrade-paragraph">In recent decades, the consumption of fast food has increased dramatically across all age groups worldwide. <span class="issue-token" title="源自原文思路"><span class="from-original">Numerous people now choose to eat takeaways and convenience food on a daily basis rather than preparing meals at home. </span></span>This trend can be attributed to several social and lifestyle factors, and it also gives rise to a range of serious problems affecting both individuals and the wider society.</p><div class="paragraph-focus">生活节奏加快是快餐普及的主要原因</div><p class="upgrade-paragraph">The primary reason behind this shift is the increasingly hectic pace of modern life. <span class="issue-token" title="源自原文思路"><span class="from-original">Many workers spend long hours at their workplaces and face lengthy commutes, leaving them with limited time and energy for home cooking. </span></span>Cooking requires shopping for ingredients, preparation, and cleaning up—all of which are time-consuming. <span class="issue-token" title="源自原文思路"><span class="from-original">In contrast, fast food can be ordered within minutes and delivered directly to one&#x27;s door, offering unmatched convenience. Furthermore, fast food restaurants often offer tasty meals at affordable prices, which is particularly appealing to young consumers on a budget.</span></span></p><div class="paragraph-focus">生活方式变化和社交媒体推动了快餐文化</div><p class="upgrade-paragraph">Another contributing factor is the transformation of lifestyle preferences among younger generations. <span class="issue-token" title="源自原文思路"><span class="from-original">Many young people prioritize convenience and speed, viewing home cooking as outdated and unnecessarily time-consuming. Social media platforms are flooded with advertisements and influencer content promoting fast food, subtly shaping consumer habits. As a result, traditional eating habits—such as preparing meals from scratch and dining together as a family—are gradually being abandoned.</span></span></p><div class="paragraph-focus">快餐对健康造成严重威胁</div><p class="upgrade-paragraph">The health consequences of this trend are alarming. <span class="issue-token" title="源自原文思路"><span class="from-original">Most fast food items are high in oil, salt, and sugar, with low nutritional value. </span></span>According to the World Health Organization, rising fast food consumption is closely linked to the global increase in obesity, high blood pressure, and type 2 diabetes. <span class="issue-token" title="源自原文思路"><span class="from-original">These chronic conditions not only reduce quality of life but also place a heavy burden on public healthcare systems.</span></span></p><div class="paragraph-focus">快餐带来了环境问题和家庭关系弱化</div><p class="upgrade-paragraph">Beyond personal health, the environmental cost of fast food is substantial. <span class="issue-token" title="源自原文思路"><span class="from-original">The excessive use of plastic packaging for takeaways generates enormous amounts of non-biodegradable waste, damaging ecosystems and contributing to global warming. Moreover, the rise of fast food culture weakens family bonds, as family members are less likely to sit down together for shared meals where they can talk about their day. </span></span>This loss of regular family interaction can have subtle but lasting effects on communication and relationships within the household.</p><div class="paragraph-focus">总结原因和影响，提出平衡饮食的建议</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">In conclusion, the popularity of fast food is driven by demanding work schedules, shifting lifestyle values, and powerful marketing on social media. </span></span>While its convenience is undeniable, the long-term costs to personal health, the environment, and family cohesion are too significant to ignore. Individuals should therefore strive to maintain a balanced diet and reduce their reliance on fast food, while governments and schools can play a role in promoting nutritional awareness and healthy eating habits.</p>
+        </section>
+      </div>
+    </section>
+    
+    </main>
+  <script>
+(() => {
+  const tabButtons = Array.from(document.querySelectorAll('[data-tab-target]'));
+  const tabPanels = Array.from(document.querySelectorAll('.report-tab'));
+  const sentenceLinks = Array.from(document.querySelectorAll('.sentence-link'));
+  const correctionBlocks = Array.from(document.querySelectorAll('.correction-block'));
+  const scoreToggle = document.querySelector('.score-toggle');
+  const scoreContent = document.querySelector('.score-content');
+  const originalPanel = document.getElementById('original-panel');
+  const originalStack = document.getElementById('original-stack');
+  const correctionPanel = document.getElementById('correction-panel');
+  const correctionStack = document.getElementById('correction-stack');
+  const exportButton = document.getElementById('export-error-csv');
+  const csvPayload = "\u9519\u8bef\u5927\u7c7b,\u9519\u8bef\u5b50\u7c7b,\u9519\u8bef\u9891\u7387,\u53e5\u5b50\u7f16\u53f7,\u9519\u8bef\u8bcd/\u77ed\u8bed,\u9519\u8bef\u63cf\u8ff0,\u9519\u8bef\u53e5\u5b50\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,1,become,\u4e3b\u8bed fast food \u662f\u5355\u6570\u4e0d\u53ef\u6570\uff0c\u8c13\u8bed\u5e94\u7528 becomes,\"At present, fast food become extremly populer in all age group.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,1,extremly,extremly \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f extremely,\"At present, fast food become extremly populer in all age group.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,1,populer,populer \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f popular,\"At present, fast food become extremly populer in all age group.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,1,age group,all age groups \u6cdb\u6307\u6240\u6709\u5e74\u9f84\u5c42\uff0cgroup \u5e94\u590d\u6570,\"At present, fast food become extremly populer in all age group.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,2,Numerious,Numerious \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f Numerous,\"Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,4,2,chose,\u63cf\u8ff0\u666e\u904d\u73b0\u72b6\u5e94\u7528\u4e00\u822c\u73b0\u5728\u65f6 choose\uff0cchose \u662f\u8fc7\u53bb\u5f0f,\"Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,2,themself,themself \u4e0d\u662f\u6807\u51c6\u8bcd\uff0c\u5e94\u7528 themselves,\"Numerious people chose to eat takeaway and junk food everyday, rather than cook meal by themself.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,3,reason,many \u540e\u8ddf\u53ef\u6570\u540d\u8bcd\u590d\u6570\uff0creason \u5e94\u52a0 s,\"There are many reason for this trend, and it also brings servere hidden trobles to individual and society.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,3,servere,servere \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f severe,\"There are many reason for this trend, and it also brings servere hidden trobles to individual and society.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,3,trobles,trobles \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f troubles,\"There are many reason for this trend, and it also brings servere hidden trobles to individual and society.\"\n\u5176\u4ed6\u95ee\u9898,\u65e0\u663e\u8457\u9519\u8bef,2,4,The,\u8be5\u53e5\u65e0\u660e\u663e\u9519\u8bef\u3002,The main reason of this phenomenon is people's busy life.\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,5,worker,Most \u540e\u8ddf\u53ef\u6570\u590d\u6570 workers,\"Most worker spend long time in company, they have less free time to prepare food.\"\n\u5176\u4ed6\u95ee\u9898,\u51a0\u8bcd\u7f3a\u5931,2,5,long time,a long time \u4e2d a \u4e0d\u53ef\u7701\u7565,\"Most worker spend long time in company, they have less free time to prepare food.\"\n\u5176\u4ed6\u95ee\u9898,\u53e5\u5b50\u7ed3\u6784,1,5,they have less free time,\u4e24\u4e2a\u72ec\u7acb\u5206\u53e5\u4e0d\u80fd\u76f4\u63a5\u7528\u9017\u53f7\u8fde\u63a5\uff0c\u5e94\u7528 and \u6216\u6539\u53e5\u53f7,\"Most worker spend long time in company, they have less free time to prepare food.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,6,need,\u52a8\u540d\u8bcd\u77ed\u8bed\u4f5c\u4e3b\u8bed\uff0c\u8c13\u8bed\u7528\u5355\u4e09 needs,\"Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,6,step,\u6ce8\u610f\uff1alots of step \u6539\u4e3a lots of steps,\"Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,6,meterial,meterial \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f material,\"Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,6,orderd,orderd \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f ordered,\"Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,6,minute,\u6ce8\u610f\uff1afew minute \u6539\u4e3a few minutes,\"Cooking need lots of step and raw meterial, but fast food can be orderd in few minute and send to home quickly.\"\n\u5176\u4ed6\u95ee\u9898,\u56fa\u5b9a\u642d\u914d,1,7,\"Beside,\",\"Beside \u662f\"\"\u5728\u65c1\u8fb9\"\"\uff0c\u5e94\u6539\u4e3a Besides\uff08\u6b64\u5916\uff09\",\"Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,7,resturant,resturant \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f restaurant,\"Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,7,customer,\u6cdb\u6307\u987e\u5ba2\u7528\u590d\u6570 customers,\"Beside, many fast food resturant provide tasty food with low price, which attract young customer to buy it regular.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,8,life style,life style \u5e94\u5199\u4e3a lifestyle\uff08\u4e00\u4e2a\u8bcd\uff09,Another factor is the change of life style.\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,4,9,chase,like \u540e\u8ddf\u52a8\u540d\u8bcd\u6216\u4e0d\u5b9a\u5f0f\uff1alike chasing / like to chase,Young generation like chase fashion and convinent life.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,9,convinent,convinent \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f convenient,Young generation like chase fashion and convinent life.\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5f53,2,10,tired,tired\uff08\u75b2\u5026\u7684\uff09\u5e94\u6539\u4e3a tiring\uff08\u4ee4\u4eba\u75b2\u5026\u7684\uff09,\"They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,4,10,waste,and \u524d\u540e\u5e76\u5217\u9700\u4e00\u81f4\uff1ais tiring and wastes time,\"They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,10,taste,\u4e3b\u8bed fast food \u662f\u5355\u6570\uff0c\u8c13\u8bed\u7528 tastes \u548c saves,\"They believe home cooking is tired and waste time, while fast food taste delicious and save much energy.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,11,Advertisment,Advertisment \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f Advertisement,\"Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,11,guide,\u4e3b\u8bed Advertisement \u662f\u5355\u6570\uff0c\u8c13\u8bed\u7528 guides,\"Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,11,habbit,habbit \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f habit,\"Advertisment on social media also guide people to accept fast food culture, make them slowly give up traditional eating habbit.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,12,create,\u4e3b\u8bed this trend \u662f\u5355\u4e09\uff0c\u8c13\u8bed\u7528 creates,\"However, this trend create plenty of negative influnce.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,12,influnce,influnce \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f influence,\"However, this trend create plenty of negative influnce.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,13,Fisrtly,Fisrtly \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f Firstly,\"Fisrtly, most fast food contain too much oil, salt and suger.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,13,contain,fast food \u662f\u5355\u6570\u4e0d\u53ef\u6570\uff0c\u8c13\u8bed\u7528 contains,\"Fisrtly, most fast food contain too much oil, salt and suger.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,13,suger,suger \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f sugar,\"Fisrtly, most fast food contain too much oil, salt and suger.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,14,preasure,preasure \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f pressure,\"Long-term eating will lead to obesity, high blood preasure and other chronical illness.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,14,chronical,chronical \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f chronic,\"Long-term eating will lead to obesity, high blood preasure and other chronical illness.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,15,produce,\u52a8\u540d\u8bcd\u77ed\u8bed\u4f5c\u4e3b\u8bed\u8c13\u8bed\u7528\u5355\u4e09 produces,\"Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.\"\n\u5176\u4ed6\u95ee\u9898,\u51a0\u8bcd\u7f3a\u5931,2,15,large number of,\u6ce8\u610f\uff1aa large number of \u7f3a\u51a0\u8bcd a,\"Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,15,damage,which \u6307\u4ee3 rubbish\uff08\u4e0d\u53ef\u6570\uff09\uff0c\u8c13\u8bed\u7528 damages,\"Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,15,enviroment,enviroment \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f environment,\"Secondly, eating too much packaged food produce large number of plastic rubbish, which damage the natural enviroment and worsen global warming.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,16,Finaly,Finaly \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f Finally,\"Finaly, family bond will be weak, because family member seldom eat together and share daily talk.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,7,16,member,family member \u6cdb\u6307\u5e94\u7528\u590d\u6570 members,\"Finaly, family bond will be weak, because family member seldom eat together and share daily talk.\"\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5f53,2,17,popular,popular \u662f\u5f62\u5bb9\u8bcd\uff0c\u8fd9\u91cc\u5e94\u7528\u540d\u8bcd popularity,\"To sum up, the popular of fast food come from busy work and modern life style.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,17,come,\u4e3b\u8bed the popularity \u662f\u5355\u6570\uff0c\u8c13\u8bed\u7528 comes,\"To sum up, the popular of fast food come from busy work and modern life style.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,17,life style,life style \u5e94\u8fde\u5199\u4e3a lifestyle,\"To sum up, the popular of fast food come from busy work and modern life style.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,10,18,bring,\u4e3b\u8bed it \u662f\u5355\u4e09\uff0c\u8c13\u8bed\u7528 brings,\"Although it bring short-time convience, it distroy people health and damage ecological inviroment.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,18,convience,convience \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f convenience,\"Although it bring short-time convience, it distroy people health and damage ecological inviroment.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,18,distroy,distroy \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f destroys,\"Although it bring short-time convience, it distroy people health and damage ecological inviroment.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,4,18,damage,and \u524d\u540e\u5e76\u5217\uff0cdamage \u5e94\u4e0e brings \u4fdd\u6301\u4e00\u81f4\uff08\u4f46\u6b64\u5904\u7528\u7b2c\u4e09\u4eba\u79f0\u5355\u6570 destroys\uff09,\"Although it bring short-time convience, it distroy people health and damage ecological inviroment.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,24,18,inviroment,inviroment \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f environment,\"Although it bring short-time convience, it distroy people health and damage ecological inviroment.\"\n\u5176\u4ed6\u95ee\u9898,\u65e0\u663e\u8457\u9519\u8bef,2,19,People,\u8be5\u53e5\u65e0\u660e\u663e\u9519\u8bef\u3002,People should balance their diet and reduce the frequency of eating outside.\n";
+  const csvFilename = "error_catalog.csv";
+
+  function activateTab(targetId) {
+    tabButtons.forEach((button) => button.classList.toggle('active', button.dataset.tabTarget === targetId));
+    tabPanels.forEach((panel) => panel.classList.toggle('active', panel.id === targetId));
+    if (targetId === 'tab-original') syncPanels();
+  }
+
+  function activateSentence(sentenceId, correctionId) {
+    sentenceLinks.forEach((link) => link.classList.toggle('active', link.id === sentenceId));
+    correctionBlocks.forEach((block) => block.classList.toggle('active', block.id === correctionId));
+  }
+
+  function alignBlockToSentence(link, block) {
+    if (!link || !block || !correctionStack || !originalStack) return;
+    const leftViewportRect = originalStack.getBoundingClientRect();
+    const desiredTop = Math.max(link.getBoundingClientRect().top - leftViewportRect.top, 0);
+    const maxScrollTop = Math.max(correctionStack.scrollHeight - correctionStack.clientHeight, 0);
+    const initialTop = Math.min(Math.max(block.offsetTop - desiredTop, 0), maxScrollTop);
+    correctionStack.scrollTo({ top: initialTop, behavior: 'smooth' });
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const blockRect = block.getBoundingClientRect();
+        const stackRect = correctionStack.getBoundingClientRect();
+        const currentTop = blockRect.top - stackRect.top;
+        const delta = currentTop - desiredTop;
+        if (Math.abs(delta) > 1) {
+          const correctedTop = Math.min(Math.max(correctionStack.scrollTop + delta, 0), maxScrollTop);
+          correctionStack.scrollTo({ top: correctedTop, behavior: 'auto' });
+        }
+      });
+    });
+  }
+
+  function syncPanels() {
+    if (!originalPanel || !originalStack || !correctionPanel || !correctionStack) return;
+    if (window.innerWidth <= 980) {
+      correctionPanel.style.minHeight = '';
+      originalStack.style.minHeight = '';
+      correctionStack.style.minHeight = '';
+      correctionStack.style.maxHeight = '';
+      return;
+    }
+    const leftHeight = Math.max(originalStack.scrollHeight, 320);
+    correctionPanel.style.minHeight = `${leftHeight}px`;
+    originalStack.style.minHeight = `${leftHeight}px`;
+    correctionStack.style.minHeight = `${Math.max(leftHeight - 84, 320)}px`;
+    correctionStack.style.maxHeight = `${Math.max(leftHeight - 84, 320)}px`;
+  }
+
+  tabButtons.forEach((button) => {
+    button.addEventListener('click', () => activateTab(button.dataset.tabTarget));
+  });
+
+  sentenceLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const correctionId = link.dataset.correctionId;
+      const block = document.getElementById(correctionId);
+      activateSentence(link.id, correctionId);
+      alignBlockToSentence(link, block);
+    });
+  });
+
+  correctionBlocks.forEach((block) => {
+    block.addEventListener('click', () => {
+      activateSentence(block.dataset.sentenceId, block.id);
+    });
+  });
+
+  if (scoreToggle && scoreContent) {
+    scoreToggle.addEventListener('click', () => {
+      scoreContent.classList.toggle('visible');
+      syncPanels();
+    });
+  }
+
+  if (exportButton) {
+    exportButton.addEventListener('click', () => {
+      const blob = new Blob([csvPayload], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = csvFilename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  if (window.ResizeObserver && originalPanel) {
+    new ResizeObserver(syncPanels).observe(originalPanel);
+  }
+  window.addEventListener('resize', syncPanels);
+
+  activateTab('tab-original');
+  syncPanels();
+})();
+  </script>
+</body>
+</html>

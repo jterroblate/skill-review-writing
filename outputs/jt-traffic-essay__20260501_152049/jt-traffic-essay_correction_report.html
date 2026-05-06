@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measures to Solve Traffic and Pollution Problems</title>
+  <style>
+:root {
+  --bg: #f5f1ea;
+  --card: #fffdf9;
+  --ink: #22323a;
+  --muted: #6f7e86;
+  --line: #d9d4cb;
+  --accent: #58727d;
+  --active: #edf5f7;
+  --err-other: #d9ecff;
+  --from-original: #e4f2e6;
+  --corrected: #fff2b8;
+  --shadow: 0 18px 40px rgba(34, 50, 58, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f3efe8 0%, #f7f4ef 100%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.report-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+.report-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  gap: 18px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: var(--shadow);
+}
+.prompt-panel h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 700;
+}
+.prompt-label {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  background: #eee7dc;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.prompt-text {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 17px;
+  white-space: pre-wrap;
+}
+.header-chart {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #faf6f0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.header-chart h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.meta-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f0ebe3;
+}
+.tab-list {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+.tab-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.85);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.tab-button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.report-tab {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.95);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.report-tab.active {
+  display: block;
+}
+.score-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f9f5ee;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+}
+.score-toggle, .export-button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.score-content {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.score-content.visible {
+  display: block;
+}
+.band-score {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.score-zh {
+  margin-top: 10px;
+  color: #32484f;
+}
+.split-layout {
+  display: grid;
+  gap: 20px;
+}
+.split-layout.original-view {
+  grid-template-columns: minmax(340px, 1fr) minmax(460px, 1.12fr);
+  align-items: start;
+}
+.split-layout.summary-view {
+  grid-template-columns: minmax(560px, 2fr) minmax(260px, 0.9fr);
+}
+.split-layout.upgrade-view {
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+}
+.split-layout.template-view {
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  margin-bottom: 20px;
+}
+.panel-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  min-height: 420px;
+}
+.original-stack {
+  position: relative;
+  padding-right: 6px;
+}
+.essay-paragraph {
+  margin: 0 0 14px;
+  line-height: 1.9;
+  font-size: 18px;
+}
+.sentence-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 2px 4px;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+.sentence-link:hover,
+.sentence-link.active {
+  background: var(--active);
+  box-shadow: inset 0 0 0 1px rgba(88, 114, 125, 0.15);
+}
+.issue-token {
+  cursor: help;
+}
+.corrected-change {
+  background: var(--corrected);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.correction-panel {
+  display: flex;
+  flex-direction: column;
+}
+.correction-stack {
+  overflow: auto;
+  padding-right: 6px;
+  scroll-behavior: smooth;
+}
+.correction-block {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fffefb;
+}
+.correction-block.active {
+  border-color: var(--accent);
+  background: #f4f8f9;
+  box-shadow: inset 0 0 0 1px rgba(88, 114, 125, 0.15);
+}
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.marked-text {
+  line-height: 1.8;
+  font-size: 17px;
+}
+.detail-block {
+  margin-top: 14px;
+}
+.detail-list {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+.zh-card {
+  color: #42575f;
+  background: #f3efe7;
+  border-left: 3px solid #b9aa91;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.err-other {
+  background: var(--err-other);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.from-original {
+  background: var(--from-original);
+  border-radius: 4px;
+  padding: 0 1px;
+}
+.error-point-list {
+  display: grid;
+  gap: 10px;
+}
+.error-point {
+  border: 1px solid #e3ddd2;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fbf8f2;
+}
+.error-point-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.problem-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fffefb;
+}
+.problem-rank {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.subtype-group {
+  margin-top: 14px;
+  border-top: 1px dashed #d8d0c5;
+  padding-top: 14px;
+}
+.subtype-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.subtype-frequency {
+  color: var(--muted);
+  font-size: 13px;
+}
+.subtype-entry {
+  border: 1px solid #e4ddd2;
+  border-radius: 14px;
+  background: #fcfaf6;
+  padding: 12px;
+  margin-top: 10px;
+}
+.entry-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.chart-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+.chart-caption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.template-banner {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #faf6f0;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.template-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #efe6d7;
+  color: #42575f;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.template-overview {
+  margin: 0 0 10px;
+  line-height: 1.8;
+}
+.template-section,
+.template-plan-card {
+  border: 1px solid #e4ddd2;
+  border-radius: 16px;
+  background: #fcfaf6;
+  padding: 14px;
+  margin-top: 12px;
+}
+.template-section h3,
+.template-plan-card h3,
+.tree-node-box h4 {
+  margin: 0 0 8px;
+}
+.template-purpose {
+  margin: 0 0 10px;
+  color: #42575f;
+}
+.template-list,
+.template-stem-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.template-list li,
+.template-stem-list li {
+  margin-bottom: 6px;
+  line-height: 1.7;
+}
+.template-stem-list {
+  margin-top: 10px;
+}
+.template-plan-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.template-submeta {
+  margin-top: 10px;
+  color: #42575f;
+  line-height: 1.7;
+}
+.template-form-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.stem-group {
+  margin-top: 10px;
+}
+.stem-group-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #31454d;
+}
+.template-tree-shell {
+  border: 1px solid #e4ddd2;
+  border-radius: 18px;
+  background: #fcfaf6;
+  padding: 16px 18px;
+}
+.tree-list,
+.tree-children {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.tree-item {
+  position: relative;
+  padding-left: 22px;
+  margin-top: 12px;
+}
+.tree-item::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -6px;
+  bottom: -10px;
+  border-left: 1px solid #cfbea5;
+}
+.tree-item::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 24px;
+  width: 10px;
+  border-top: 1px solid #cfbea5;
+}
+.tree-item.root-item {
+  padding-left: 0;
+  margin-top: 0;
+}
+.tree-item.root-item::before,
+.tree-item.root-item::after {
+  display: none;
+}
+.tree-node-box {
+  border: 1px solid #d9d0c4;
+  border-radius: 14px;
+  background: #fffdf9;
+  padding: 12px 14px;
+}
+.tree-node-note {
+  color: #42575f;
+  line-height: 1.7;
+}
+.tree-node-sample {
+  margin-top: 8px;
+  color: #31454d;
+  font-style: italic;
+}
+.tree-children {
+  margin-left: 10px;
+}
+.upgrade-meta-box {
+  border: 1px solid #dfd7ca;
+  border-radius: 16px;
+  background: #faf6ef;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.upgrade-meta-box ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.paragraph-focus {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.upgrade-paragraph {
+  margin: 0 0 14px;
+  line-height: 1.9;
+  font-size: 18px;
+}
+@media (max-width: 980px) {
+  .report-header,
+  .split-layout.original-view,
+  .split-layout.summary-view,
+  .split-layout.template-view,
+  .split-layout.upgrade-view {
+    grid-template-columns: 1fr;
+  }
+  .correction-stack {
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+}
+  </style>
+</head>
+<body>
+<main class="report-shell">
+      
+    <header class="report-header">
+      <section class="prompt-panel">
+        <h1>Measures to Solve Traffic and Pollution Problems</h1>
+        <div class="prompt-label">作文命题</div><p class="prompt-text">The use of cars has increased rapidly in recent years. This leads to traffic problems and air pollution. What measures can be taken to solve these problems?</p>
+        <div class="report-meta"><span class="meta-pill">学生：JT</span><span class="meta-pill">标题区已显示作文题目/命题</span></div>
+      </section>
+      <aside class="header-chart">
+        <h2>错误分布图</h2>
+        <svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Problem summary pie chart"><path d="M 90.0 90.0 L 90.00 26.00 A 64 64 0 0 1 127.62 141.78 Z" fill="#DA8A67" stroke="#fffdf9" stroke-width="2"></path><path d="M 90.0 90.0 L 127.62 141.78 A 64 64 0 0 1 26.50 98.02 Z" fill="#80B8D8" stroke="#fffdf9" stroke-width="2"></path><path d="M 90.0 90.0 L 26.50 98.02 A 64 64 0 0 1 90.00 26.00 Z" fill="#E1C47C" stroke="#fffdf9" stroke-width="2"></path><text x="133.82" y="75.76" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">语法</text><text x="71.70" y="132.29" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">表达/逻辑</text><text x="55.43" y="59.53" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#22323a">拼写</text></svg>
+      </aside>
+    </header>
+    
+      <nav class="tab-list" aria-label="Report sections">
+        <button class="tab-button active" data-tab-target="tab-original">原文批改</button>
+        <button class="tab-button" data-tab-target="tab-summary">问题总结</button>
+        <button class="tab-button" data-tab-target="tab-template">模板句与框架</button>
+        <button class="tab-button" data-tab-target="tab-upgrade">升级范文</button>
+      </nav>
+      
+    <section class="report-tab active" id="tab-original">
+      
+    <section class="score-panel">
+      <button class="score-toggle" type="button">点击查看评分</button>
+      <div class="score-content">
+        <div class="band-score">Overall Band: 4.5</div>
+        <div class="score-zh">考生基本理解了题目要求并尝试组织观点，但拼写错误频繁、主谓一致几乎每句都出错、动词形式混乱严重拉低了分数。论点展开不足，衔接手段有限。</div>
+      </div>
+    </section>
+    
+      <div class="split-layout original-view">
+        <section class="panel-card" id="original-panel">
+          <h2>原文批改</h2>
+          <div class="original-stack" id="original-stack">
+            <p class="essay-paragraph"><a href="#correction-1" id="sentence-1" class="sentence-link" data-correction-id="correction-1">In modern <span class="issue-token" title="拼写错误"><strong>socity</strong></span>, more and more people own <span class="issue-token" title="名词复数错误"><u>private car</u></span> in big city.</a> <a href="#correction-2" id="sentence-2" class="sentence-link" data-correction-id="correction-2"><span class="issue-token" title="动名词作主语"><u>Drive</u></span> private vehicles every day cause heavy traffic jam and serious air <span class="issue-token" title="拼写错误"><strong>pullution</strong></span>.</a> <a href="#correction-3" id="sentence-3" class="sentence-link" data-correction-id="correction-3">These <span class="issue-token" title="名词单复数"><u>trouble</u></span> influence people daily life and public health badly.</a> <a href="#correction-4" id="sentence-4" class="sentence-link" data-correction-id="correction-4">So <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> and citizen must take action to improve this <span class="issue-token" title="拼写错误"><strong>sitution</strong></span>.</a></p><p class="essay-paragraph"><a href="#correction-5" id="sentence-5" class="sentence-link" data-correction-id="correction-5">First of all, <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> should make <span class="issue-token" title="名词复数"><u>strict rule</u></span> to limit car using.</a> <a href="#correction-6" id="sentence-6" class="sentence-link" data-correction-id="correction-6">For example, they can carry out traffic restriction <span class="issue-token" title="名词复数"><u>policy</u></span>, <span class="issue-token" title="句子结构混乱"><u>let some cars cannot go out</u></span> in workday.</a> <a href="#correction-7" id="sentence-7" class="sentence-link" data-correction-id="correction-7">Besides, <span class="issue-token" title="拼写错误"><strong>offical</strong></span> need <span class="issue-token" title="拼写错误"><strong>bulid</strong></span> more subway and <span class="issue-token" title="名词复数"><u>bus line</u></span>, make public transport more <span class="issue-token" title="拼写错误"><strong>convinient</strong></span> and cheaper.</a> <a href="#correction-8" id="sentence-8" class="sentence-link" data-correction-id="correction-8">If taking bus or underground <span class="issue-token" title="主谓不一致"><u>become</u></span> easy, <span class="issue-token" title="词汇误用"><span class="err-other">less people</span></span> <span class="issue-token" title="动词形式缺失"><u>will willing</u></span> to drive they own car in daily life.</a></p><p class="essay-paragraph"><a href="#correction-9" id="sentence-9" class="sentence-link" data-correction-id="correction-9">Secondly, <span class="issue-token" title="动名词作主语"><u>improve</u></span> people&#x27;s <span class="issue-token" title="拼写错误"><strong>enviroment</strong></span> awareness is also <span class="issue-token" title="拼写错误"><strong>vary</strong></span> important.</a> <a href="#correction-10" id="sentence-10" class="sentence-link" data-correction-id="correction-10"><span class="issue-token" title="名词复数"><u>Many driver</u></span> do not realize that too much car emission harm the air <span class="issue-token" title="拼写错误"><strong>quility</strong></span>.</a> <a href="#correction-11" id="sentence-11" class="sentence-link" data-correction-id="correction-11">School and community can hold <span class="issue-token" title="名词复数"><u>activity</u></span> to <span class="issue-token" title="冠词缺失"><span class="err-other">tell public</span></span> the bad effect of <span class="issue-token" title="用词不地道"><span class="err-other">gas waste</span></span>.</a> <a href="#correction-12" id="sentence-12" class="sentence-link" data-correction-id="correction-12">People should learn to choose <span class="issue-token" title="固定搭配"><span class="err-other">green travel way</span></span>, such as <span class="issue-token" title="动词形式"><u>ride bicycle or walk</u></span> for short distance trip.</a></p><p class="essay-paragraph"><a href="#correction-13" id="sentence-13" class="sentence-link" data-correction-id="correction-13"><span class="issue-token" title="固定搭配"><span class="err-other">In additional,</span></span> new energy <span class="issue-token" title="主谓不一致"><u>cars is</u></span> a good way to reduce <span class="issue-token" title="拼写错误"><strong>pullution</strong></span>.</a> <a href="#correction-14" id="sentence-14" class="sentence-link" data-correction-id="correction-14">Traditional <span class="issue-token" title="名词复数"><u>gasoline car</u></span> produce <span class="issue-token" title="冠词缺失"><span class="err-other">large amount of</span></span> harmful gas, but electric cars almost have no <span class="issue-token" title="用词不地道"><span class="err-other">dirty smoke</span></span>.</a> <a href="#correction-15" id="sentence-15" class="sentence-link" data-correction-id="correction-15">The <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> can give <span class="issue-token" title="固定搭配"><span class="err-other">money support</span></span> to <span class="issue-token" title="动词形式"><u>encourage resident buy</u></span> new energy vehicle, and set more charging pile in urban area.</a></p><p class="essay-paragraph"><a href="#correction-16" id="sentence-16" class="sentence-link" data-correction-id="correction-16">But some people argue that <span class="issue-token" title="动名词作主语"><u>limit</u></span> private car will bring <span class="issue-token" title="拼写错误"><strong>inconvinient</strong></span> for commuter.</a> <a href="#correction-17" id="sentence-17" class="sentence-link" data-correction-id="correction-17">They think driving <span class="issue-token" title="主谓不一致"><u>car save</u></span> time and make travel <span class="issue-token" title="词性误用"><u>more comfort</u></span>.</a> <a href="#correction-18" id="sentence-18" class="sentence-link" data-correction-id="correction-18">However, long-term <span class="issue-token" title="用词不当"><span class="err-other">air dirty</span></span> and <span class="issue-token" title="用词不当"><span class="err-other">traffic crowd</span></span> will bring <span class="issue-token" title="词性误用"><u>more huge lose</u></span> to the whole society.</a></p><p class="essay-paragraph"><a href="#correction-19" id="sentence-19" class="sentence-link" data-correction-id="correction-19">In conclusion, traffic pressure and air contamination are serious <span class="issue-token" title="名词复数"><u>city issue</u></span>.</a> <a href="#correction-20" id="sentence-20" class="sentence-link" data-correction-id="correction-20"><span class="issue-token" title="倒装结构缺失"><u>Only combine</u></span> official policy, public <span class="issue-token" title="拼写错误"><strong>concious</strong></span> and green travel <span class="issue-token" title="拼写错误"><strong>habbit</strong></span>, human can reduce the damage cause by too many cars and <span class="issue-token" title="拼写错误"><strong>bulid</strong></span> a cleaner city.</a></p>
+          </div>
+        </section>
+        <section class="panel-card correction-panel" id="correction-panel">
+          <h2>逐句批改</h2>
+          <div class="correction-stack" id="correction-stack">
+            
+            <article class="correction-block" id="correction-1" data-sentence-id="sentence-1">
+              <h3>句子 1</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">In modern <span class="issue-token" title="拼写错误"><strong>socity</strong></span>, more and more people own <span class="issue-token" title="名词复数错误"><u>private car</u></span> in big city.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">society 拼写错误，private car 和 big city 应复数。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>socity</div>
+              <div style="margin-top:8px;"><div class="zh-card">socity 拼写错误，正确是 society</div><div class="zh-card" style="margin-top:8px;">正确写法是 society: s-o-c-i-e-t-y</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>private car</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指私家车用复数 private cars</div><div class="zh-card" style="margin-top:8px;">泛指时用复数: private cars, big cities</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>socity 改为 society</li><li>private car 改为 private cars</li><li>big city 改为 big cities</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">In modern <span class="issue-token" title="修改后高亮"><span class="corrected-change">society</span></span>, more and more people own <span class="issue-token" title="修改后高亮"><span class="corrected-change">private cars</span></span> in <span class="issue-token" title="修改后高亮"><span class="corrected-change">big cities</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-2" data-sentence-id="sentence-2">
+              <h3>句子 2</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="动名词作主语"><u>Drive</u></span> private vehicles every day cause heavy traffic jam and serious air <span class="issue-token" title="拼写错误"><strong>pullution</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">句首 Drive 改为 Driving，cause 改为 causes，pullution 改为 pollution。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：动名词作主语</div>
+              <div><span class="entry-label">错误词/短语</span><br>Drive</div>
+              <div style="margin-top:8px;"><div class="zh-card">句首 Drive 应用动名词 Driving，谓语用 causes</div><div class="zh-card" style="margin-top:8px;">动词原形不能作主语，用 V-ing 形式</div><div class="zh-card" style="margin-top:8px;">正确写法是 Driving during rush hour is stressful.</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>pullution</div>
+              <div style="margin-top:8px;"><div class="zh-card">pullution 拼写错误，正确是 pollution</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Drive 改为 Driving</li><li>cause 改为 causes</li><li>pullution 改为 pollution</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Driving</span></span> private vehicles every day <span class="issue-token" title="修改后高亮"><span class="corrected-change">causes</span></span> heavy traffic jams and serious air <span class="issue-token" title="修改后高亮"><span class="corrected-change">pollution</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-3" data-sentence-id="sentence-3">
+              <h3>句子 3</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">These <span class="issue-token" title="名词单复数"><u>trouble</u></span> influence people daily life and public health badly.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">These 要求名词复数，trouble 应改为 troubles 或换用 problems。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词单复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>trouble</div>
+              <div style="margin-top:8px;"><div class="zh-card">These 后应接可数复数，troubles 或 problems</div><div class="zh-card" style="margin-top:8px;">these / many / several + 可数名词复数</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>trouble → troubles 或 problems</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">These <span class="issue-token" title="修改后高亮"><span class="corrected-change">problems</span></span> influence <span class="issue-token" title="修改后高亮"><span class="corrected-change">people&#x27;s daily lives</span></span> and public health badly,</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-4" data-sentence-id="sentence-4">
+              <h3>句子 4</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">So <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> and citizen must take action to improve this <span class="issue-token" title="拼写错误"><strong>sitution</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">两个拼写错误：goverment 和 sitution。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>goverment</div>
+              <div style="margin-top:8px;"><div class="zh-card">goverment 拼写错误，正确是 government</div><div class="zh-card" style="margin-top:8px;">正确写法是 government = govern + ment</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>sitution</div>
+              <div style="margin-top:8px;"><div class="zh-card">sitution 拼写错误，正确是 situation</div><div class="zh-card" style="margin-top:8px;">正确写法是 situation: s-i-t-u-a-t-i-o-n</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>goverment 改为 government</li><li>sitution 改为 situation</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">So <span class="issue-token" title="修改后高亮"><span class="corrected-change">government</span></span> and <span class="issue-token" title="修改后高亮"><span class="corrected-change">citizens</span></span> must take action to improve this <span class="issue-token" title="修改后高亮"><span class="corrected-change">situation</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-5" data-sentence-id="sentence-5">
+              <h3>句子 5</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">First of all, <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> should make <span class="issue-token" title="名词复数"><u>strict rule</u></span> to limit car using.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">government 拼写重复错误，rule 应改为 rules。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>goverment</div>
+              <div style="margin-top:8px;"><div class="zh-card">government 再次拼错</div><div class="zh-card" style="margin-top:8px;">第二处 government 拼错了，记在错词本上。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>strict rule</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指法规用复数 rules</div><div class="zh-card" style="margin-top:8px;">正确写法是 make strict rules to limit vehicle usage.</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>goverment 改为 government</li><li>strict rule 改为 strict rules</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">First of all, <span class="issue-token" title="修改后高亮"><span class="corrected-change">the government</span></span> should make <span class="issue-token" title="修改后高亮"><span class="corrected-change">strict rules</span></span> to limit car <span class="issue-token" title="修改后高亮"><span class="corrected-change">use</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-6" data-sentence-id="sentence-6">
+              <h3>句子 6</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">For example, they can carry out traffic restriction <span class="issue-token" title="名词复数"><u>policy</u></span>, <span class="issue-token" title="句子结构混乱"><u>let some cars cannot go out</u></span> in workday.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">policy 应复数；let sb cannot 是中式表达。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>policy</div>
+              <div style="margin-top:8px;"><div class="zh-card">policy 泛指用复数 policies</div><div class="zh-card" style="margin-top:8px;">traffic restriction policies 用复数。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：句子结构混乱</div>
+              <div><span class="entry-label">错误词/短语</span><br>let some cars cannot go out</div>
+              <div style="margin-top:8px;"><div class="zh-card">let sb cannot 不是英语的合法结构，改写为 so that 句型。</div><div class="zh-card" style="margin-top:8px;">英语中用 so that 或 prevent from 结构。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>policy 改为 policies</li><li>句式重构为 so that...</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">For example, they can carry out <span class="issue-token" title="修改后高亮"><span class="corrected-change">traffic restriction policies</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">so that fewer cars are allowed on the road</span></span> during <span class="issue-token" title="修改后高亮"><span class="corrected-change">workdays</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-7" data-sentence-id="sentence-7">
+              <h3>句子 7</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Besides, <span class="issue-token" title="拼写错误"><strong>offical</strong></span> need <span class="issue-token" title="拼写错误"><strong>bulid</strong></span> more subway and <span class="issue-token" title="名词复数"><u>bus line</u></span>, make public transport more <span class="issue-token" title="拼写错误"><strong>convinient</strong></span> and cheaper.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">三个拼写错误（offical/bulid/convinient）和 bus line 复数。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>offical</div>
+              <div style="margin-top:8px;"><div class="zh-card">offical 拼写错误，正确是 official</div><div class="zh-card" style="margin-top:8px;">正确写法是 official = office + ial</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>bulid</div>
+              <div style="margin-top:8px;"><div class="zh-card">bulid 拼写错误，正确是 build</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>bus line</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指公交线路用复数 bus lines</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>convinient</div>
+              <div style="margin-top:8px;"><div class="zh-card">convinient 拼写错误，正确是 convenient</div><div class="zh-card" style="margin-top:8px;">正确写法是 convenient: c-o-n-v-e-n-i-e-n-t</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>offical 改为 official</li><li>bulid 改为 build</li><li>convinient 改为 convenient</li><li>bus line 改为 bus lines</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Besides, <span class="issue-token" title="修改后高亮"><span class="corrected-change">officials </span></span>need <span class="issue-token" title="修改后高亮"><span class="corrected-change">to build </span></span>more subway and bus <span class="issue-token" title="修改后高亮"><span class="corrected-change">lines to </span></span>make public transport more <span class="issue-token" title="修改后高亮"><span class="corrected-change">convenient </span></span>and cheaper.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-8" data-sentence-id="sentence-8">
+              <h3>句子 8</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">If taking bus or underground <span class="issue-token" title="主谓不一致"><u>become</u></span> easy, <span class="issue-token" title="词汇误用"><span class="err-other">less people</span></span> <span class="issue-token" title="动词形式缺失"><u>will willing</u></span> to drive they own car in daily life.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">主谓不一致、less/fewer 误用、缺 be 动词。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>become</div>
+              <div style="margin-top:8px;"><div class="zh-card">动名词短语作主语，谓语用单三 becomes</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语用单三。</div><div class="zh-card" style="margin-top:8px;">正确写法是 Taking public transport becomes more convenient.</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：词汇误用</div>
+              <div><span class="entry-label">错误词/短语</span><br>less people</div>
+              <div style="margin-top:8px;"><div class="zh-card">可数用 fewer，不可数用 less</div><div class="zh-card" style="margin-top:8px;">fewer + 可数名词，less + 不可数名词。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>will willing</div>
+              <div style="margin-top:8px;"><div class="zh-card">will be willing to 缺 be 动词</div><div class="zh-card" style="margin-top:8px;">willing 是形容词，前面要有 be 动词。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>become 改为 becomes</li><li>less 改为 fewer</li><li>will willing 改为 will be willing</li><li>they 改为 their</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">If taking the bus or the underground <span class="issue-token" title="修改后高亮"><span class="corrected-change">becomes</span></span> easy, <span class="issue-token" title="修改后高亮"><span class="corrected-change">fewer</span></span> people will <span class="issue-token" title="修改后高亮"><span class="corrected-change">be </span></span>willing to drive <span class="issue-token" title="修改后高亮"><span class="corrected-change">their</span></span> own <span class="issue-token" title="修改后高亮"><span class="corrected-change">cars</span></span> in daily life.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-9" data-sentence-id="sentence-9">
+              <h3>句子 9</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Secondly, <span class="issue-token" title="动名词作主语"><u>improve</u></span> people&#x27;s <span class="issue-token" title="拼写错误"><strong>enviroment</strong></span> awareness is also <span class="issue-token" title="拼写错误"><strong>vary</strong></span> important.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">improve 改为 Improving 作主语；enviroment 少 n；vary 应为 very。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：动名词作主语</div>
+              <div><span class="entry-label">错误词/短语</span><br>improve</div>
+              <div style="margin-top:8px;"><div class="zh-card">improve 是动词原形，应用动名词 Improving</div><div class="zh-card" style="margin-top:8px;">行为作主语用动名词：Improving awareness...</div><div class="zh-card" style="margin-top:8px;">正确写法是 Raising environmental awareness is essential.</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>enviroment</div>
+              <div style="margin-top:8px;"><div class="zh-card">enviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确写法是 environment: e-n-v-i-r-o-n-m-e-n-t</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>vary</div>
+              <div style="margin-top:8px;"><div class="zh-card">vary 是动词，这里应用 very</div><div class="zh-card" style="margin-top:8px;">very 表示&quot;很&quot;，vary 表示&quot;变化&quot;，不要混用。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>improve 改为 Improving</li><li>enviroment 改为 environmental</li><li>vary 改为 very</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Secondly, <span class="issue-token" title="修改后高亮"><span class="corrected-change">improving</span></span> people&#x27;s <span class="issue-token" title="修改后高亮"><span class="corrected-change">environmental</span></span> awareness is also <span class="issue-token" title="修改后高亮"><span class="corrected-change">very</span></span> important.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-10" data-sentence-id="sentence-10">
+              <h3>句子 10</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="名词复数"><u>Many driver</u></span> do not realize that too much car emission harm the air <span class="issue-token" title="拼写错误"><strong>quility</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">driver 应复数；quility 拼错。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>Many driver</div>
+              <div style="margin-top:8px;"><div class="zh-card">Many 后跟可数复数 drivers</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>quility</div>
+              <div style="margin-top:8px;"><div class="zh-card">quility 拼写错误，正确是 quality</div><div class="zh-card" style="margin-top:8px;">正确写法是 quality: q-u-a-l-i-t-y</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Many driver 改为 Many drivers</li><li>quility 改为 quality</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Many <span class="issue-token" title="修改后高亮"><span class="corrected-change">drivers</span></span> do not realize that too many car <span class="issue-token" title="修改后高亮"><span class="corrected-change">emissions</span></span> harm the air <span class="issue-token" title="修改后高亮"><span class="corrected-change">quality</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-11" data-sentence-id="sentence-11">
+              <h3>句子 11</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">School and community can hold <span class="issue-token" title="名词复数"><u>activity</u></span> to <span class="issue-token" title="冠词缺失"><span class="err-other">tell public</span></span> the bad effect of <span class="issue-token" title="用词不地道"><span class="err-other">gas waste</span></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">activity 应复数；漏 the；gas waste 不地道。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>activity</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指各类活动用复数 activities</div><div class="zh-card" style="margin-top:8px;">正确写法是 hold activities / events。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：冠词缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>tell public</div>
+              <div style="margin-top:8px;"><div class="zh-card">the public 中冠词不能省略</div><div class="zh-card" style="margin-top:8px;">the public 固定搭配。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不地道</div>
+              <div><span class="entry-label">错误词/短语</span><br>gas waste</div>
+              <div style="margin-top:8px;"><div class="zh-card">gas waste 不是地道表达，用 exhaust fumes 或 emissions</div><div class="zh-card" style="margin-top:8px;">说尾气用 exhaust fumes / vehicle emissions。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>activity 改为 activities</li><li>tell public 改为 inform the public</li><li>gas waste 改为 vehicle exhaust</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text"><span class="issue-token" title="修改后高亮"><span class="corrected-change">Schools and communities</span></span> can hold <span class="issue-token" title="修改后高亮"><span class="corrected-change">activities</span></span> to <span class="issue-token" title="修改后高亮"><span class="corrected-change">inform the public</span></span> about the harmful effects of <span class="issue-token" title="修改后高亮"><span class="corrected-change">vehicle exhaust</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-12" data-sentence-id="sentence-12">
+              <h3>句子 12</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">People should learn to choose <span class="issue-token" title="固定搭配"><span class="err-other">green travel way</span></span>, such as <span class="issue-token" title="动词形式"><u>ride bicycle or walk</u></span> for short distance trip.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">green travel way 不够地道；such as 后应用动名词。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：固定搭配</div>
+              <div><span class="entry-label">错误词/短语</span><br>green travel way</div>
+              <div style="margin-top:8px;"><div class="zh-card">green travel way 不地道，用 methods 或 modes</div><div class="zh-card" style="margin-top:8px;">绿色出行方式：green travel methods / eco-friendly modes of transport。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>ride bicycle or walk</div>
+              <div style="margin-top:8px;"><div class="zh-card">such as 后跟动名词更标准</div><div class="zh-card" style="margin-top:8px;">such as + V-ing 比动词原形更标准。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>green travel way 改为 green travel methods</li><li>ride bicycle 改为 riding bicycles</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">People should learn to choose <span class="issue-token" title="修改后高亮"><span class="corrected-change">green travel methods</span></span>, such as <span class="issue-token" title="修改后高亮"><span class="corrected-change">riding bicycles</span></span> or <span class="issue-token" title="修改后高亮"><span class="corrected-change">walking</span></span> for <span class="issue-token" title="修改后高亮"><span class="corrected-change">short-distance trips</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-13" data-sentence-id="sentence-13">
+              <h3>句子 13</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="固定搭配"><span class="err-other">In additional,</span></span> new energy <span class="issue-token" title="主谓不一致"><u>cars is</u></span> a good way to reduce <span class="issue-token" title="拼写错误"><strong>pullution</strong></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">In additional 改为 In addition；cars is 主谓不一致；pullution 拼写。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：固定搭配</div>
+              <div><span class="entry-label">错误词/短语</span><br>In additional,</div>
+              <div style="margin-top:8px;"><div class="zh-card">应为 In addition</div><div class="zh-card" style="margin-top:8px;">in addition（此外）是固定短语。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>cars is</div>
+              <div style="margin-top:8px;"><div class="zh-card">复数主语 cars 应用 are</div><div class="zh-card" style="margin-top:8px;">复数主语 + are。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>pullution</div>
+              <div style="margin-top:8px;"><div class="zh-card">pullution 拼写再次错误</div><div class="zh-card" style="margin-top:8px;">第三次出现 pullution/pollution 拼写问题。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>In additional, 改为 In addition,</li><li>cars is 改为 cars are</li><li>pullution 改为 pollution</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">In <span class="issue-token" title="修改后高亮"><span class="corrected-change">addition</span></span>, new energy cars <span class="issue-token" title="修改后高亮"><span class="corrected-change">are</span></span> a good way to reduce <span class="issue-token" title="修改后高亮"><span class="corrected-change">pollution</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-14" data-sentence-id="sentence-14">
+              <h3>句子 14</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">Traditional <span class="issue-token" title="名词复数"><u>gasoline car</u></span> produce <span class="issue-token" title="冠词缺失"><span class="err-other">large amount of</span></span> harmful gas, but electric cars almost have no <span class="issue-token" title="用词不地道"><span class="err-other">dirty smoke</span></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">gasoline car 应复数；漏 a；dirty smoke 不地道。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>gasoline car</div>
+              <div style="margin-top:8px;"><div class="zh-card">泛指燃油车用复数 cars</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：冠词缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>large amount of</div>
+              <div style="margin-top:8px;"><div class="zh-card">a large amount of 缺冠词 a</div><div class="zh-card" style="margin-top:8px;">a large amount of + 不可数名词。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不地道</div>
+              <div><span class="entry-label">错误词/短语</span><br>dirty smoke</div>
+              <div style="margin-top:8px;"><div class="zh-card">dirty smoke 不地道，用 exhaust fumes</div><div class="zh-card" style="margin-top:8px;">说排放用 exhaust fumes / emissions。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>gasoline car 改为 gasoline cars</li><li>large amount 改为 a large amount of</li><li>dirty smoke 改为 exhaust fumes</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Traditional <span class="issue-token" title="修改后高亮"><span class="corrected-change">gasoline cars</span></span> produce <span class="issue-token" title="修改后高亮"><span class="corrected-change">a </span></span>large amount of harmful gas, but electric cars <span class="issue-token" title="修改后高亮"><span class="corrected-change">produce almost no exhaust fumes</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-15" data-sentence-id="sentence-15">
+              <h3>句子 15</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">The <span class="issue-token" title="拼写错误"><strong>goverment</strong></span> can give <span class="issue-token" title="固定搭配"><span class="err-other">money support</span></span> to <span class="issue-token" title="动词形式"><u>encourage resident buy</u></span> new energy vehicle, and set more charging pile in urban area.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">拼写错误；money support 应为 financial support；缺 to。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>goverment</div>
+              <div style="margin-top:8px;"><div class="zh-card">government 拼写再次错误</div><div class="zh-card" style="margin-top:8px;">第三次出现 government 拼写错误。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：固定搭配</div>
+              <div><span class="entry-label">错误词/短语</span><br>money support</div>
+              <div style="margin-top:8px;"><div class="zh-card">money support 非地道，用 financial support</div><div class="zh-card" style="margin-top:8px;">资金支持的地道表达是 financial support 或 subsidies。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：动词形式</div>
+              <div><span class="entry-label">错误词/短语</span><br>encourage resident buy</div>
+              <div style="margin-top:8px;"><div class="zh-card">encourage sb to do 缺 to</div><div class="zh-card" style="margin-top:8px;">encourage + 宾语 + to do 不定式结构。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>goverment 改为 government</li><li>money support 改为 financial support</li><li>resident buy 改为 residents to buy</li><li>charging pile 改为 charging piles</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">The <span class="issue-token" title="修改后高亮"><span class="corrected-change">government</span></span> can give <span class="issue-token" title="修改后高亮"><span class="corrected-change">financial support</span></span> to encourage <span class="issue-token" title="修改后高亮"><span class="corrected-change">residents</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">to </span></span>buy new energy <span class="issue-token" title="修改后高亮"><span class="corrected-change">vehicles</span></span>, and set more <span class="issue-token" title="修改后高亮"><span class="corrected-change">charging piles</span></span> in urban area.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-16" data-sentence-id="sentence-16">
+              <h3>句子 16</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">But some people argue that <span class="issue-token" title="动名词作主语"><u>limit</u></span> private car will bring <span class="issue-token" title="拼写错误"><strong>inconvinient</strong></span> for commuter.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">limit 改为 limiting；inconvinient 拼错。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：动名词作主语</div>
+              <div><span class="entry-label">错误词/短语</span><br>limit</div>
+              <div style="margin-top:8px;"><div class="zh-card">从句中动词原形不能作主语，用动名词 limiting</div><div class="zh-card" style="margin-top:8px;">从句中行为作主语也用动名词：...argue that limiting private cars...</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>inconvinient</div>
+              <div style="margin-top:8px;"><div class="zh-card">inconvinient 拼写错误，正确是 inconvenience</div><div class="zh-card" style="margin-top:8px;">正确写法是 inconvenience: i-n-c-o-n-v-e-n-i-e-n-c-e</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>limit 改为 limiting</li><li>inconvinient 改为 inconvenience</li><li>commuter 改为 commuters</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">But some people argue that <span class="issue-token" title="修改后高亮"><span class="corrected-change">limiting</span></span> private <span class="issue-token" title="修改后高亮"><span class="corrected-change">cars</span></span> will bring <span class="issue-token" title="修改后高亮"><span class="corrected-change">inconvenience</span></span> for <span class="issue-token" title="修改后高亮"><span class="corrected-change">commuters</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-17" data-sentence-id="sentence-17">
+              <h3>句子 17</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">They think driving <span class="issue-token" title="主谓不一致"><u>car save</u></span> time and make travel <span class="issue-token" title="词性误用"><u>more comfort</u></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">save 改为 saves；comfort 改为 comfortable。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：主谓不一致</div>
+              <div><span class="entry-label">错误词/短语</span><br>car save</div>
+              <div style="margin-top:8px;"><div class="zh-card">谓语 saves 加 s</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语用单三。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：词性误用</div>
+              <div><span class="entry-label">错误词/短语</span><br>more comfort</div>
+              <div style="margin-top:8px;"><div class="zh-card">comfort 是名词，应用 comfortable</div><div class="zh-card" style="margin-top:8px;">正确写法是 more comfortable。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>car save 改为 car saves</li><li>more comfort 改为 more comfortable</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">They think driving <span class="issue-token" title="修改后高亮"><span class="corrected-change">a car</span></span> <span class="issue-token" title="修改后高亮"><span class="corrected-change">saves</span></span> time and <span class="issue-token" title="修改后高亮"><span class="corrected-change">makes</span></span> travel more <span class="issue-token" title="修改后高亮"><span class="corrected-change">comfortable</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-18" data-sentence-id="sentence-18">
+              <h3>句子 18</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">However, long-term <span class="issue-token" title="用词不当"><span class="err-other">air dirty</span></span> and <span class="issue-token" title="用词不当"><span class="err-other">traffic crowd</span></span> will bring <span class="issue-token" title="词性误用"><u>more huge lose</u></span> to the whole society.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">air dirty/traffic crowd 非地道表达；lose 应为 loss。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不当</div>
+              <div><span class="entry-label">错误词/短语</span><br>air dirty</div>
+              <div style="margin-top:8px;"><div class="zh-card">air dirty 语法不正确，用 air pollution</div><div class="zh-card" style="margin-top:8px;">dirty 是形容词，需要名词短语 air pollution。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：用词不当</div>
+              <div><span class="entry-label">错误词/短语</span><br>traffic crowd</div>
+              <div style="margin-top:8px;"><div class="zh-card">traffic crowd 搭配不当，用 congestion</div><div class="zh-card" style="margin-top:8px;">交通拥堵用 traffic congestion。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：词性误用</div>
+              <div><span class="entry-label">错误词/短语</span><br>more huge lose</div>
+              <div style="margin-top:8px;"><div class="zh-card">需要修正：lose→loss；more huge→greater</div><div class="zh-card" style="margin-top:8px;">lose（动词）→ loss（名词）；greater / more serious。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>air dirty 改为 air pollution</li><li>traffic crowd 改为 traffic congestion</li><li>more huge lose 改为 greater losses</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">However, long-term <span class="issue-token" title="修改后高亮"><span class="corrected-change">air pollution</span></span> and <span class="issue-token" title="修改后高亮"><span class="corrected-change">traffic congestion</span></span> will bring <span class="issue-token" title="修改后高亮"><span class="corrected-change">greater losses</span></span> to the whole society.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-19" data-sentence-id="sentence-19">
+              <h3>句子 19</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text">In conclusion, traffic pressure and air contamination are serious <span class="issue-token" title="名词复数"><u>city issue</u></span>.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">主语是复数，issue 应改为 issues。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：名词复数</div>
+              <div><span class="entry-label">错误词/短语</span><br>city issue</div>
+              <div style="margin-top:8px;"><div class="zh-card">主语复数，issue 也应用复数 issues</div><div class="zh-card" style="margin-top:8px;">主语复数 → 表语可数名词也应是复数：city issues。</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>city issue 改为 city issues</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">In conclusion, traffic pressure and air contamination are serious city <span class="issue-token" title="修改后高亮"><span class="corrected-change">issues</span></span>.</div>
+                
+              </div>
+            </article>
+            
+            <article class="correction-block" id="correction-20" data-sentence-id="sentence-20">
+              <h3>句子 20</h3>
+              <div class="detail-block">
+                <span class="field-label">原句</span>
+                <div class="marked-text"><span class="issue-token" title="倒装结构缺失"><u>Only combine</u></span> official policy, public <span class="issue-token" title="拼写错误"><strong>concious</strong></span> and green travel <span class="issue-token" title="拼写错误"><strong>habbit</strong></span>, human can reduce the damage cause by too many cars and <span class="issue-token" title="拼写错误"><strong>bulid</strong></span> a cleaner city.</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">错误总评</span>
+                <div class="zh-card">Only 倒装缺失；拼写多处（concious/habbit/bulid）。</div>
+              </div>
+              <div class="detail-block">
+                <span class="field-label">具体错误点</span>
+                <div class="error-point-list">
+            <div class="error-point">
+              <div class="error-point-title">错误点：倒装结构缺失</div>
+              <div><span class="entry-label">错误词/短语</span><br>Only combine</div>
+              <div style="margin-top:8px;"><div class="zh-card">Only 放句首引导状语时主句需倒装</div><div class="zh-card" style="margin-top:8px;">Only + 状语放句首，主句倒装：can / will + 主语。</div><div class="zh-card" style="margin-top:8px;">正确写法是 Only by working together can we solve this problem.</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>concious</div>
+              <div style="margin-top:8px;"><div class="zh-card">concious 拼写错误，正确是 consciousness</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>habbit</div>
+              <div style="margin-top:8px;"><div class="zh-card">habbit 拼写错误，正确是 habit</div><div class="zh-card" style="margin-top:8px;">habit: 单 t。</div></div>
+            </div>
+            
+            <div class="error-point">
+              <div class="error-point-title">错误点：拼写错误</div>
+              <div><span class="entry-label">错误词/短语</span><br>bulid</div>
+              <div style="margin-top:8px;"><div class="zh-card">bulid 拼写再次错误</div></div>
+            </div>
+            </div>
+              </div>
+              
+              <div class="detail-block">
+                <span class="field-label">修改建议</span>
+                <ol class="detail-list"><li>Only combine 改为 Only by combining... can humans</li><li>concious 改为 consciousness</li><li>habbit 改为 habits</li><li>bulid 改为 build</li><li>cause 改为 caused</li></ol>
+              </div>
+            
+              
+              <div class="detail-block">
+                <span class="field-label">修改后句子</span>
+                <div class="marked-text">Only <span class="issue-token" title="修改后高亮"><span class="corrected-change">by combining </span></span>official policy, public <span class="issue-token" title="修改后高亮"><span class="corrected-change">consciousness </span></span>and green travel <span class="issue-token" title="修改后高亮"><span class="corrected-change">habits </span></span>can <span class="issue-token" title="修改后高亮"><span class="corrected-change">humans </span></span>reduce the damage <span class="issue-token" title="修改后高亮"><span class="corrected-change">caused </span></span>by too many cars and <span class="issue-token" title="修改后高亮"><span class="corrected-change">build </span></span>a cleaner city.</div>
+                
+              </div>
+            </article>
+            
+          </div>
+        </section>
+      </div>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-summary">
+      <div class="split-layout summary-view">
+        <section class="panel-card">
+          <div class="summary-actions">
+            <button class="export-button" id="export-error-csv" type="button">导出错误明细 CSV</button>
+          </div>
+          <h2>问题总结</h2>
+          
+            <article class="problem-card">
+              <div class="problem-rank">第 1 位重点问题</div>
+              <h3>拼写错误（频率：17）</h3>
+              <div class="zh-card">大量单词拼写错误，如 socity/goverment/pullution/bulid/convinient 等反复出现</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：拼写错误过多让考官质疑基础词汇掌握程度，直接影响 Lexical Resource</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：积累词汇时没注意拼写细节，缺少检查环节</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：建立高频错词本，写完作文专门检查拼写</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">拼写错误</div>
+                  <div class="subtype-frequency">频率：17</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In modern socity, more and more people own private car in big city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>socity</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">socity 拼写错误，正确是 society</div><div class="zh-card" style="margin-top:8px;">正确写法是 society: s-o-c-i-e-t-y</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Drive private vehicles every day cause heavy traffic jam and serious air pullution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>pullution</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">pullution 拼写错误，正确是 pollution</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>So goverment and citizen must take action to improve this sitution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>goverment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">goverment 拼写错误，正确是 government</div><div class="zh-card" style="margin-top:8px;">正确写法是 government = govern + ment</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>So goverment and citizen must take action to improve this sitution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>sitution</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">sitution 拼写错误，正确是 situation</div><div class="zh-card" style="margin-top:8px;">正确写法是 situation: s-i-t-u-a-t-i-o-n</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>First of all, goverment should make strict rule to limit car using.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>goverment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">government 再次拼错</div><div class="zh-card" style="margin-top:8px;">第二处 government 拼错了，记在错词本上。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>offical</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">offical 拼写错误，正确是 official</div><div class="zh-card" style="margin-top:8px;">正确写法是 official = office + ial</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>bulid</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">bulid 拼写错误，正确是 build</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>convinient</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">convinient 拼写错误，正确是 convenient</div><div class="zh-card" style="margin-top:8px;">正确写法是 convenient: c-o-n-v-e-n-i-e-n-t</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, improve people&#x27;s enviroment awareness is also vary important.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>enviroment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">enviroment 拼写错误，正确是 environment</div><div class="zh-card" style="margin-top:8px;">正确写法是 environment: e-n-v-i-r-o-n-m-e-n-t</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, improve people&#x27;s enviroment awareness is also vary important.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>vary</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">vary 是动词，这里应用 very</div><div class="zh-card" style="margin-top:8px;">very 表示&quot;很&quot;，vary 表示&quot;变化&quot;，不要混用。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Many driver do not realize that too much car emission harm the air quility.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>quility</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">quility 拼写错误，正确是 quality</div><div class="zh-card" style="margin-top:8px;">正确写法是 quality: q-u-a-l-i-t-y</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In additional, new energy cars is a good way to reduce pullution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>pullution</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">pullution 拼写再次错误</div><div class="zh-card" style="margin-top:8px;">第三次出现 pullution/pollution 拼写问题。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>goverment</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">government 拼写再次错误</div><div class="zh-card" style="margin-top:8px;">第三次出现 government 拼写错误。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>But some people argue that limit private car will bring inconvinient for commuter.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>inconvinient</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">inconvinient 拼写错误，正确是 inconvenience</div><div class="zh-card" style="margin-top:8px;">正确写法是 inconvenience: i-n-c-o-n-v-e-n-i-e-n-c-e</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>concious</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">concious 拼写错误，正确是 consciousness</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>habbit</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">habbit 拼写错误，正确是 habit</div><div class="zh-card" style="margin-top:8px;">habit: 单 t。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>bulid</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">bulid 拼写再次错误</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+            <article class="problem-card">
+              <div class="problem-rank">第 2 位重点问题</div>
+              <h3>语法错误（频率：22）</h3>
+              <div class="zh-card">主谓不一致、动词原形作主语、名词单复数混用、动名词用法缺失等系统性语法问题</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：语法错误系统且频率高，严重拉低 Grammatical Range and Accuracy</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：基本语法规则不熟，写长句顾不上语法一致性</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：重点复习主谓一致、动名词作主语、名词复数、冠词四个基础模块</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">名词复数</div>
+                  <div class="subtype-frequency">频率：7</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>First of all, goverment should make strict rule to limit car using.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>strict rule</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指法规用复数 rules</div><div class="zh-card" style="margin-top:8px;">正确写法是 make strict rules to limit vehicle usage.</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>For example, they can carry out traffic restriction policy, let some cars cannot go out in workday.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>policy</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">policy 泛指用复数 policies</div><div class="zh-card" style="margin-top:8px;">traffic restriction policies 用复数。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>bus line</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指公交线路用复数 bus lines</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Many driver do not realize that too much car emission harm the air quility.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Many driver</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Many 后跟可数复数 drivers</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>School and community can hold activity to tell public the bad effect of gas waste.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>activity</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指各类活动用复数 activities</div><div class="zh-card" style="margin-top:8px;">正确写法是 hold activities / events。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>gasoline car</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指燃油车用复数 cars</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In conclusion, traffic pressure and air contamination are serious city issue.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>city issue</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">主语复数，issue 也应用复数 issues</div><div class="zh-card" style="margin-top:8px;">主语复数 → 表语可数名词也应是复数：city issues。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">主谓不一致</div>
+                  <div class="subtype-frequency">频率：3</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>If taking bus or underground become easy, less people will willing to drive they own car in daily life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>become</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">动名词短语作主语，谓语用单三 becomes</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语用单三。</div><div class="zh-card" style="margin-top:8px;">正确写法是 Taking public transport becomes more convenient.</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In additional, new energy cars is a good way to reduce pullution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>cars is</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">复数主语 cars 应用 are</div><div class="zh-card" style="margin-top:8px;">复数主语 + are。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>They think driving car save time and make travel more comfort.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>car save</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">谓语 saves 加 s</div><div class="zh-card" style="margin-top:8px;">动名词短语作主语谓语用单三。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">动名词作主语</div>
+                  <div class="subtype-frequency">频率：3</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Drive private vehicles every day cause heavy traffic jam and serious air pullution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Drive</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">句首 Drive 应用动名词 Driving，谓语用 causes</div><div class="zh-card" style="margin-top:8px;">动词原形不能作主语，用 V-ing 形式</div><div class="zh-card" style="margin-top:8px;">正确写法是 Driving during rush hour is stressful.</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Secondly, improve people&#x27;s enviroment awareness is also vary important.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>improve</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">improve 是动词原形，应用动名词 Improving</div><div class="zh-card" style="margin-top:8px;">行为作主语用动名词：Improving awareness...</div><div class="zh-card" style="margin-top:8px;">正确写法是 Raising environmental awareness is essential.</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>But some people argue that limit private car will bring inconvinient for commuter.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>limit</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">从句中动词原形不能作主语，用动名词 limiting</div><div class="zh-card" style="margin-top:8px;">从句中行为作主语也用动名词：...argue that limiting private cars...</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">动词形式</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>People should learn to choose green travel way, such as ride bicycle or walk for short distance trip.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>ride bicycle or walk</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">such as 后跟动名词更标准</div><div class="zh-card" style="margin-top:8px;">such as + V-ing 比动词原形更标准。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>encourage resident buy</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">encourage sb to do 缺 to</div><div class="zh-card" style="margin-top:8px;">encourage + 宾语 + to do 不定式结构。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">词性误用</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>They think driving car save time and make travel more comfort.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>more comfort</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">comfort 是名词，应用 comfortable</div><div class="zh-card" style="margin-top:8px;">正确写法是 more comfortable。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>more huge lose</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">需要修正：lose→loss；more huge→greater</div><div class="zh-card" style="margin-top:8px;">lose（动词）→ loss（名词）；greater / more serious。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">倒装结构缺失</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>Only combine</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">Only 放句首引导状语时主句需倒装</div><div class="zh-card" style="margin-top:8px;">Only + 状语放句首，主句倒装：can / will + 主语。</div><div class="zh-card" style="margin-top:8px;">正确写法是 Only by working together can we solve this problem.</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">动词形式缺失</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>If taking bus or underground become easy, less people will willing to drive they own car in daily life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>will willing</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">will be willing to 缺 be 动词</div><div class="zh-card" style="margin-top:8px;">willing 是形容词，前面要有 be 动词。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">句子结构混乱</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>For example, they can carry out traffic restriction policy, let some cars cannot go out in workday.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>let some cars cannot go out</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">let sb cannot 不是英语的合法结构，改写为 so that 句型。</div><div class="zh-card" style="margin-top:8px;">英语中用 so that 或 prevent from 结构。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">名词单复数</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>These trouble influence people daily life and public health badly.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>trouble</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">These 后应接可数复数，troubles 或 problems</div><div class="zh-card" style="margin-top:8px;">these / many / several + 可数名词复数</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">名词复数错误</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In modern socity, more and more people own private car in big city.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>private car</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">泛指私家车用复数 private cars</div><div class="zh-card" style="margin-top:8px;">泛指时用复数: private cars, big cities</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+            <article class="problem-card">
+              <div class="problem-rank">第 3 位重点问题</div>
+              <h3>表达与逻辑问题（频率：10）</h3>
+              <div class="zh-card">中式表达（vary→very/money support）、Only 倒装缺失、搭配不地道（dirty smoke/gas waste）</div>
+              <div class="zh-card" style="margin-top:10px;">为什么会拉低分数：表达不自然影响 Lexical Resource 和 Coherence &amp; Cohesion</div>
+              <div class="zh-card" style="margin-top:10px;">学生为什么容易犯：中文思维直译英文，缺少地道搭配和论证结构训练</div>
+              <div class="zh-card" style="margin-top:10px;">如何避免：多读范文，积累话题词块库和论证模板</div>
+              
+                <section class="subtype-group">
+                  <div class="subtype-title">固定搭配</div>
+                  <div class="subtype-frequency">频率：3</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>People should learn to choose green travel way, such as ride bicycle or walk for short distance trip.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>green travel way</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">green travel way 不地道，用 methods 或 modes</div><div class="zh-card" style="margin-top:8px;">绿色出行方式：green travel methods / eco-friendly modes of transport。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>In additional, new energy cars is a good way to reduce pullution.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>In additional,</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">应为 In addition</div><div class="zh-card" style="margin-top:8px;">in addition（此外）是固定短语。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>money support</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">money support 非地道，用 financial support</div><div class="zh-card" style="margin-top:8px;">资金支持的地道表达是 financial support 或 subsidies。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">冠词缺失</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>School and community can hold activity to tell public the bad effect of gas waste.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>tell public</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">the public 中冠词不能省略</div><div class="zh-card" style="margin-top:8px;">the public 固定搭配。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>large amount of</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">a large amount of 缺冠词 a</div><div class="zh-card" style="margin-top:8px;">a large amount of + 不可数名词。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">用词不地道</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>School and community can hold activity to tell public the bad effect of gas waste.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>gas waste</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">gas waste 不是地道表达，用 exhaust fumes 或 emissions</div><div class="zh-card" style="margin-top:8px;">说尾气用 exhaust fumes / vehicle emissions。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>dirty smoke</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">dirty smoke 不地道，用 exhaust fumes</div><div class="zh-card" style="margin-top:8px;">说排放用 exhaust fumes / emissions。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">用词不当</div>
+                  <div class="subtype-frequency">频率：2</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>air dirty</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">air dirty 语法不正确，用 air pollution</div><div class="zh-card" style="margin-top:8px;">dirty 是形容词，需要名词短语 air pollution。</div></div>
+                </div>
+                
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>traffic crowd</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">traffic crowd 搭配不当，用 congestion</div><div class="zh-card" style="margin-top:8px;">交通拥堵用 traffic congestion。</div></div>
+                </div>
+                
+                </section>
+                
+                <section class="subtype-group">
+                  <div class="subtype-title">词汇误用</div>
+                  <div class="subtype-frequency">频率：1</div>
+                  
+                <div class="subtype-entry">
+                  <div><span class="entry-label">错误句子</span><br>If taking bus or underground become easy, less people will willing to drive they own car in daily life.</div>
+                  <div style="margin-top:8px;"><span class="entry-label">错误词/短语</span><br>less people</div>
+                  <div style="margin-top:8px;"><span class="entry-label">老师批注</span><div class="zh-card">可数用 fewer，不可数用 less</div><div class="zh-card" style="margin-top:8px;">fewer + 可数名词，less + 不可数名词。</div></div>
+                </div>
+                
+                </section>
+                
+            </article>
+            
+        </section>
+        <section class="panel-card chart-box">
+          <div>
+            <svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Problem summary pie chart"><path d="M 150.0 150.0 L 150.00 40.00 A 110 110 0 0 1 214.66 238.99 Z" fill="#DA8A67" stroke="#fffdf9" stroke-width="2"></path><path d="M 150.0 150.0 L 214.66 238.99 A 110 110 0 0 1 40.87 163.79 Z" fill="#80B8D8" stroke="#fffdf9" stroke-width="2"></path><path d="M 150.0 150.0 L 40.87 163.79 A 110 110 0 0 1 150.00 40.00 Z" fill="#E1C47C" stroke="#fffdf9" stroke-width="2"></path><text x="225.32" y="125.53" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">语法</text><text x="118.55" y="222.69" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">表达/逻辑</text><text x="90.59" y="97.62" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#22323a">拼写</text></svg>
+            <div class="chart-caption">错误先按大类排序，再按子类频率与严重性展开。</div>
+          </div>
+        </section>
+      </div>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-template">
+      <section class="template-banner">
+        <div class="template-badge">原因解决类任务 | Cause-Solution Essay</div>
+        <p class="template-overview">这类题不是简单写几个建议，而是要先找出真正的原因，再提出有执行主体、操作方式和预期结果的方案。</p>
+        <div class="zh-card">真实题型形式：常见真实题型：What are the causes and solutions? / Suggest solutions to the problems caused by X.</div>
+        <ul class="template-form-list"><li>What are the causes and solutions?</li><li>Suggest solutions to the problems caused by X.</li></ul>
+        <div class="zh-card" style="margin-top:10px;">该题型的结构重点：核心是让“问题—原因—解决方案”一一对应，避免问题写得空、方案写得泛。高分文章通常会交代执行主体和实际效果。</div>
+        <div class="zh-card">判定依据：题目核心问法是 What measures can be taken?，属于典型的 problem-solution 型任务。</div>
+        <div class="zh-card" style="margin-top:10px;">本题写作焦点：重点不是描述问题，而是提出具体可行的措施并说明为什么有效。</div>
+      </section>
+      <div class="split-layout template-view">
+        <section class="panel-card">
+          <h2>第一级模板：通用任务框架</h2>
+          
+            <section class="template-section">
+              <h3>引言模板</h3>
+              <p class="template-purpose">界定问题，并说明文章将先分析成因，再提出对策。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>如果题目只问 solutions，也应先轻描淡写地界定问题成因背景。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">问题引入</div>
+                  <ul class="template-stem-list"><li>The growing problem of ... has become difficult to ignore.</li><li>One issue that has attracted increasing attention is ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">结构提示</div>
+                  <ul class="template-stem-list"><li>This essay will first consider the main causes of this problem before suggesting practical solutions.</li><li>Understanding why this issue has emerged is essential if effective responses are to be proposed.</li></ul>
+                </div>
+                
+            </section>
+            
+            <section class="template-section">
+              <h3>主体段模板</h3>
+              <p class="template-purpose">通常一段讲主因，一段讲解决方案；如果信息量够，也可两段原因 + 一段方案。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>方案段必须回答“谁来做、怎么做、为什么有效”。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">原因句</div>
+                  <ul class="template-stem-list"><li>A central cause of this problem is ...</li><li>This issue has emerged largely because ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">方案句</div>
+                  <ul class="template-stem-list"><li>A practical way to address this issue would be to ...</li><li>This problem could be reduced if ...</li></ul>
+                </div>
+                
+                <div class="stem-group">
+                  <div class="stem-group-title">效果句</div>
+                  <ul class="template-stem-list"><li>Such a measure would be effective because ...</li><li>In turn, this could help to ...</li></ul>
+                </div>
+                
+            </section>
+            
+            <section class="template-section">
+              <h3>结尾模板</h3>
+              <p class="template-purpose">总结根源与最重要的解决方向。</p>
+              <div class="zh-card">规划要点</div>
+              <ul class="template-list"><li>结尾最好体现优先级，而不是把所有方案写得同样重要。</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可借鉴的高级句式</div>
+              
+                <div class="stem-group">
+                  <div class="stem-group-title">收束句</div>
+                  <ul class="template-stem-list"><li>In summary, the problem is rooted in ..., but it can be eased if ...</li><li>Ultimately, the most effective response will be one that tackles the causes rather than only the symptoms.</li></ul>
+                </div>
+                
+            </section>
+            
+        </section>
+        <section class="panel-card">
+          <h2>第二级模板：本题定制框架</h2>
+          <div class="zh-card">本题归属题型：解决方案类任务，题干描述一个问题并要求提出措施。</div>
+          <ul class="template-form-list"><li>What measures can be taken to solve these problems?</li><li>What can be done to reduce this problem?</li><li>Suggest some solutions.</li></ul>
+          <div class="zh-card">把&#x27;有什么措施&#x27;转化为&#x27;谁做什么、为什么有效&#x27;的论证。</div>
+          <div class="zh-card" style="margin-top:10px;">规划提示：引言交代问题+引出措施，正文每段聚焦一类措施。</div>
+          <div class="zh-card" style="margin-top:10px;">引言策略：先简述背景问题，用过渡句引出将要讨论的措施。</div>
+          <div class="zh-card" style="margin-top:10px;">主体结构：每段一个措施类别，段内措施→理由→效果/例证链。</div>
+          <div class="zh-card" style="margin-top:10px;">让步 / 反驳处理：承认措施局限性，补充为什么仍然值得推行。</div>
+          <div class="zh-card" style="margin-top:10px;">结尾收束方式：重申请问题紧迫性，总结措施方向。</div>
+          <div class="zh-card" style="margin-top:10px;">可选 thesis 写法</div>
+          <ul class="template-list"><li>可从政府、个人、技术三角度组织措施。</li></ul>
+          
+            <section class="template-plan-card">
+              <h3>政府措施</h3>
+              <div class="template-plan-meta">body1</div>
+              <div class="zh-card">说明政府通过法规和基建减少私家车使用</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>限行政策</li><li>拥堵收费</li><li>扩建公共交通</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Governments should...</li><li>For instance, they can...</li><li>In addition...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>参考伦敦和北京的限行政策</li></ul>
+            </section>
+            
+            <section class="template-plan-card">
+              <h3>公众参与</h3>
+              <div class="template-plan-meta">body2</div>
+              <div class="zh-card">说明环保教育和个人行为改变的作用</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>环保宣传</li><li>绿色出行</li><li>骑行步行</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Raising public awareness...</li><li>Schools and communities should...</li><li>People can choose to...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>学校开展环保教育的例子</li></ul>
+            </section>
+            
+            <section class="template-plan-card">
+              <h3>技术方案</h3>
+              <div class="template-plan-meta">body3</div>
+              <div class="zh-card">说明新能源汽车对减少排放的作用</div>
+              <div class="zh-card" style="margin-top:10px;">本段要写什么</div>
+              <ul class="template-list"><li>电动车推广</li><li>充电桩建设</li><li>政府补贴</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可用句型</div><ul class="template-stem-list"><li>Promoting new energy vehicles...</li><li>Governments can provide subsidies to...</li><li>Electric cars produce...</li></ul>
+              <div class="zh-card" style="margin-top:10px;">可展开的例子方向</div><ul class="template-list"><li>特斯拉、比亚迪推广案例</li></ul>
+            </section>
+            
+          <div class="zh-card" style="margin-top:12px;">灵活使用提示：不一定要三个主体段，两个段+让步段也可，关键是展开深度。</div>
+        </section>
+      </div>
+      <section class="panel-card">
+        <h2>树状图：论证结构展开</h2>
+        <div class="template-tree-shell">
+          <ul class="tree-list">
+            <li class="tree-item root-item"><div class="tree-node-box"><h4>问题-解决方案型结构</h4><div class="tree-node-note">solution 型题目最稳结构</div></div><ul class="tree-children"><li class="tree-item"><div class="tree-node-box"><h4>引言段</h4><div class="tree-node-note">背景+问题+引出措施</div><div class="tree-node-sample">In modern society... This has led to...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>政府措施</h4><div class="tree-node-note">法规和基建</div><div class="tree-node-sample">Governments should enforce stricter regulations...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>公众参与</h4><div class="tree-node-note">环保教育</div><div class="tree-node-sample">Raising public environmental awareness...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>技术方案</h4><div class="tree-node-note">新能源汽车</div><div class="tree-node-sample">Promoting new energy vehicles...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>让步段</h4><div class="tree-node-note">承认不便</div><div class="tree-node-sample">Admittedly, some people argue...</div></div></li><li class="tree-item"><div class="tree-node-box"><h4>结论段</h4><div class="tree-node-note">总结+展望</div><div class="tree-node-sample">Only by combining... can we...</div></div></li></ul></li>
+          </ul>
+        </div>
+      </section>
+    </section>
+    
+      
+    <section class="report-tab" id="tab-upgrade">
+      <div class="split-layout upgrade-view">
+        <section class="panel-card">
+          <h2>小升级版</h2>
+          <p class="upgrade-paragraph">In modern society, more and more people own private cars in big cities. Driving private vehicles every day causes heavy traffic jams and serious air pollution. These problems influence people&#x27;s daily lives and public health badly, so governments and citizens must take action to improve this situation.</p><p class="upgrade-paragraph">First of all, governments should make strict rules to limit car use. For example, they can carry out traffic restriction policies so that fewer cars are allowed on the road during workdays. Besides, officials need to build more subway and bus lines to make public transport more convenient and cheaper. If taking the bus or the underground becomes easy, fewer people will be willing to drive their own cars in daily life.</p><p class="upgrade-paragraph">Secondly, improving people&#x27;s environmental awareness is also very important. Many drivers do not realize that too many car emissions harm the air quality. Schools and communities can hold activities to inform the public about the harmful effects of vehicle exhaust. People should learn to choose green travel methods, such as riding bicycles or walking for short-distance trips.</p><p class="upgrade-paragraph">In addition, new energy cars are a good way to reduce pollution. Traditional gasoline cars produce a large amount of harmful gas, but electric cars produce almost no exhaust fumes. The government can give financial support to encourage residents to buy new energy vehicles, and set up more charging piles in urban areas.</p><p class="upgrade-paragraph">But some people argue that limiting private cars will bring inconvenience for commuters. They think driving a car saves time and makes travel more comfortable. However, long-term air pollution and traffic congestion will bring greater losses to the whole society.</p><p class="upgrade-paragraph">In conclusion, traffic pressure and air contamination are serious city issues. Only by combining official policy, public consciousness and green travel habits can humans reduce the damage caused by too many cars and build a cleaner city.</p>
+        </section>
+        <section class="panel-card">
+          <h2>大升级版（接近 Band 9）</h2>
+          
+      <div class="upgrade-meta-box">
+        <div class="zh-card">目标水平：目标 Band 6.5-7.0</div>
+        <div class="zh-card" style="margin-top:10px;">重构说明：保留原作文四个措施板块但重新组织了逻辑展开链，增加了具体论证和因果关系。让步段融入观点论证，结论使用了倒装。</div>
+        <div class="zh-card" style="margin-top:10px;">实际字数：403 词</div>
+        <div class="zh-card" style="margin-top:10px;">新增或补强的论证内容</div>
+        <ul><li>正文每个主体段增加了因果展开（税收激励/教育对比/充电桩建设）让论证更完整</li><li>让步段将不便具体化为通勤和家庭需求</li><li>结论段补全倒装结构提升句式多样性</li></ul>
+      </div>
+    
+          <div class="paragraph-focus">引出城市交通和污染问题</div><p class="upgrade-paragraph">In modern society, the rapid increase in private car ownership has led to severe traffic congestion and air pollution in many cities. <span class="issue-token" title="源自原文思路"><span class="from-original">Driving private vehicles every day causes heavy traffic jams and emits harmful exhaust fumes. </span></span>These problems not only disrupt people&#x27;s daily lives but also pose a serious threat to public health. Therefore, it is essential for governments, individuals, and technological innovation to work together to address these pressing challenges.</p><div class="paragraph-focus">政府通过法规和基建减少私家车使用</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">First and foremost, governments should enforce stricter regulations on vehicle usage. For instance, traffic restriction policies, such as license plate rationing on weekdays, can effectively reduce the number of cars on the road. In addition, congestion charges in city centers can discourage unnecessary car trips while generating revenue for public transport. Meanwhile, authorities must invest heavily in expanding subway networks and bus routes to make public transportation more convenient and affordable for residents. If taking buses or the underground becomes an easy and reliable option, fewer people will choose to drive their own cars for daily commutes.</span></span></p><div class="paragraph-focus">提高公众环保意识和推广绿色出行</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">Secondly, raising public environmental awareness is equally important. Many drivers do not realize that excessive car emissions are damaging air quality. Schools and community organizations should hold educational campaigns to inform the public about the harmful effects of vehicle exhaust. When people understand the connection between their daily choices and environmental damage, they are more likely to adopt green travel methods, such as cycling or walking for short-distance trips.</span></span></p><div class="paragraph-focus">推广新能源汽车减少排放</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">Furthermore, promoting new energy vehicles is a practical way to reduce pollution. Traditional gasoline-powered cars produce large amounts of harmful emissions, while electric vehicles produce almost no exhaust fumes. Governments can provide subsidies to encourage residents to purchase electric cars and invest in expanding charging infrastructure. Tax incentives for EV buyers and stricter emission standards would further accelerate this transition.</span></span></p><div class="paragraph-focus">承认不便但强调长期收益</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">Admittedly, some people argue that restricting private car use may cause inconvenience for commuters who rely on their vehicles for work or family needs. They believe that driving saves time and offers greater comfort compared to public transport. However, in the long run, the environmental and health costs of unchecked car usage will far outweigh the short-term convenience.</span></span></p><div class="paragraph-focus">总结：多管齐下解决城市交通和环境问题</div><p class="upgrade-paragraph"><span class="issue-token" title="源自原文思路"><span class="from-original">In conclusion, traffic pressure and air contamination are serious urban issues that demand urgent action. Only by combining effective government policies, heightened public awareness, and the widespread adoption of green travel habits can we reduce the damage caused by excessive car usage and build cleaner, more sustainable cities.</span></span></p>
+        </section>
+      </div>
+    </section>
+    
+    </main>
+  <script>
+(() => {
+  const tabButtons = Array.from(document.querySelectorAll('[data-tab-target]'));
+  const tabPanels = Array.from(document.querySelectorAll('.report-tab'));
+  const sentenceLinks = Array.from(document.querySelectorAll('.sentence-link'));
+  const correctionBlocks = Array.from(document.querySelectorAll('.correction-block'));
+  const scoreToggle = document.querySelector('.score-toggle');
+  const scoreContent = document.querySelector('.score-content');
+  const originalPanel = document.getElementById('original-panel');
+  const originalStack = document.getElementById('original-stack');
+  const correctionPanel = document.getElementById('correction-panel');
+  const correctionStack = document.getElementById('correction-stack');
+  const exportButton = document.getElementById('export-error-csv');
+  const csvPayload = "\u9519\u8bef\u5927\u7c7b,\u9519\u8bef\u5b50\u7c7b,\u9519\u8bef\u9891\u7387,\u53e5\u5b50\u7f16\u53f7,\u9519\u8bef\u8bcd/\u77ed\u8bed,\u9519\u8bef\u63cf\u8ff0,\u9519\u8bef\u53e5\u5b50\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,1,socity,socity \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f society,\"In modern socity, more and more people own private car in big city.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570\u9519\u8bef,1,1,private car,\u6cdb\u6307\u79c1\u5bb6\u8f66\u7528\u590d\u6570 private cars,\"In modern socity, more and more people own private car in big city.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u540d\u8bcd\u4f5c\u4e3b\u8bed,3,2,Drive,\u53e5\u9996 Drive \u5e94\u7528\u52a8\u540d\u8bcd Driving\uff0c\u8c13\u8bed\u7528 causes,Drive private vehicles every day cause heavy traffic jam and serious air pullution.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,2,pullution,pullution \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f pollution,Drive private vehicles every day cause heavy traffic jam and serious air pullution.\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u5355\u590d\u6570,1,3,trouble,These \u540e\u5e94\u63a5\u53ef\u6570\u590d\u6570\uff0ctroubles \u6216 problems,These trouble influence people daily life and public health badly.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,4,goverment,goverment \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f government,So goverment and citizen must take action to improve this sitution.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,4,sitution,sitution \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f situation,So goverment and citizen must take action to improve this sitution.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,5,goverment,government \u518d\u6b21\u62fc\u9519,\"First of all, goverment should make strict rule to limit car using.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,5,5,strict rule,\u6cdb\u6307\u6cd5\u89c4\u7528\u590d\u6570 rules,\"First of all, goverment should make strict rule to limit car using.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,2,6,policy,policy \u6cdb\u6307\u7528\u590d\u6570 policies,\"For example, they can carry out traffic restriction policy, let some cars cannot go out in workday.\"\n\u8bed\u6cd5\u9519\u8bef,\u53e5\u5b50\u7ed3\u6784\u6df7\u4e71,1,6,let some cars cannot go out,let sb cannot \u4e0d\u662f\u82f1\u8bed\u7684\u5408\u6cd5\u7ed3\u6784\uff0c\u6539\u5199\u4e3a so that \u53e5\u578b\u3002,\"For example, they can carry out traffic restriction policy, let some cars cannot go out in workday.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,7,offical,offical \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f official,\"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,7,bulid,bulid \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f build,\"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,5,7,bus line,\u6cdb\u6307\u516c\u4ea4\u7ebf\u8def\u7528\u590d\u6570 bus lines,\"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,7,convinient,convinient \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f convenient,\"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,3,8,become,\u52a8\u540d\u8bcd\u77ed\u8bed\u4f5c\u4e3b\u8bed\uff0c\u8c13\u8bed\u7528\u5355\u4e09 becomes,\"If taking bus or underground become easy, less people will willing to drive they own car in daily life.\"\n\u5176\u4ed6\u95ee\u9898,\u8bcd\u6c47\u8bef\u7528,1,8,less people,\u53ef\u6570\u7528 fewer\uff0c\u4e0d\u53ef\u6570\u7528 less,\"If taking bus or underground become easy, less people will willing to drive they own car in daily life.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f\u7f3a\u5931,1,8,will willing,will be willing to \u7f3a be \u52a8\u8bcd,\"If taking bus or underground become easy, less people will willing to drive they own car in daily life.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u540d\u8bcd\u4f5c\u4e3b\u8bed,3,9,improve,improve \u662f\u52a8\u8bcd\u539f\u5f62\uff0c\u5e94\u7528\u52a8\u540d\u8bcd Improving,\"Secondly, improve people's enviroment awareness is also vary important.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,9,enviroment,enviroment \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f environment,\"Secondly, improve people's enviroment awareness is also vary important.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,9,vary,vary \u662f\u52a8\u8bcd\uff0c\u8fd9\u91cc\u5e94\u7528 very,\"Secondly, improve people's enviroment awareness is also vary important.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,5,10,Many driver,Many \u540e\u8ddf\u53ef\u6570\u590d\u6570 drivers,Many driver do not realize that too much car emission harm the air quility.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,10,quility,quility \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f quality,Many driver do not realize that too much car emission harm the air quility.\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,5,11,activity,\u6cdb\u6307\u5404\u7c7b\u6d3b\u52a8\u7528\u590d\u6570 activities,School and community can hold activity to tell public the bad effect of gas waste.\n\u5176\u4ed6\u95ee\u9898,\u51a0\u8bcd\u7f3a\u5931,2,11,tell public,the public \u4e2d\u51a0\u8bcd\u4e0d\u80fd\u7701\u7565,School and community can hold activity to tell public the bad effect of gas waste.\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5730\u9053,2,11,gas waste,gas waste \u4e0d\u662f\u5730\u9053\u8868\u8fbe\uff0c\u7528 exhaust fumes \u6216 emissions,School and community can hold activity to tell public the bad effect of gas waste.\n\u5176\u4ed6\u95ee\u9898,\u56fa\u5b9a\u642d\u914d,3,12,green travel way,green travel way \u4e0d\u5730\u9053\uff0c\u7528 methods \u6216 modes,\"People should learn to choose green travel way, such as ride bicycle or walk for short distance trip.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,2,12,ride bicycle or walk,such as \u540e\u8ddf\u52a8\u540d\u8bcd\u66f4\u6807\u51c6,\"People should learn to choose green travel way, such as ride bicycle or walk for short distance trip.\"\n\u5176\u4ed6\u95ee\u9898,\u56fa\u5b9a\u642d\u914d,3,13,\"In additional,\",\u5e94\u4e3a In addition,\"In additional, new energy cars is a good way to reduce pullution.\"\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,3,13,cars is,\u590d\u6570\u4e3b\u8bed cars \u5e94\u7528 are,\"In additional, new energy cars is a good way to reduce pullution.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,13,pullution,pullution \u62fc\u5199\u518d\u6b21\u9519\u8bef,\"In additional, new energy cars is a good way to reduce pullution.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,5,14,gasoline car,\u6cdb\u6307\u71c3\u6cb9\u8f66\u7528\u590d\u6570 cars,\"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.\"\n\u5176\u4ed6\u95ee\u9898,\u51a0\u8bcd\u7f3a\u5931,2,14,large amount of,a large amount of \u7f3a\u51a0\u8bcd a,\"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.\"\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5730\u9053,2,14,dirty smoke,dirty smoke \u4e0d\u5730\u9053\uff0c\u7528 exhaust fumes,\"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,15,goverment,government \u62fc\u5199\u518d\u6b21\u9519\u8bef,\"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.\"\n\u5176\u4ed6\u95ee\u9898,\u56fa\u5b9a\u642d\u914d,3,15,money support,money support \u975e\u5730\u9053\uff0c\u7528 financial support,\"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u8bcd\u5f62\u5f0f,2,15,encourage resident buy,encourage sb to do \u7f3a to,\"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area.\"\n\u8bed\u6cd5\u9519\u8bef,\u52a8\u540d\u8bcd\u4f5c\u4e3b\u8bed,3,16,limit,\u4ece\u53e5\u4e2d\u52a8\u8bcd\u539f\u5f62\u4e0d\u80fd\u4f5c\u4e3b\u8bed\uff0c\u7528\u52a8\u540d\u8bcd limiting,But some people argue that limit private car will bring inconvinient for commuter.\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,16,inconvinient,inconvinient \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f inconvenience,But some people argue that limit private car will bring inconvinient for commuter.\n\u8bed\u6cd5\u9519\u8bef,\u4e3b\u8c13\u4e0d\u4e00\u81f4,3,17,car save,\u8c13\u8bed saves \u52a0 s,They think driving car save time and make travel more comfort.\n\u8bed\u6cd5\u9519\u8bef,\u8bcd\u6027\u8bef\u7528,2,17,more comfort,comfort \u662f\u540d\u8bcd\uff0c\u5e94\u7528 comfortable,They think driving car save time and make travel more comfort.\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5f53,2,18,air dirty,air dirty \u8bed\u6cd5\u4e0d\u6b63\u786e\uff0c\u7528 air pollution,\"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.\"\n\u5176\u4ed6\u95ee\u9898,\u7528\u8bcd\u4e0d\u5f53,2,18,traffic crowd,traffic crowd \u642d\u914d\u4e0d\u5f53\uff0c\u7528 congestion,\"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.\"\n\u8bed\u6cd5\u9519\u8bef,\u8bcd\u6027\u8bef\u7528,2,18,more huge lose,\u9700\u8981\u4fee\u6b63\uff1alose\u2192loss\uff1bmore huge\u2192greater,\"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society.\"\n\u8bed\u6cd5\u9519\u8bef,\u540d\u8bcd\u590d\u6570,2,19,city issue,\u4e3b\u8bed\u590d\u6570\uff0cissue \u4e5f\u5e94\u7528\u590d\u6570 issues,\"In conclusion, traffic pressure and air contamination are serious city issue.\"\n\u8bed\u6cd5\u9519\u8bef,\u5012\u88c5\u7ed3\u6784\u7f3a\u5931,1,20,Only combine,Only \u653e\u53e5\u9996\u5f15\u5bfc\u72b6\u8bed\u65f6\u4e3b\u53e5\u9700\u5012\u88c5,\"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,20,concious,concious \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f consciousness,\"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,20,habbit,habbit \u62fc\u5199\u9519\u8bef\uff0c\u6b63\u786e\u662f habit,\"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.\"\n\u62fc\u5199\u9519\u8bef,\u62fc\u5199\u9519\u8bef,17,20,bulid,bulid \u62fc\u5199\u518d\u6b21\u9519\u8bef,\"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city.\"\n";
+  const csvFilename = "error_catalog.csv";
+
+  function activateTab(targetId) {
+    tabButtons.forEach((button) => button.classList.toggle('active', button.dataset.tabTarget === targetId));
+    tabPanels.forEach((panel) => panel.classList.toggle('active', panel.id === targetId));
+    if (targetId === 'tab-original') syncPanels();
+  }
+
+  function activateSentence(sentenceId, correctionId) {
+    sentenceLinks.forEach((link) => link.classList.toggle('active', link.id === sentenceId));
+    correctionBlocks.forEach((block) => block.classList.toggle('active', block.id === correctionId));
+  }
+
+  function alignBlockToSentence(link, block) {
+    if (!link || !block || !correctionStack || !originalStack) return;
+    const leftViewportRect = originalStack.getBoundingClientRect();
+    const desiredTop = Math.max(link.getBoundingClientRect().top - leftViewportRect.top, 0);
+    const maxScrollTop = Math.max(correctionStack.scrollHeight - correctionStack.clientHeight, 0);
+    const initialTop = Math.min(Math.max(block.offsetTop - desiredTop, 0), maxScrollTop);
+    correctionStack.scrollTo({ top: initialTop, behavior: 'smooth' });
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const blockRect = block.getBoundingClientRect();
+        const stackRect = correctionStack.getBoundingClientRect();
+        const currentTop = blockRect.top - stackRect.top;
+        const delta = currentTop - desiredTop;
+        if (Math.abs(delta) > 1) {
+          const correctedTop = Math.min(Math.max(correctionStack.scrollTop + delta, 0), maxScrollTop);
+          correctionStack.scrollTo({ top: correctedTop, behavior: 'auto' });
+        }
+      });
+    });
+  }
+
+  function syncPanels() {
+    if (!originalPanel || !originalStack || !correctionPanel || !correctionStack) return;
+    if (window.innerWidth <= 980) {
+      correctionPanel.style.minHeight = '';
+      originalStack.style.minHeight = '';
+      correctionStack.style.minHeight = '';
+      correctionStack.style.maxHeight = '';
+      return;
+    }
+    const leftHeight = Math.max(originalStack.scrollHeight, 320);
+    correctionPanel.style.minHeight = `${leftHeight}px`;
+    originalStack.style.minHeight = `${leftHeight}px`;
+    correctionStack.style.minHeight = `${Math.max(leftHeight - 84, 320)}px`;
+    correctionStack.style.maxHeight = `${Math.max(leftHeight - 84, 320)}px`;
+  }
+
+  tabButtons.forEach((button) => {
+    button.addEventListener('click', () => activateTab(button.dataset.tabTarget));
+  });
+
+  sentenceLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const correctionId = link.dataset.correctionId;
+      const block = document.getElementById(correctionId);
+      activateSentence(link.id, correctionId);
+      alignBlockToSentence(link, block);
+    });
+  });
+
+  correctionBlocks.forEach((block) => {
+    block.addEventListener('click', () => {
+      activateSentence(block.dataset.sentenceId, block.id);
+    });
+  });
+
+  if (scoreToggle && scoreContent) {
+    scoreToggle.addEventListener('click', () => {
+      scoreContent.classList.toggle('visible');
+      syncPanels();
+    });
+  }
+
+  if (exportButton) {
+    exportButton.addEventListener('click', () => {
+      const blob = new Blob([csvPayload], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = csvFilename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  if (window.ResizeObserver && originalPanel) {
+    new ResizeObserver(syncPanels).observe(originalPanel);
+  }
+  window.addEventListener('resize', syncPanels);
+
+  activateTab('tab-original');
+  syncPanels();
+})();
+  </script>
+</body>
+</html>

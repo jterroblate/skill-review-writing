@@ -1,0 +1,50 @@
+﻿错误大类,错误子类,错误频率,句子编号,错误词/短语,错误描述,错误句子
+拼写错误,拼写错误,17,1,socity,socity 拼写错误，正确是 society,"In modern socity, more and more people own private car in big city."
+语法错误,名词复数错误,1,1,private car,泛指私家车用复数 private cars,"In modern socity, more and more people own private car in big city."
+语法错误,动名词作主语,3,2,Drive,句首 Drive 应用动名词 Driving，谓语用 causes,Drive private vehicles every day cause heavy traffic jam and serious air pullution.
+拼写错误,拼写错误,17,2,pullution,pullution 拼写错误，正确是 pollution,Drive private vehicles every day cause heavy traffic jam and serious air pullution.
+语法错误,名词单复数,1,3,trouble,These 后应接可数复数，troubles 或 problems,These trouble influence people daily life and public health badly.
+拼写错误,拼写错误,17,4,goverment,goverment 拼写错误，正确是 government,So goverment and citizen must take action to improve this sitution.
+拼写错误,拼写错误,17,4,sitution,sitution 拼写错误，正确是 situation,So goverment and citizen must take action to improve this sitution.
+拼写错误,拼写错误,17,5,goverment,government 再次拼错,"First of all, goverment should make strict rule to limit car using."
+语法错误,名词复数,5,5,strict rule,泛指法规用复数 rules,"First of all, goverment should make strict rule to limit car using."
+语法错误,名词复数,2,6,policy,policy 泛指用复数 policies,"For example, they can carry out traffic restriction policy, let some cars cannot go out in workday."
+语法错误,句子结构混乱,1,6,let some cars cannot go out,let sb cannot 不是英语的合法结构，改写为 so that 句型。,"For example, they can carry out traffic restriction policy, let some cars cannot go out in workday."
+拼写错误,拼写错误,17,7,offical,offical 拼写错误，正确是 official,"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper."
+拼写错误,拼写错误,17,7,bulid,bulid 拼写错误，正确是 build,"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper."
+语法错误,名词复数,5,7,bus line,泛指公交线路用复数 bus lines,"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper."
+拼写错误,拼写错误,17,7,convinient,convinient 拼写错误，正确是 convenient,"Besides, offical need bulid more subway and bus line, make public transport more convinient and cheaper."
+语法错误,主谓不一致,3,8,become,动名词短语作主语，谓语用单三 becomes,"If taking bus or underground become easy, less people will willing to drive they own car in daily life."
+其他问题,词汇误用,1,8,less people,可数用 fewer，不可数用 less,"If taking bus or underground become easy, less people will willing to drive they own car in daily life."
+语法错误,动词形式缺失,1,8,will willing,will be willing to 缺 be 动词,"If taking bus or underground become easy, less people will willing to drive they own car in daily life."
+语法错误,动名词作主语,3,9,improve,improve 是动词原形，应用动名词 Improving,"Secondly, improve people's enviroment awareness is also vary important."
+拼写错误,拼写错误,17,9,enviroment,enviroment 拼写错误，正确是 environment,"Secondly, improve people's enviroment awareness is also vary important."
+拼写错误,拼写错误,17,9,vary,vary 是动词，这里应用 very,"Secondly, improve people's enviroment awareness is also vary important."
+语法错误,名词复数,5,10,Many driver,Many 后跟可数复数 drivers,Many driver do not realize that too much car emission harm the air quility.
+拼写错误,拼写错误,17,10,quility,quility 拼写错误，正确是 quality,Many driver do not realize that too much car emission harm the air quility.
+语法错误,名词复数,5,11,activity,泛指各类活动用复数 activities,School and community can hold activity to tell public the bad effect of gas waste.
+其他问题,冠词缺失,2,11,tell public,the public 中冠词不能省略,School and community can hold activity to tell public the bad effect of gas waste.
+其他问题,用词不地道,2,11,gas waste,gas waste 不是地道表达，用 exhaust fumes 或 emissions,School and community can hold activity to tell public the bad effect of gas waste.
+其他问题,固定搭配,3,12,green travel way,green travel way 不地道，用 methods 或 modes,"People should learn to choose green travel way, such as ride bicycle or walk for short distance trip."
+语法错误,动词形式,2,12,ride bicycle or walk,such as 后跟动名词更标准,"People should learn to choose green travel way, such as ride bicycle or walk for short distance trip."
+其他问题,固定搭配,3,13,"In additional,",应为 In addition,"In additional, new energy cars is a good way to reduce pullution."
+语法错误,主谓不一致,3,13,cars is,复数主语 cars 应用 are,"In additional, new energy cars is a good way to reduce pullution."
+拼写错误,拼写错误,17,13,pullution,pullution 拼写再次错误,"In additional, new energy cars is a good way to reduce pullution."
+语法错误,名词复数,5,14,gasoline car,泛指燃油车用复数 cars,"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke."
+其他问题,冠词缺失,2,14,large amount of,a large amount of 缺冠词 a,"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke."
+其他问题,用词不地道,2,14,dirty smoke,dirty smoke 不地道，用 exhaust fumes,"Traditional gasoline car produce large amount of harmful gas, but electric cars almost have no dirty smoke."
+拼写错误,拼写错误,17,15,goverment,government 拼写再次错误,"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area."
+其他问题,固定搭配,3,15,money support,money support 非地道，用 financial support,"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area."
+语法错误,动词形式,2,15,encourage resident buy,encourage sb to do 缺 to,"The goverment can give money support to encourage resident buy new energy vehicle, and set more charging pile in urban area."
+语法错误,动名词作主语,3,16,limit,从句中动词原形不能作主语，用动名词 limiting,But some people argue that limit private car will bring inconvinient for commuter.
+拼写错误,拼写错误,17,16,inconvinient,inconvinient 拼写错误，正确是 inconvenience,But some people argue that limit private car will bring inconvinient for commuter.
+语法错误,主谓不一致,3,17,car save,谓语 saves 加 s,They think driving car save time and make travel more comfort.
+语法错误,词性误用,2,17,more comfort,comfort 是名词，应用 comfortable,They think driving car save time and make travel more comfort.
+其他问题,用词不当,2,18,air dirty,air dirty 语法不正确，用 air pollution,"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society."
+其他问题,用词不当,2,18,traffic crowd,traffic crowd 搭配不当，用 congestion,"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society."
+语法错误,词性误用,2,18,more huge lose,需要修正：lose→loss；more huge→greater,"However, long-term air dirty and traffic crowd will bring more huge lose to the whole society."
+语法错误,名词复数,2,19,city issue,主语复数，issue 也应用复数 issues,"In conclusion, traffic pressure and air contamination are serious city issue."
+语法错误,倒装结构缺失,1,20,Only combine,Only 放句首引导状语时主句需倒装,"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city."
+拼写错误,拼写错误,17,20,concious,concious 拼写错误，正确是 consciousness,"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city."
+拼写错误,拼写错误,17,20,habbit,habbit 拼写错误，正确是 habit,"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city."
+拼写错误,拼写错误,17,20,bulid,bulid 拼写再次错误,"Only combine official policy, public concious and green travel habbit, human can reduce the damage cause by too many cars and bulid a cleaner city."

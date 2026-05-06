@@ -1,0 +1,1461 @@
+{
+  "$defs": {
+    "AnchorReference": {
+      "properties": {
+        "anchor_text": {
+          "minLength": 1,
+          "title": "Anchor Text",
+          "type": "string"
+        },
+        "left_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left Context"
+        },
+        "right_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Right Context"
+        },
+        "related_anchor_texts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Anchor Texts",
+          "type": "array"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "anchor_text"
+      ],
+      "title": "AnchorReference",
+      "type": "object"
+    },
+    "AnnotationSpan": {
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "categories": {
+          "items": {
+            "enum": [
+              "spelling",
+              "grammar",
+              "other",
+              "from_original"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "categories"
+      ],
+      "title": "AnnotationSpan",
+      "type": "object"
+    },
+    "CanonicalSentenceError": {
+      "properties": {
+        "sentence_id": {
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "correction_id": {
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "sentence_number": {
+          "minimum": 1,
+          "title": "Sentence Number",
+          "type": "integer"
+        },
+        "core_issue_key": {
+          "enum": [
+            "spelling",
+            "subject_verb_agreement",
+            "verb_form",
+            "countability",
+            "article_determiner",
+            "there_be_misuse",
+            "connector_scope",
+            "collocation",
+            "register",
+            "logic_expression",
+            "punctuation",
+            "word_choice"
+          ],
+          "title": "Core Issue Key",
+          "type": "string"
+        },
+        "explanation_level": {
+          "enum": [
+            "level_1",
+            "level_2",
+            "level_3"
+          ],
+          "title": "Explanation Level",
+          "type": "string"
+        },
+        "display_category": {
+          "enum": [
+            "spelling",
+            "grammar",
+            "other"
+          ],
+          "title": "Display Category",
+          "type": "string"
+        },
+        "is_primary": {
+          "default": true,
+          "title": "Is Primary",
+          "type": "boolean"
+        },
+        "error_type_zh": {
+          "minLength": 1,
+          "title": "Error Type Zh",
+          "type": "string"
+        },
+        "error_type_en": {
+          "minLength": 1,
+          "title": "Error Type En",
+          "type": "string"
+        },
+        "sentence_text": {
+          "minLength": 1,
+          "title": "Sentence Text",
+          "type": "string"
+        },
+        "error_text": {
+          "minLength": 1,
+          "title": "Error Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "anchor_status": {
+          "default": "resolved",
+          "enum": [
+            "resolved",
+            "sentence_fallback"
+          ],
+          "title": "Anchor Status",
+          "type": "string"
+        },
+        "render_anchors": {
+          "items": {
+            "$ref": "#/$defs/RenderAnchorSpan"
+          },
+          "title": "Render Anchors",
+          "type": "array"
+        },
+        "teacher_note": {
+          "$ref": "#/$defs/TeacherNote"
+        },
+        "revision_action_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Action Zh"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "correction_id",
+        "sentence_number",
+        "core_issue_key",
+        "explanation_level",
+        "display_category",
+        "error_type_zh",
+        "error_type_en",
+        "sentence_text",
+        "error_text",
+        "start",
+        "end",
+        "teacher_note"
+      ],
+      "title": "CanonicalSentenceError",
+      "type": "object"
+    },
+    "CanonicalSentenceFeedback": {
+      "properties": {
+        "sentence_id": {
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "correction_id": {
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "sentence_number": {
+          "minimum": 1,
+          "title": "Sentence Number",
+          "type": "integer"
+        },
+        "diagnostic_draft": {
+          "items": {
+            "$ref": "#/$defs/SentenceIssueDraft"
+          },
+          "title": "Diagnostic Draft",
+          "type": "array"
+        },
+        "teacher_feedback_draft": {
+          "items": {
+            "$ref": "#/$defs/SentenceIssueDraft"
+          },
+          "title": "Teacher Feedback Draft",
+          "type": "array"
+        },
+        "editorial_self_review": {
+          "$ref": "#/$defs/EditorialSelfReview"
+        },
+        "editorial_review_draft": {
+          "items": {
+            "$ref": "#/$defs/SentenceIssueDraft"
+          },
+          "minItems": 1,
+          "title": "Editorial Review Draft",
+          "type": "array"
+        },
+        "problems_found_zh": {
+          "minLength": 1,
+          "title": "Problems Found Zh",
+          "type": "string"
+        },
+        "show_revision_advice": {
+          "default": true,
+          "title": "Show Revision Advice",
+          "type": "boolean"
+        },
+        "suggested_revisions_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Revisions Zh",
+          "type": "array"
+        },
+        "corrected_sentence": {
+          "minLength": 1,
+          "title": "Corrected Sentence",
+          "type": "string"
+        },
+        "corrected_sentence_note_zh": {
+          "default": "",
+          "title": "Corrected Sentence Note Zh",
+          "type": "string"
+        },
+        "corrected_sentence_fragments": {
+          "items": {
+            "$ref": "#/$defs/CorrectionTextFragment"
+          },
+          "title": "Corrected Sentence Fragments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "correction_id",
+        "sentence_number",
+        "editorial_self_review",
+        "editorial_review_draft",
+        "problems_found_zh",
+        "corrected_sentence"
+      ],
+      "title": "CanonicalSentenceFeedback",
+      "type": "object"
+    },
+    "ChartData": {
+      "properties": {
+        "slices": {
+          "items": {
+            "$ref": "#/$defs/ChartSlice"
+          },
+          "minItems": 1,
+          "title": "Slices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slices"
+      ],
+      "title": "ChartData",
+      "type": "object"
+    },
+    "ChartSlice": {
+      "properties": {
+        "label_zh": {
+          "minLength": 1,
+          "title": "Label Zh",
+          "type": "string"
+        },
+        "value": {
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "required": [
+        "label_zh",
+        "value"
+      ],
+      "title": "ChartSlice",
+      "type": "object"
+    },
+    "CorrectionBlock": {
+      "properties": {
+        "sentence_id": {
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "correction_id": {
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "sentence_number": {
+          "minimum": 1,
+          "title": "Sentence Number",
+          "type": "integer"
+        },
+        "problems_found": {
+          "minLength": 1,
+          "title": "Problems Found",
+          "type": "string"
+        },
+        "problems_found_zh": {
+          "minLength": 1,
+          "title": "Problems Found Zh",
+          "type": "string"
+        },
+        "show_revision_advice": {
+          "default": true,
+          "title": "Show Revision Advice",
+          "type": "boolean"
+        },
+        "suggested_revisions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Revisions",
+          "type": "array"
+        },
+        "suggested_revisions_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Revisions Zh",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "reasons_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons Zh",
+          "type": "array"
+        },
+        "corrected_sentence": {
+          "minLength": 1,
+          "title": "Corrected Sentence",
+          "type": "string"
+        },
+        "corrected_sentence_note_zh": {
+          "default": "",
+          "title": "Corrected Sentence Note Zh",
+          "type": "string"
+        },
+        "corrected_sentence_fragments": {
+          "items": {
+            "$ref": "#/$defs/CorrectionTextFragment"
+          },
+          "title": "Corrected Sentence Fragments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "correction_id",
+        "sentence_number",
+        "problems_found",
+        "problems_found_zh",
+        "corrected_sentence"
+      ],
+      "title": "CorrectionBlock",
+      "type": "object"
+    },
+    "CorrectionTextFragment": {
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "highlighted": {
+          "default": false,
+          "title": "Highlighted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "CorrectionTextFragment",
+      "type": "object"
+    },
+    "EditorialSelfReview": {
+      "properties": {
+        "naturalness_check_zh": {
+          "minLength": 1,
+          "title": "Naturalness Check Zh",
+          "type": "string"
+        },
+        "redundancy_check_zh": {
+          "minLength": 1,
+          "title": "Redundancy Check Zh",
+          "type": "string"
+        },
+        "anchor_check_zh": {
+          "minLength": 1,
+          "title": "Anchor Check Zh",
+          "type": "string"
+        },
+        "teaching_value_check_zh": {
+          "minLength": 1,
+          "title": "Teaching Value Check Zh",
+          "type": "string"
+        },
+        "final_decision": {
+          "default": "ready",
+          "enum": [
+            "ready",
+            "revise"
+          ],
+          "title": "Final Decision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "naturalness_check_zh",
+        "redundancy_check_zh",
+        "anchor_check_zh",
+        "teaching_value_check_zh"
+      ],
+      "title": "EditorialSelfReview",
+      "type": "object"
+    },
+    "ErrorCatalogEntry": {
+      "properties": {
+        "category_key": {
+          "enum": [
+            "spelling",
+            "grammar",
+            "other"
+          ],
+          "title": "Category Key",
+          "type": "string"
+        },
+        "core_issue_key": {
+          "enum": [
+            "spelling",
+            "subject_verb_agreement",
+            "verb_form",
+            "countability",
+            "article_determiner",
+            "there_be_misuse",
+            "connector_scope",
+            "collocation",
+            "register",
+            "logic_expression",
+            "punctuation",
+            "word_choice"
+          ],
+          "title": "Core Issue Key",
+          "type": "string"
+        },
+        "explanation_level": {
+          "enum": [
+            "level_1",
+            "level_2",
+            "level_3"
+          ],
+          "title": "Explanation Level",
+          "type": "string"
+        },
+        "error_type_zh": {
+          "minLength": 1,
+          "title": "Error Type Zh",
+          "type": "string"
+        },
+        "error_type_en": {
+          "minLength": 1,
+          "title": "Error Type En",
+          "type": "string"
+        },
+        "sentence_id": {
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "sentence_number": {
+          "minimum": 1,
+          "title": "Sentence Number",
+          "type": "integer"
+        },
+        "sentence_text": {
+          "minLength": 1,
+          "title": "Sentence Text",
+          "type": "string"
+        },
+        "error_text": {
+          "minLength": 1,
+          "title": "Error Text",
+          "type": "string"
+        },
+        "error_description": {
+          "minLength": 1,
+          "title": "Error Description",
+          "type": "string"
+        },
+        "error_description_zh": {
+          "minLength": 1,
+          "title": "Error Description Zh",
+          "type": "string"
+        },
+        "teacher_note": {
+          "$ref": "#/$defs/TeacherNote"
+        },
+        "rule_explanation_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Explanation Zh"
+        },
+        "usage_pattern_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usage Pattern Zh"
+        },
+        "context_mismatch_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Mismatch Zh"
+        },
+        "better_direction_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Better Direction Zh"
+        },
+        "location_label": {
+          "minLength": 1,
+          "title": "Location Label",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "anchor_status": {
+          "default": "resolved",
+          "enum": [
+            "resolved",
+            "sentence_fallback"
+          ],
+          "title": "Anchor Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category_key",
+        "core_issue_key",
+        "explanation_level",
+        "error_type_zh",
+        "error_type_en",
+        "sentence_id",
+        "sentence_number",
+        "sentence_text",
+        "error_text",
+        "error_description",
+        "error_description_zh",
+        "teacher_note",
+        "location_label",
+        "start",
+        "end"
+      ],
+      "title": "ErrorCatalogEntry",
+      "type": "object"
+    },
+    "EssayBody": {
+      "properties": {
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/ParagraphRecord"
+          },
+          "minItems": 1,
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraphs"
+      ],
+      "title": "EssayBody",
+      "type": "object"
+    },
+    "InitialScore": {
+      "properties": {
+        "overall_band": {
+          "maximum": 9,
+          "minimum": 0,
+          "title": "Overall Band",
+          "type": "number"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "explanation_zh": {
+          "minLength": 1,
+          "title": "Explanation Zh",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall_band",
+        "explanation",
+        "explanation_zh"
+      ],
+      "title": "InitialScore",
+      "type": "object"
+    },
+    "MajorUpgrade": {
+      "properties": {
+        "word_count": {
+          "minimum": 250,
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "target_band_level_zh": {
+          "minLength": 1,
+          "title": "Target Band Level Zh",
+          "type": "string"
+        },
+        "restructure_note_zh": {
+          "minLength": 1,
+          "title": "Restructure Note Zh",
+          "type": "string"
+        },
+        "new_support_added_zh": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "New Support Added Zh",
+          "type": "array"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/MajorUpgradeParagraph"
+          },
+          "minItems": 1,
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "word_count",
+        "target_band_level_zh",
+        "restructure_note_zh",
+        "new_support_added_zh",
+        "paragraphs"
+      ],
+      "title": "MajorUpgrade",
+      "type": "object"
+    },
+    "MajorUpgradeParagraph": {
+      "properties": {
+        "paragraph_role": {
+          "enum": [
+            "introduction",
+            "body",
+            "conclusion"
+          ],
+          "title": "Paragraph Role",
+          "type": "string"
+        },
+        "focus_zh": {
+          "minLength": 1,
+          "title": "Focus Zh",
+          "type": "string"
+        },
+        "fragments": {
+          "items": {
+            "$ref": "#/$defs/UpgradeFragment"
+          },
+          "minItems": 1,
+          "title": "Fragments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraph_role",
+        "focus_zh",
+        "fragments"
+      ],
+      "title": "MajorUpgradeParagraph",
+      "type": "object"
+    },
+    "MinorUpgrade": {
+      "properties": {
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraphs"
+      ],
+      "title": "MinorUpgrade",
+      "type": "object"
+    },
+    "ParagraphRecord": {
+      "properties": {
+        "paragraph_id": {
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "sentences": {
+          "items": {
+            "$ref": "#/$defs/SentenceRecord"
+          },
+          "minItems": 1,
+          "title": "Sentences",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraph_id",
+        "sentences"
+      ],
+      "title": "ParagraphRecord",
+      "type": "object"
+    },
+    "ProblemSummaryEntry": {
+      "properties": {
+        "category_key": {
+          "enum": [
+            "spelling",
+            "grammar",
+            "other"
+          ],
+          "title": "Category Key",
+          "type": "string"
+        },
+        "problem_type_zh": {
+          "minLength": 1,
+          "title": "Problem Type Zh",
+          "type": "string"
+        },
+        "problem_type_en": {
+          "minLength": 1,
+          "title": "Problem Type En",
+          "type": "string"
+        },
+        "severity_rank": {
+          "minimum": 1,
+          "title": "Severity Rank",
+          "type": "integer"
+        },
+        "estimated_score_loss_percent": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Estimated Score Loss Percent",
+          "type": "number"
+        },
+        "what_it_is": {
+          "minLength": 1,
+          "title": "What It Is",
+          "type": "string"
+        },
+        "why_it_hurts_score": {
+          "minLength": 1,
+          "title": "Why It Hurts Score",
+          "type": "string"
+        },
+        "why_students_make_it": {
+          "minLength": 1,
+          "title": "Why Students Make It",
+          "type": "string"
+        },
+        "how_to_avoid": {
+          "minLength": 1,
+          "title": "How To Avoid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category_key",
+        "problem_type_zh",
+        "problem_type_en",
+        "severity_rank",
+        "estimated_score_loss_percent",
+        "what_it_is",
+        "why_it_hurts_score",
+        "why_students_make_it",
+        "how_to_avoid"
+      ],
+      "title": "ProblemSummaryEntry",
+      "type": "object"
+    },
+    "PromptTemplatePlan": {
+      "properties": {
+        "title_zh": {
+          "minLength": 1,
+          "title": "Title Zh",
+          "type": "string"
+        },
+        "task_form_zh": {
+          "minLength": 1,
+          "title": "Task Form Zh",
+          "type": "string"
+        },
+        "task_form_examples_en": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Task Form Examples En",
+          "type": "array"
+        },
+        "prompt_reframing_zh": {
+          "minLength": 1,
+          "title": "Prompt Reframing Zh",
+          "type": "string"
+        },
+        "planning_note_zh": {
+          "minLength": 1,
+          "title": "Planning Note Zh",
+          "type": "string"
+        },
+        "intro_strategy_zh": {
+          "minLength": 1,
+          "title": "Intro Strategy Zh",
+          "type": "string"
+        },
+        "body_structure_zh": {
+          "minLength": 1,
+          "title": "Body Structure Zh",
+          "type": "string"
+        },
+        "concession_strategy_zh": {
+          "minLength": 1,
+          "title": "Concession Strategy Zh",
+          "type": "string"
+        },
+        "conclusion_strategy_zh": {
+          "minLength": 1,
+          "title": "Conclusion Strategy Zh",
+          "type": "string"
+        },
+        "thesis_options_zh": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Thesis Options Zh",
+          "type": "array"
+        },
+        "paragraph_plans": {
+          "items": {
+            "$ref": "#/$defs/TemplateParagraphPlan"
+          },
+          "minItems": 1,
+          "title": "Paragraph Plans",
+          "type": "array"
+        },
+        "flexibility_note_zh": {
+          "minLength": 1,
+          "title": "Flexibility Note Zh",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title_zh",
+        "task_form_zh",
+        "task_form_examples_en",
+        "prompt_reframing_zh",
+        "planning_note_zh",
+        "intro_strategy_zh",
+        "body_structure_zh",
+        "concession_strategy_zh",
+        "conclusion_strategy_zh",
+        "thesis_options_zh",
+        "paragraph_plans",
+        "flexibility_note_zh"
+      ],
+      "title": "PromptTemplatePlan",
+      "type": "object"
+    },
+    "RenderAnchorSpan": {
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "RenderAnchorSpan",
+      "type": "object"
+    },
+    "SentenceIssueDraft": {
+      "properties": {
+        "issue_id": {
+          "minLength": 1,
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "core_issue_key": {
+          "enum": [
+            "spelling",
+            "subject_verb_agreement",
+            "verb_form",
+            "countability",
+            "article_determiner",
+            "there_be_misuse",
+            "connector_scope",
+            "collocation",
+            "register",
+            "logic_expression",
+            "punctuation",
+            "word_choice"
+          ],
+          "title": "Core Issue Key",
+          "type": "string"
+        },
+        "explanation_level": {
+          "enum": [
+            "level_1",
+            "level_2",
+            "level_3"
+          ],
+          "title": "Explanation Level",
+          "type": "string"
+        },
+        "display_category": {
+          "enum": [
+            "spelling",
+            "grammar",
+            "other"
+          ],
+          "title": "Display Category",
+          "type": "string"
+        },
+        "error_type_zh": {
+          "minLength": 1,
+          "title": "Error Type Zh",
+          "type": "string"
+        },
+        "error_type_en": {
+          "minLength": 1,
+          "title": "Error Type En",
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/AnchorReference"
+        },
+        "teacher_note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TeacherNote"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "keep": {
+          "default": true,
+          "title": "Keep",
+          "type": "boolean"
+        },
+        "merged_into_issue_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Merged Into Issue Id"
+        }
+      },
+      "required": [
+        "issue_id",
+        "core_issue_key",
+        "explanation_level",
+        "display_category",
+        "error_type_zh",
+        "error_type_en",
+        "anchor"
+      ],
+      "title": "SentenceIssueDraft",
+      "type": "object"
+    },
+    "SentenceRecord": {
+      "properties": {
+        "sentence_id": {
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "correction_id": {
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/AnnotationSpan"
+          },
+          "title": "Annotations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sentence_id",
+        "correction_id",
+        "text"
+      ],
+      "title": "SentenceRecord",
+      "type": "object"
+    },
+    "TeacherNote": {
+      "properties": {
+        "summary_zh": {
+          "minLength": 1,
+          "title": "Summary Zh",
+          "type": "string"
+        },
+        "note_blocks": {
+          "items": {
+            "$ref": "#/$defs/TeacherNoteBlock"
+          },
+          "title": "Note Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary_zh"
+      ],
+      "title": "TeacherNote",
+      "type": "object"
+    },
+    "TeacherNoteBlock": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "rule",
+            "usage",
+            "context",
+            "direction",
+            "warning",
+            "example"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "content_zh": {
+          "minLength": 1,
+          "title": "Content Zh",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "content_zh"
+      ],
+      "title": "TeacherNoteBlock",
+      "type": "object"
+    },
+    "TemplateGuidance": {
+      "properties": {
+        "task_type_key": {
+          "enum": [
+            "opinion",
+            "advantages",
+            "discussion",
+            "phenomenon",
+            "solution",
+            "comparison",
+            "cause",
+            "undetermined"
+          ],
+          "title": "Task Type Key",
+          "type": "string"
+        },
+        "task_type_reason_zh": {
+          "minLength": 1,
+          "title": "Task Type Reason Zh",
+          "type": "string"
+        },
+        "prompt_focus_zh": {
+          "minLength": 1,
+          "title": "Prompt Focus Zh",
+          "type": "string"
+        },
+        "prompt_template": {
+          "$ref": "#/$defs/PromptTemplatePlan"
+        },
+        "structure_tree": {
+          "$ref": "#/$defs/TemplateTreeNode"
+        }
+      },
+      "required": [
+        "task_type_key",
+        "task_type_reason_zh",
+        "prompt_focus_zh",
+        "prompt_template",
+        "structure_tree"
+      ],
+      "title": "TemplateGuidance",
+      "type": "object"
+    },
+    "TemplateParagraphPlan": {
+      "properties": {
+        "paragraph_id": {
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "title_zh": {
+          "minLength": 1,
+          "title": "Title Zh",
+          "type": "string"
+        },
+        "purpose_zh": {
+          "minLength": 1,
+          "title": "Purpose Zh",
+          "type": "string"
+        },
+        "content_points_zh": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Content Points Zh",
+          "type": "array"
+        },
+        "sentence_stems_en": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sentence Stems En",
+          "type": "array"
+        },
+        "example_directions_zh": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Example Directions Zh",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraph_id",
+        "title_zh",
+        "purpose_zh",
+        "content_points_zh"
+      ],
+      "title": "TemplateParagraphPlan",
+      "type": "object"
+    },
+    "TemplateTreeNode": {
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "label_zh": {
+          "minLength": 1,
+          "title": "Label Zh",
+          "type": "string"
+        },
+        "note_zh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note Zh"
+        },
+        "sample_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample En"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/TemplateTreeNode"
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "label_zh"
+      ],
+      "title": "TemplateTreeNode",
+      "type": "object"
+    },
+    "UpgradeFragment": {
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "from_original": {
+          "default": false,
+          "title": "From Original",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "UpgradeFragment",
+      "type": "object"
+    },
+    "Upgrades": {
+      "properties": {
+        "minor": {
+          "$ref": "#/$defs/MinorUpgrade"
+        },
+        "major": {
+          "$ref": "#/$defs/MajorUpgrade"
+        }
+      },
+      "required": [
+        "minor",
+        "major"
+      ],
+      "title": "Upgrades",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "initial_score": {
+      "$ref": "#/$defs/InitialScore"
+    },
+    "essay": {
+      "$ref": "#/$defs/EssayBody"
+    },
+    "problem_summary": {
+      "items": {
+        "$ref": "#/$defs/ProblemSummaryEntry"
+      },
+      "minItems": 1,
+      "title": "Problem Summary",
+      "type": "array"
+    },
+    "chart": {
+      "$ref": "#/$defs/ChartData"
+    },
+    "template_guidance": {
+      "$ref": "#/$defs/TemplateGuidance"
+    },
+    "upgrades": {
+      "$ref": "#/$defs/Upgrades"
+    },
+    "canonical_sentence_feedback": {
+      "items": {
+        "$ref": "#/$defs/CanonicalSentenceFeedback"
+      },
+      "minItems": 1,
+      "title": "Canonical Sentence Feedback",
+      "type": "array"
+    },
+    "corrections": {
+      "items": {
+        "$ref": "#/$defs/CorrectionBlock"
+      },
+      "title": "Corrections",
+      "type": "array"
+    },
+    "error_catalog": {
+      "items": {
+        "$ref": "#/$defs/ErrorCatalogEntry"
+      },
+      "title": "Error Catalog",
+      "type": "array"
+    },
+    "canonical_errors": {
+      "items": {
+        "$ref": "#/$defs/CanonicalSentenceError"
+      },
+      "title": "Canonical Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "initial_score",
+    "essay",
+    "problem_summary",
+    "chart",
+    "template_guidance",
+    "upgrades",
+    "canonical_sentence_feedback"
+  ],
+  "title": "AuthoringReportModel",
+  "type": "object"
+}

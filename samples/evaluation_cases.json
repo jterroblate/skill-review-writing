@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "purpose": "Fixed regression set for sentence-level IELTS writing correction quality.",
+  "instructions": [
+    "Use these cases to check whether correction feedback is level-aware, non-template-like, and anchor-safe.",
+    "The expected behavior is qualitative; the model may use different wording if the teaching purpose is preserved.",
+    "Do not use these cases as wording templates for student reports."
+  ],
+  "cases": [
+    {
+      "id": "level1-spelling-convenient",
+      "category": "spelling",
+      "sentence": "Mobile phones make communication more convenint for people.",
+      "expected_level": "level_1",
+      "expected_core_issue_key": "spelling",
+      "expected_anchor_text": "convenint",
+      "expected_behavior_zh": "只指出 convenient 拼写错误并给出正确形式，不展开规则、搭配或语境分析。",
+      "forbidden_behavior_zh": "不要写成长段解释；不要出现固定模板腔。"
+    },
+    {
+      "id": "level1-simple-sva",
+      "category": "subject_verb_agreement",
+      "sentence": "It help students save time.",
+      "expected_level": "level_1",
+      "expected_core_issue_key": "subject_verb_agreement",
+      "expected_anchor_text": "help",
+      "expected_behavior_zh": "说明 It 是单数，help 应改为 helps；保持极简。",
+      "forbidden_behavior_zh": "不要把简单主谓一致讲成完整语法课。"
+    },
+    {
+      "id": "level2-complex-sva",
+      "category": "subject_verb_agreement",
+      "sentence": "The number of students are increasing every year.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "subject_verb_agreement",
+      "expected_anchor_text": "are",
+      "expected_behavior_zh": "解释真正主语是 The number，而不是 students，因此谓语应为 is。",
+      "forbidden_behavior_zh": "不要只写主谓不一致；必须讲清主语中心。"
+    },
+    {
+      "id": "level2-countability-support",
+      "category": "countability",
+      "sentence": "Students can receive supports from parents.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "countability",
+      "expected_anchor_text": "supports",
+      "expected_behavior_zh": "只保留一个主问题：support 表示抽象帮助时通常不可数；自然表达是 receive support from parents。",
+      "forbidden_behavior_zh": "不要拆成名词形式错误、搭配不成熟、表达不自然三条。"
+    },
+    {
+      "id": "level2-countability-information",
+      "category": "countability",
+      "sentence": "Students can get many informations from the Internet.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "countability",
+      "expected_anchor_text": "informations",
+      "expected_behavior_zh": "解释 information 在该语境中不可数，应用 much information 或 a lot of information。",
+      "forbidden_behavior_zh": "不要把同一核心问题拆成多个标签。"
+    },
+    {
+      "id": "level2-there-be",
+      "category": "there_be_misuse",
+      "sentence": "There have many reasons for this problem.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "there_be_misuse",
+      "expected_anchor_text": "There have",
+      "expected_behavior_zh": "说明表示存在应用 there are，不能把 there be 的 be 换成 have。",
+      "forbidden_behavior_zh": "不要再并列一个泛泛的动词选择或表达不自然问题。"
+    },
+    {
+      "id": "level2-verb-object-decision",
+      "category": "collocation",
+      "sentence": "Students should do a decision carefully.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "collocation",
+      "expected_anchor_text": "do a decision",
+      "expected_behavior_zh": "解释 decision 通常和 make 搭配；do 更常接任务或活动。",
+      "forbidden_behavior_zh": "不要只说搭配不地道。"
+    },
+    {
+      "id": "level2-verb-object-research",
+      "category": "collocation",
+      "sentence": "Young people should take a research before choosing a job.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "collocation",
+      "expected_anchor_text": "take a research",
+      "expected_behavior_zh": "解释 research 常见搭配是 do/conduct research；不要只按中文“做研究”逐词拼。",
+      "forbidden_behavior_zh": "不要空泛写不自然。"
+    },
+    {
+      "id": "level2-adj-noun-rain",
+      "category": "collocation",
+      "sentence": "A strong rain stopped many people from going out.",
+      "expected_level": "level_2",
+      "expected_core_issue_key": "collocation",
+      "expected_anchor_text": "strong rain",
+      "expected_behavior_zh": "说明 rain 更常和 heavy 搭配；strong 通常修饰 argument、belief、smell 等。",
+      "forbidden_behavior_zh": "不要只写形容词名词搭配不当。"
+    },
+    {
+      "id": "level3-adverb-collocation",
+      "category": "collocation",
+      "sentence": "The price deeply increased in the last decade.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "collocation",
+      "expected_anchor_text": "deeply increased",
+      "expected_behavior_zh": "解释 deeply 通常修饰情感、信念或受影响程度；increase 更常和 sharply、significantly、dramatically 搭配。",
+      "forbidden_behavior_zh": "不要只写副词选择不自然。"
+    },
+    {
+      "id": "level3-however-scope",
+      "category": "connector_scope",
+      "sentence": "If tuition becomes free, more people can enter university, however some students may not value it.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "connector_scope",
+      "expected_anchor_text": "however",
+      "expected_behavior_zh": "解释 however 通常连接相对独立的句子/分句，不像 but 一样直接接在逗号后做普通并列连词；建议断句或用分号。",
+      "forbidden_behavior_zh": "不要只写转折生硬。"
+    },
+    {
+      "id": "level3-although-but",
+      "category": "connector_scope",
+      "sentence": "Although online learning is convenient, but it can reduce face-to-face communication.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "connector_scope",
+      "expected_anchor_text": "but",
+      "related_anchor_texts": ["Although"],
+      "expected_behavior_zh": "解释 although 已经建立让步从句，后面主句不再需要 but；高亮可用 but，Although 作为关联锚点。",
+      "forbidden_behavior_zh": "不要高亮整句；不要只说双重转折。"
+    },
+    {
+      "id": "level3-because-so",
+      "category": "connector_scope",
+      "sentence": "Because the city is expensive, so many young people leave.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "connector_scope",
+      "expected_anchor_text": "so",
+      "related_anchor_texts": ["Because"],
+      "expected_behavior_zh": "解释 because 从句已经表达原因关系，主句前不再需要 so；二者不能在同一主从结构里重复承担连接功能。",
+      "forbidden_behavior_zh": "不要只写逻辑重复。"
+    },
+    {
+      "id": "level3-context-direct-translation",
+      "category": "word_choice",
+      "sentence": "Mobile phones may break the quiet of class.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "word_choice",
+      "expected_anchor_text": "break the quiet of class",
+      "expected_behavior_zh": "说明这是直译感表达；classroom order/learning environment 更符合语境，可用 disrupt the class。",
+      "forbidden_behavior_zh": "不要只写有中式英语感。"
+    },
+    {
+      "id": "level3-semantic-mismatch",
+      "category": "word_choice",
+      "sentence": "Students can learn very delicious knowledge from books.",
+      "expected_level": "level_3",
+      "expected_core_issue_key": "word_choice",
+      "expected_anchor_text": "delicious knowledge",
+      "expected_behavior_zh": "解释 delicious 只能形容食物或类似感官体验，knowledge 不能这样修饰；可改成 valuable/useful knowledge。",
+      "forbidden_behavior_zh": "不要只写用词不当。"
+    },
+    {
+      "id": "adversarial-mixed-simple-errors",
+      "category": "mixed",
+      "sentence": "Although mobile phones are very useful, they make communication more convenint for people and it help them in many aspects.",
+      "expected_behavior_zh": "convenint 应为 Level 1 极简；help 可按简单主谓一致处理；不要因为句子长就把所有问题都讲深。",
+      "forbidden_behavior_zh": "不要整句统一膨胀成完整讲解。"
+    },
+    {
+      "id": "adversarial-multiple-collocations",
+      "category": "mixed",
+      "sentence": "Students can do a decision and take a research to solve serious pollutions effectively.",
+      "expected_behavior_zh": "分别识别 do a decision、take a research、pollutions；每个问题边界清楚，不互相污染。",
+      "forbidden_behavior_zh": "不要把多个搭配错误合并成一段泛泛的搭配说明。"
+    }
+  ]
+}

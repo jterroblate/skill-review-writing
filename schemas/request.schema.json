@@ -1,0 +1,62 @@
+{
+  "properties": {
+    "essay_text": {
+      "minLength": 1,
+      "title": "Essay Text",
+      "type": "string"
+    },
+    "prompt_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Text"
+    },
+    "essay_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Essay Title"
+    },
+    "student_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Student Name"
+    },
+    "output_basename": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Basename"
+    }
+  },
+  "required": [
+    "essay_text"
+  ],
+  "title": "RequestModel",
+  "type": "object"
+}
